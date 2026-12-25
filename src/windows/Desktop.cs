@@ -38,6 +38,7 @@ namespace Interlude
         private bool locked, compact, paused, restorePanel, probing, suspended, sessionLocked, mirrored, exiting;
         private long lastPulse, nextProbe, nextWake, nextUpdate;
         private uint? waitingSince, resumedAt;
+        private bool inspectingScenery;
         private IntPtr displayNotification;
         private bool displayOff;
         private bool Sleeping => suspended || sessionLocked || displayOff;
@@ -64,6 +65,8 @@ namespace Interlude
             public string[] photos { get; set; }
             public string text { get; set; }
             public string icon { get; set; }
+            public string url { get; set; }
+            public bool open { get; set; }
             public int minutes { get; set; }
             public int volume { get; set; }
             public bool preview { get; set; }
@@ -199,6 +202,22 @@ namespace Interlude
             Script("closePanel()");
         }
 
+        private static Uri SceneryLink(string address)
+        {
+            if (!Uri.TryCreate(address, UriKind.Absolute, out var link) || link.Scheme != Uri.UriSchemeHttps ||
+                !link.IsDefaultPort || link.UserInfo.Length != 0) return null;
+            switch (link.Host)
+            {
+                case "zh.wikipedia.org":
+                case "en.wikipedia.org":
+                case "maps.apple.com":
+                case "unsplash.com":
+                case "images.unsplash.com":
+                case "commons.wikimedia.org": return link;
+                default: return null;
+            }
+        }
+
         private void Receive(MessageData data)
         {
             switch (data.command)
@@ -242,8 +261,20 @@ namespace Interlude
                 case "awaitInput":
                     if (!locked || waitingSince.HasValue) break;
                     waitingSince = unchecked((uint)Environment.TickCount);
-                    counter = "休息结束 · 移动鼠标或按任意键返回";
+                    counter = "休息结束 · 点击空白处或按任意键返回";
                     foreach (var cover in curtains) cover.Display(counter);
+                    break;
+                case "waitingInspect":
+                    if (!waitingSince.HasValue) break;
+                    inspectingScenery = data.open;
+                    if (!data.open) waitingSince = unchecked((uint)Environment.TickCount);
+                    break;
+                case "openExternal":
+                    if (!locked || Sleeping || Program.Verify) break;
+                    var link = SceneryLink(data.url);
+                    if (link == null) break;
+                    Uncover(false);
+                    Program.Open(link.AbsoluteUri);
                     break;
                 case "tick":
                     if (!locked || waitingSince.HasValue) break;
@@ -323,6 +354,7 @@ namespace Interlude
             compact = false;
             locked = false;
             waitingSince = null;
+            inspectingScenery = false;
             resumedAt = null;
             landscapes = Array.Empty<string>();
             ClearScreens();
@@ -424,6 +456,7 @@ namespace Interlude
             if (Sleeping || reason == "sleep") return;
             if (waitingSince.HasValue)
             {
+                if (inspectingScenery) return;
                 long elapsed = unchecked(uptime - waitingSince.Value);
                 if (resumedAt.HasValue) elapsed = Math.Min(elapsed, unchecked(uptime - resumedAt.Value) - 1500L);
                 if (inactive < elapsed)
@@ -465,7 +498,8 @@ namespace Interlude
             if (locked)
             {
                 tray.Text = counter;
-                CheckBreak(now, uptime, inactive);
+                bool webHandlesInput = !compact && Bounds.Contains(Cursor.Position);
+                CheckBreak(now, uptime, webHandlesInput ? null : inactive);
                 return;
             }
             int seconds = (int)Math.Max(0, Math.Ceiling((plan.deadline - now) / 1000.0));

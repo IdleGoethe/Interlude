@@ -12,6 +12,12 @@ namespace Interlude
     {
         internal static void VerifyLogic()
         {
+            if (SceneryLink("https://maps.apple.com/?ll=35.3606,138.7274") == null ||
+                SceneryLink("https://zh.wikipedia.org/wiki/Test") == null ||
+                SceneryLink("https://maps.apple.com.invalid/") != null ||
+                SceneryLink("https://maps.apple.com@invalid.example/") != null ||
+                SceneryLink("http://maps.apple.com/") != null || SceneryLink("file:///local") != null)
+                throw new Exception("Scenery link validation");
             const long now = 1000000;
             using (var response = new HttpResponseMessage(HttpStatusCode.Forbidden))
             {
@@ -127,6 +133,12 @@ namespace Interlude
             }
             await core.ExecuteScriptAsync("session.start-=300000;render();true");
             await Until(() => waitingSince.HasValue, "wait for input");
+            await core.ExecuteScriptAsync("openScenerySheet();true");
+            await Until(() => inspectingScenery, "inspect wallpaper after rest");
+            CheckBreak(Program.Now, unchecked(waitingSince.Value + 5000), 0);
+            if (!locked) throw new Exception("Input dismissed wallpaper details");
+            await core.ExecuteScriptAsync("closeScenerySheet();true");
+            await Until(() => !inspectingScenery, "close wallpaper details");
             var previousPlan = plan;
             uint later = unchecked(waitingSince.Value + 60000);
             CheckBreak(lastPulse + 60000, later, 61000);

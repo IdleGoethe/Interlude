@@ -549,7 +549,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         let holdDelay: TimeInterval = feedback == nil ? 0 : (startNow ? 0.04 : (reduced ? 0.14 : 0.21))
         let exitDuration: TimeInterval = reduced ? 0.16 : (startNow ? 0.18 : 0.22)
 
-        let performExit = { [weak self] in
+        let performExit: @MainActor @Sendable () -> Void = { [weak self] in
             guard let self, self.noticeAnimGen == gen else { return }
             let origin = self.toast.frame.origin
             if !reduced {

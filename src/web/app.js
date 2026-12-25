@@ -1,6 +1,7 @@
 'use strict'
 const windowsHost = window.chrome?.webview
-const bridge = window.webkit?.messageHandlers?.interlude ?? windowsHost
+const macHost = window.webkit?.messageHandlers?.interlude
+const bridge = macHost ?? windowsHost
 const send = (command, data = {}) => bridge?.postMessage({command, ...data})
 const byId = id => document.getElementById(id)
 const app = byId('app')
@@ -439,7 +440,7 @@ function home() {
   if (pendingUnlockHome) return
   displayedDay=day()
   warning=!outside && !pausedAt && !presenting && held===null && remaining()<=prefs.notice
-  const canIgnore=pausedAt && !outside && held===null && isMediaOrMeeting(pauseReason)
+  const canIgnore=macHost && pausedAt && !outside && held===null && isMediaOrMeeting(pauseReason)
   const controls=canIgnore?`<button class="capsule" data-act="ignoreActivity" aria-label="忽略本次自动暂停并继续计时">本次忽略</button>`:warning?`<button class="capsule" data-act="later" aria-label="拒绝本次预告，推迟 ${prefs.snooze} 分钟">拒绝 · +${prefs.snooze} 分钟</button>`:button('hold',held===null?'pause':'play',held===null?'暂停':'继续')
   const skipBtn=warning && !restartAfterNotice?'<button data-act="skipNotice" aria-label="跳过本轮休息">跳过</button>':''
   app.innerHTML=`<section class="panel"><div class="row"><div class="line title"><svg class="logo" viewBox="0 0 40 40"><use href="#logo"/></svg>间奏 · Interlude</div><div class="actions">${button('help','help','使用指南')}${soundButton()}${button('settings','settings','设置')}${bridge?button('closePanel','close','收起'):''}</div></div>
@@ -503,7 +504,7 @@ function help() {
     <strong>到点会发生什么？</strong>
     <p>${bridge?`默认${prefs.compact?'右下角小窗':'全屏遮罩'}，按 P 切换本轮显示。`:'网页版仅覆盖当前页。'}休息共 ${prefs.breakMinutes} 分钟，含准备、训练和自由休息。到点保留壁纸，点击空白处或按任意键后再开始专注。遮罩不提供密码保护。</p>
     <strong>怎么换练或退出？</strong>
-    <p>空格暂停，M 静音，N 换练，Esc 返回。${windowsHost?'右键托盘图标可退出。':bridge?'右键菜单栏图标可退出。':''}不适就停。</p>
+    <p>空格暂停，M 静音，N 换练，${prefs.exitGuard?'连按两次 Esc':'按 Esc'} 返回。${windowsHost?'右键托盘图标可退出。':bridge?'右键菜单栏图标可退出。':''}不适就停。</p>
     <strong>记录会保存在哪里？</strong>
     <p>本机保留七天播放记录，点记录可停用或清除。${bridge?'在「免打扰」中调整会议和离席自动暂停。':''}</p>
     </div><div class="actions">${bridge?'<button data-act="updates">软件更新</button>':''}<button class="save" data-act="close">知道了</button></div>`)
@@ -587,22 +588,21 @@ function closePanel() {
   releasePending()
 }
 function doNotDisturb() {
+  const mediaOptions=macHost?`<label class="row">视频输入（摄像头）时暂停<input id="detectCamera" role="switch" type="checkbox" ${prefs.detectCamera?'checked':''}></label>
+    <label class="row">视频播放时暂停<input id="detectVideo" role="switch" type="checkbox" ${prefs.detectVideo?'checked':''}></label>
+    <label class="row">录屏或共享屏幕时暂停<input id="detectScreenRecording" role="switch" type="checkbox" ${prefs.detectScreenRecording?'checked':''}></label>`:''
   const automatic=bridge?`<div class="group autoPause">
     <label class="row">会议中自动暂停<input id="detectMeetings" role="switch" type="checkbox" ${meetingAvailable && prefs.detectMeetings?'checked':''} ${meetingAvailable?'':'disabled'}></label>
-    <label class="row">视频输入（摄像头）时暂停<input id="detectCamera" role="switch" type="checkbox" ${prefs.detectCamera?'checked':''}></label>
-    <label class="row">视频播放时暂停<input id="detectVideo" role="switch" type="checkbox" ${prefs.detectVideo?'checked':''}></label>
-    <label class="row">录屏或共享屏幕时暂停<input id="detectScreenRecording" role="switch" type="checkbox" ${prefs.detectScreenRecording?'checked':''}></label>
+    ${mediaOptions}
     <label class="row">无操作后暂停<select id="idleMinutes">${idleOptions.map(value=>`<option value="${value}" ${prefs.idleMinutes===value?'selected':''}>${value?value+' 分钟':'关闭'}</option>`).join('')}</select></label>
     <label class="row">离席满一轮休息自动开始新专注<input id="smartIdleReset" role="switch" type="checkbox" ${prefs.smartIdleReset?'checked':''}></label>
-    </div><p class="hint">${meetingAvailable?'听纯音乐不暂停，不录音不录屏；浮窗自动对录屏隐身。':'当前系统不支持会议识别，可开启视频/录屏暂停或手动免打扰。'}</p>`:''
+    </div><p class="hint">${meetingAvailable?'仅在本机判断活动状态，不录音、不录屏。':'当前系统不支持会议识别，可手动开启免打扰。'}</p>`:''
   dialog('免打扰',`${automatic}<div class="dim quietTitle">${bridge?'手动暂停专注和提醒':'同时暂停专注和自定义提醒，结束后自动继续。'}</div>
     <div class="quietGrid">${[15,30,60,120].map(minutes=>`<button data-act="quiet${minutes}">${minutes} 分钟</button>`).join('')}</div><button class="option" data-act="quiet0">直到手动继续 ${icon('pause')}</button>`)
   if (!bridge) return
-  byId('detectMeetings').onchange=()=>{prefs.detectMeetings=byId('detectMeetings').checked;save();notify()}
-  byId('detectCamera').onchange=()=>{prefs.detectCamera=byId('detectCamera').checked;save();notify()}
-  byId('detectVideo').onchange=()=>{prefs.detectVideo=byId('detectVideo').checked;save();notify()}
-  byId('detectScreenRecording').onchange=()=>{prefs.detectScreenRecording=byId('detectScreenRecording').checked;save();notify()}
-  byId('smartIdleReset').onchange=()=>{prefs.smartIdleReset=byId('smartIdleReset').checked;save();notify()}
+  for (const toggle of modal.querySelectorAll('.autoPause input[type=checkbox]')) {
+    toggle.onchange=()=>{prefs[toggle.id]=toggle.checked;save();notify()}
+  }
   byId('idleMinutes').onchange=()=>{prefs.idleMinutes=Number(byId('idleMinutes').value);save();notify()}
 }
 function reminders() {
@@ -712,7 +712,7 @@ function settings() {
       <div class="group">${picker('speed','勾脚速度','%')}<label class="row">远眺时跟随呼吸节奏<input type="checkbox" id="guided" ${prefs.guided?'checked':''}></label></div>
       <div class="group">
         <label class="row">防误触退出（双击 Esc）<input type="checkbox" id="exitGuard" ${prefs.exitGuard?'checked':''}></label>
-        ${bridge?`<label class="row"><span class="line">全局快捷键<span class="dim">⌃⌥I / B / P</span></span><input type="checkbox" id="globalHotkeys" ${prefs.globalHotkeys?'checked':''}></label>
+        ${macHost?`<label class="row"><span class="line">全局快捷键<span class="dim">⌃⌥I / B / P</span></span><input type="checkbox" id="globalHotkeys" ${prefs.globalHotkeys?'checked':''}></label>
         <label class="row">录屏或共享时隐藏浮窗<input type="checkbox" id="hideInScreenCapture" ${prefs.hideInScreenCapture?'checked':''}></label>`:''}
       </div>
       <p class="hint">常规勾脚 100 拍，休息 1 分钟改练前 50 拍；关闭防误触后支持单按 Esc 退出。</p>
@@ -725,7 +725,7 @@ function settings() {
     <div class="row presets" data-field="breakMinutes">${[1,3,5,10,15].map(value=>`<button data-act="restPreset${value}">${value}</button>`).join('')}</div></div>
     <p class="hint" id="breakHint">包含准备和训练，剩余时间留给自由休息。</p>
     <div class="group">${picker('notice','提前预告','秒')}<label class="row">拒绝后推迟<span class="line"><input type="number" id="snooze" min="1" max="60" required value="${prefs.snooze}"> 分钟</span></label>
-    <label class="row">打字或拖拽时暂缓休息<input type="checkbox" id="flowProtect" ${prefs.flowProtect?'checked':''}></label></div></div>
+    ${macHost?`<label class="row">打字或拖拽时暂缓休息<input type="checkbox" id="flowProtect" ${prefs.flowProtect?'checked':''}></label>`:''}</div></div>
     <div id="tabLessons" class="sheet" hidden>
     ${bridge?`<div class="group"><label class="row compactPref"><span class="line">${icon('compact')}右下角小窗</span><span class="dim" id="modeHint"></span><input id="compact" role="switch" type="checkbox" aria-label="右下角小窗" aria-describedby="modeHint" ${prefs.compact?'checked':''}></label></div>`:''}
     <div class="group">${Object.entries(lessons).map(lessonRow).join('')}</div>
@@ -804,7 +804,7 @@ function applySettings() {
   if (order.join()!==prefs.order.join()) prefs.cursor=0
   const minutes=Number(byId('minutes').value)
   prefs.guided=byId('guided').checked
-  prefs.flowProtect=byId('flowProtect').checked
+  if (macHost) prefs.flowProtect=byId('flowProtect').checked
   prefs.exitGuard=byId('exitGuard').checked
   if (soundPacks.includes(byId('soundPack').value)) prefs.soundPack=byId('soundPack').value
   if (bridge) {

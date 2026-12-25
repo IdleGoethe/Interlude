@@ -142,6 +142,28 @@ scenario('右下角小窗默认关闭，设置可取消并保存，临时切换�
   await page.keyboard.press('Escape')
   assert.equal(await inspect(()=>!session && !document.body.classList.contains('compact')),true)
 })
+scenario('Windows 只展示可用的免打扰和节奏设置，休息结束时可打开地点链接',async({page,inspect,click,seek})=>{
+  await page.addInitScript(()=>{
+    window.events=[]
+    window.chrome ??= {}
+    window.chrome.webview={postMessage:message=>events.push(message)}
+  })
+  await page.reload()
+  await click('meeting')
+  assert.deepEqual(await inspect(()=>Array.from(modal.querySelectorAll('input,select'),control=>control.id)),['detectMeetings','idleMinutes','smartIdleReset'])
+  await page.keyboard.press('Escape')
+  await click('settings')
+  assert.equal(await page.locator('#flowProtect,#globalHotkeys,#hideInScreenCapture').count(),0)
+  await click('save')
+  await page.setViewportSize({width:1440,height:900})
+  await inspect(()=>{prefs.sound=false;start('eye')})
+  await seek(30)
+  await page.waitForSelector('#sceneryPlaque:not([hidden])')
+  await seek(301)
+  await click('sceneryDetail')
+  await click('openSceneryMap')
+  assert.deepEqual(await inspect(()=>[!session,events.filter(event=>event.command==='openExternal').map(event=>new URL(event.url).hostname)]),[true,['maps.apple.com']])
+})
 scenario('Windows 小窗五种动作、自由休息和暂停控件不重叠，会议时自动收起',async({page,inspect,click,seek})=>{
   await page.addInitScript(()=>{
     window.events=[];window.chrome ??= {};window.chrome.webview={postMessage:message=>events.push(message)}

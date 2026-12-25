@@ -1,5 +1,15 @@
-Interlude rest backgrounds — Open-licensed photography (Unsplash License / Wikimedia Commons CC0 / CC-BY / CC-BY-SA).
-Not covered by the code's MIT license; each photograph retains its respective license below.
+Interlude rest backgrounds
+Each photograph retains the license or public domain status listed below.
+The app distributes 3840 × 2160 WebP renditions, cropped or resized to fit.
+Adaptations of CC BY-SA images retain the same CC BY-SA license and version.
+
+Unsplash License https://unsplash.com/license
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 
 File | Location | Photographer | License | Source
 afternoon-01.webp | 布莱埃斯湖 (意大利南蒂罗尔) | Pietro De Grandi | Unsplash License | https://images.unsplash.com/photo-1501785888041-af3ef285b470
