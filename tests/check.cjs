@@ -4,7 +4,7 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const scenarios=[]
 function scenario(name,run){scenarios.push({name,run})}
-scenario('四个时段共 50 张离线 4K 风景，每轮不重复且换轮不连播',async({inspect})=>{
+scenario('四个时段共 150 张离线 1080p 风景，每轮不重复且换轮不连播',async({inspect})=>{
   const result=await inspect(async()=>{
     const files=[]
     for (const [period,count] of Object.entries(landscapeCounts)) {
@@ -14,13 +14,44 @@ scenario('四个时段共 50 张离线 4K 风景，每轮不重复且换轮不�
         const photo=new Image()
         photo.src=file
         await photo.decode()
-        if (photo.naturalWidth!==3840 || photo.naturalHeight!==2160) throw Error(file)
+        if (photo.naturalWidth!==1920 || photo.naturalHeight!==1080) throw Error(file)
         files.push(file)
       }
     }
     return [new Set(files).size,Array.from({length:24},(_,hour)=>landscapePeriod(hour))]
   })
-  assert.deepEqual(result,[50,[...Array(5).fill('night'),...Array(7).fill('morning'),...Array(5).fill('afternoon'),...Array(3).fill('evening'),...Array(4).fill('night')]])
+  assert.deepEqual(result,[150,[...Array(5).fill('night'),...Array(7).fill('morning'),...Array(5).fill('afternoon'),...Array(3).fill('evening'),...Array(4).fill('night')]])
+})
+scenario('扩充图库保留旧版换图记录，每张照片有独立的中文地点卡、署名和可用链接',async({page,inspect})=>{
+  await inspect(()=>{prefs.landscapeHistory={morning:Array.from({length:13},(_,i)=>i+1)};save()})
+  await page.reload()
+  const {groups,meta,remaining}=await inspect(()=>({
+    groups:landscapeGroups,meta:globalThis.SCENERY_META,
+    remaining:Array.from({length:25},()=>nextLandscape('morning'))
+  }))
+  assert.deepEqual(remaining.sort(),groups.morning.slice(13))
+  assert.deepEqual(Object.keys(meta).sort(),Object.values(groups).flat().sort())
+  for (const field of ['title','detail','intro','sourceUrl']) {
+    assert.equal(new Set(Object.values(meta).map(item=>item[field])).size,150,field)
+  }
+  for (const [period,photos] of Object.entries(groups)) {
+    assert.equal(photos.length,period==='morning'||period==='afternoon'?38:37)
+    for (const file of photos) {
+      const m=meta[file]
+      assert.equal(m.period,period,file)
+      assert.ok(m.photographer.trim() && m.license.trim(),file)
+      assert.ok(m.intro.length>=12 && m.detail.length>=40 && /[一-龥]/.test(m.detail),file)
+      assert.equal(new Set(m.facts).size,3,file)
+      assert.ok(m.facts.every(f=>f.trim() && !/[<>]/.test(f)),file)
+      const map=new URL(m.mapUrl)
+      assert.equal(map.origin,'https://maps.apple.com',file)
+      assert.equal(map.searchParams.get('q'),m.title,file)
+      assert.deepEqual(map.searchParams.get('ll').split(',').map(Number),m.coords,file)
+      assert.ok(Math.abs(m.coords[0])<=90 && Math.abs(m.coords[1])<=180,file)
+      assert.match(m.wikiUrl,/^https:\/\/(zh|en)\.wikipedia\.org\/wiki\/.+/,file)
+      assert.match(m.sourceUrl,/^https:\/\/(commons\.wikimedia\.org|(?:images\.)?unsplash\.com)\/.+/,file)
+    }
+  }
 })
 scenario('离线风景跨时段自动切换，换图保留计时，图片缺失保留原背景',async({page,inspect,click,seek})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
@@ -62,25 +93,25 @@ scenario('自由休息给每块屏幕分配不同的风景，换图、暂停和�
     await page.waitForFunction(expected=>scenes.length===expected,number)
     const photos=await inspect(()=>scenes.at(-1))
     assert.equal(photos[0],await page.locator('img.landscape').getAttribute('src'))
-    assert.equal(new Set(photos).size,50)
-    assert.equal(photos.length,50)
+    assert.equal(new Set(photos).size,150)
+    assert.equal(photos.length,150)
     assert.ok(photos.slice(0,count).every(photo=>photo.startsWith(`scenery/${period}-`)))
     return photos
   }
-  const first=await snapshot(1,'afternoon',13)
+  const first=await snapshot(1,'afternoon',38)
   const start=await inspect(()=>session.start)
   await click('scenery')
-  const second=await snapshot(2,'afternoon',13)
+  const second=await snapshot(2,'afternoon',38)
   assert.ok(second.every((photo,index)=>photo!==first[index]))
   await inspect(()=>{act('scenery');act('scenery');act('scenery')})
-  const latest=await snapshot(3,'afternoon',13)
+  const latest=await snapshot(3,'afternoon',38)
   assert.ok(latest.every((photo,index)=>photo!==second[index]))
   assert.equal(await inspect(()=>session.start),start)
   await click('pause');await click('windowMode');await click('windowMode')
   assert.equal(await inspect(()=>scenes.length),3)
   await inspect(()=>{Date.prototype.getHours=()=>17})
   await click('pause')
-  await snapshot(4,'evening',12)
+  await snapshot(4,'evening',37)
   await click('skip')
   assert.equal(await inspect(()=>session),null)
 })
@@ -1085,7 +1116,7 @@ scenario('Windows 托盘接口使用 WebView2，提醒和开机自启发往本�
   await click('help')
   assert.match(await page.locator('dialog').innerText(),/托盘图标/)
 })
-scenario('全部 50 张壁纸按稳定键离线提供真实地点、详情与跳转链接，切图与详情卡同步',async({page,inspect,click,seek})=>{
+scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与跳转链接，切图与详情卡同步',async({page,inspect,click,seek})=>{
   const audit=await inspect(()=>{
     const meta=globalThis.SCENERY_META || {}
     const keys=Object.values(landscapeGroups).flat()
@@ -1095,7 +1126,7 @@ scenario('全部 50 张壁纸按稳定键离线提供真实地点、详情与跳
     const sceneOnly=keys.filter(k=>meta[k] && !meta[k].locationVerified).length
     return {total:keys.length,missing,badCopy,verified,sceneOnly}
   })
-  assert.deepEqual(audit,{total:50,missing:[],badCopy:[],verified:50,sceneOnly:0})
+  assert.deepEqual(audit,{total:150,missing:[],badCopy:[],verified:150,sceneOnly:0})
 
   await page.setViewportSize({width:1440,height:900})
   await page.emulateMedia({reducedMotion:'reduce'})

@@ -72,7 +72,7 @@ const choices={notice:[5,10,15,30],speed:[60,75,100],shrugCount:repetitions,spre
 prefs.speed=100
 prefs.guided=true
 prefs.compact=false
-const landscapeCounts={morning:13,afternoon:13,evening:12,night:12}
+const landscapeCounts={morning:38,afternoon:38,evening:37,night:37}
 const landscapeGroups=Object.fromEntries(Object.entries(landscapeCounts).map(([period,count])=>[
   period,Array.from({length:count},(_,index)=>`scenery/${period}-${String(index+1).padStart(2,'0')}.webp`)
 ]))
