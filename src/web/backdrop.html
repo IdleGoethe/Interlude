@@ -36,7 +36,6 @@ body.waiting main{top:min(50%,calc(100vh - var(--bottom) - var(--card,0px) - 55p
   <div id="facts"></div><p id="intro"></p><p id="detail"></p><div id="credit"></div>
 </aside>
 <script src="scenery/meta.js"></script>
-<script src="scenery/online.js"></script>
 <script>
 const timer=document.querySelector('main')
 const plaque=document.getElementById('plaque')
@@ -50,11 +49,12 @@ function applyMeta(item){
   document.getElementById('place').textContent=item.title
   document.getElementById('region').textContent=item.region
   const [lat,lng]=item.coords
-  document.getElementById('coords').textContent=`  ·  ${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'}, ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}`
+  const coords=typeof item.coords==='string'?item.coords:`${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'}, ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}`
+  document.getElementById('coords').textContent='  ·  '+coords
   document.getElementById('facts').textContent=item.facts.join('　/　')
   document.getElementById('intro').textContent=item.intro
   document.getElementById('detail').textContent=item.detail
-  document.getElementById('credit').textContent=`摄影 · ${item.photographer} · ${item.license}`
+  document.getElementById('credit').textContent=item.credit || `摄影 · ${item.photographer} · ${item.license}`
   plaque.hidden=false
 }
 window.chrome.webview.addEventListener('message',({data})=>{
@@ -63,8 +63,8 @@ window.chrome.webview.addEventListener('message',({data})=>{
   timer.textContent=text
   const path=data.photo
   if (path===requested) return
-  const online=globalThis.ONLINE_SCENERY?.[path]
-  if (online ? !data.jpeg : !/^scenery\/(morning|afternoon|evening|night)-\d{2}\.avif$/.test(path)) return
+  const online=/^online\/[0-9]{1,12}\.jpg$/.test(path)
+  if (online ? !data.jpeg || !data.caption : !/^scenery\/(morning|afternoon|evening|night)-\d{2}\.avif$/.test(path)) return
   requested=path
   const photo=new Image()
   photo.alt=''
@@ -73,7 +73,7 @@ window.chrome.webview.addEventListener('message',({data})=>{
     const previous=timer.previousElementSibling
     previous?.previousElementSibling?.remove()
     timer.before(photo)
-    applyMeta(online || globalThis.SCENERY_META?.[path])
+    applyMeta(online?data.caption:globalThis.SCENERY_META?.[path])
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) previous?.remove()
     else photo.onanimationend=()=>previous?.remove()
   }

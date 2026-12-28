@@ -1,7 +1,10 @@
 Interlude rest backgrounds
 Each photograph retains the license or public domain status listed below.
 The app distributes 3840 × 2160 AVIF renditions, cropped or resized to fit.
-The optional online photographs are loaded from Wikimedia Commons for one break.
+Online photos are discovered live on Chinese Wikipedia and loaded from Wikimedia Commons for one break.
+Each photo's creator and license are shown in the app; the source link opens the Commons file page.
+Online descriptions: Chinese Wikipedia contributors, CC BY-SA 4.0 (excerpted, parentheses omitted).
+https://zh.wikipedia.org/ • https://creativecommons.org/licenses/by-sa/4.0/
 Adaptations of CC BY-SA images retain the same CC BY-SA license and version.
 
 Unsplash License https://unsplash.com/license
@@ -166,38 +169,6 @@ night-34.avif | 金森红砖仓库 (日本北海道函馆) | 663highland | CC BY
 night-35.avif | 里亚托桥 (意大利威尼斯) | Livioandronico2013 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rialto_Bridge_at_night2.jpg
 night-36.avif | 迈泰奥拉石林 (希腊色萨利) | Argiriskaramouzas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B5%CF%84%CE%B5%CF%89%CF%81%CE%B1_by_night.jpg
 night-37.avif | 大沙丘星空 (美国科罗拉多州) | NPS/Patrick Myers | Public domain | https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg
-online/46.jpg | 婆罗浮屠 (印度尼西亚中爪哇) | Heri nugroho | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pradaksina.jpg
-online/137.jpg | 安纳普尔纳南壁 (尼泊尔喜马拉雅山) | PrajwalMohan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:South_Face_of_Annapurna_I_(Main).jpg
-online/141.jpg | 布达拉宫 (中国西藏拉萨) | Pavel Špindler | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Lhasa_-_Pot%C3%A1la_-_panoramio.jpg
-online/250.jpg | 科托尔湾 (黑山西南部) | User:Ggia | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg
-online/197.jpg | 库克山村 (新西兰南岛) | Pseudopanax@Wikimedia | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:View_over_Mount_Cook_Village_to_The_Footstool_and_Mount_Cook.jpg
-online/235.jpg | 姬路城 (日本兵库县) | Nikos Kitsakis | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
-online/266.jpg | 奥尔特水上城堡 (奥地利格蒙登) | C.Stadler/Bwag | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gmunden_-_Schloss_Ort_(2).JPG
-online/268.jpg | 阿讷西湖 (法国上萨瓦省) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Annecy_(view_from_the_south).jpg
-online/74.jpg | 兰德曼纳劳卡 (冰岛南部高地) | Anjali Kiggal | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Landmannalaugar_Campsite.jpg
-online/124.jpg | 大苏尔海岸 (美国加利福尼亚州) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Central_Californian_Coastline,_Big_Sur_-_May_2013.jpg
-online/157.jpg | 滨海湾花园 (新加坡滨海湾) | Shiny Things. | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg
-online/158.jpg | 新加坡河 (新加坡市中心) | Fabio Achilli | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:A_water_taxi_at_Singapore_River.jpg
-online/186.jpg | 伦敦眼 (英国伦敦南岸) | Khamtran | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG
-online/209.jpg | 悉尼海港大桥 (澳大利亚新南威尔士州) | Servite et contribuere | CC0 | https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg
-online/246.jpg | 布拉诺岛 (意大利威尼斯潟湖) | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Burano_Venice_17.jpg
-online/273.jpg | 爱妮岛海湾 (菲律宾巴拉望岛) | Kalithecat00 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg
-online/52.jpg | 蒲甘暮塔 (缅甸伊洛瓦底江畔) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Old_Bagan,_Myanmar,_Sunset_over_ancient_12th_century_pagodas_in_Bagan_plains.jpg
-online/156.jpg | 滨海湾暮色 (新加坡市中心) | Chensiyuan. | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Singapore_skyline_at_sunset_viewed_from_Gardens_by_the_Bay_East_-_20120426.jpg
-online/248.jpg | 波托菲诺港 (意大利利古里亚) | Quintin Soloviev | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Portofino,_Italy_2025.jpg
-online/198.jpg | 好牧羊人教堂 (新西兰特卡波湖畔) | russellstreet | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Tekapo_01.jpg
-online/222.jpg | 曼哈顿下城 (美国纽约) | Daniele Pieroni | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Luchtfoto_van_Lower_Manhattan.jpg
-online/234.jpg | 清水寺秋色 (日本京都东山) | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Kiyomizudera_morning.jpg
-online/264.jpg | 圣迈克尔山 (英国康沃尔郡) | Werner Wilmes | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:St_Michael%27s_Mount_View.jpg
-online/280.jpg | 佩霍埃湖 (智利百内国家公园) | Liam Quinn from Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lake_Pehoe_(5501703508).jpg
-online/170.jpg | 国会大厦东立面 (匈牙利布达佩斯) | Jules Verne Times Two / www.julesvernex2.com | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:East_fa%C3%A7ade_of_the_Hungarian_Parliament_Building_(Orsz%C3%A1gh%C3%A1z)_at_night.jpg
-online/183.jpg | 泰晤士河上的塔桥 (英国伦敦) | HyunJae Park | Public domain | https://commons.wikimedia.org/wiki/File:Tower_Bridge_in_London_at_night.jpg
-online/203.jpg | 拉西拉银河 (智利科金博大区) | ESO/J. Pérez | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Morning_Light_Over_La_Silla.jpg
-online/204.jpg | 南天星轨 (智利拉西拉天文台) | ESO/Iztok Bončina | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Starry_La_Silla_Observatory.jpg
-online/206.jpg | 沙漠观星平台 (智利帕拉纳尔山) | ESO/H.H.Heyer | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Paranal_Platform_After_Sunset_(ESO).jpg
-online/214.jpg | 海湾大桥东跨 (美国旧金山湾区) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Eastern_Span_of_the_San_Francisco-Oakland_Bay_Bridge_at_night,_seen_from_Yerba_Buena_Island.jpg
-online/228.jpg | 暮色东京塔 (日本东京都港区) | Kazuend | CC0 | https://commons.wikimedia.org/wiki/File:Shiba-koen,_aerial_view_on_Tokyo_Tower_at_dusk_(Unsplash).jpg
-online/252.jpg | 迈泰奥拉星夜 (希腊色萨利) | Dennis David Auger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Meteora_in_the_early_morning_hours.jpg
 
 Additional attribution requested by the photographers (Wikimedia Commons)
 morning-32.avif — © Vyacheslav Argenberg
@@ -212,9 +183,3 @@ evening-15.avif — Pseudopanax@Wikimedia
 evening-17.avif — © Vyacheslav Argenberg
 evening-22.avif — This file is not in the public domain. Therefore you are requested to use the following next to the image if you reuse this file: © Yann Forget / Wikimedia Commons
 evening-27.avif — © Frank Schulenburg
-online/197.jpg — Pseudopanax@Wikimedia
-online/52.jpg — © Vyacheslav Argenberg
-online/170.jpg — Jules Verne Times Two / www.julesvernex2.com
-online/203.jpg — ESO
-online/204.jpg — ESO
-online/206.jpg — ESO

@@ -130,14 +130,40 @@ namespace Interlude
             using (var screen = new Curtain(new System.Drawing.Rectangle(-20000, -20000, 640, 360), Dismiss))
             {
                 screen.Show();
+                screen.Display("间奏 · 04:43");
+                var training = screen.Controls.OfType<System.Windows.Forms.TableLayoutPanel>().Single();
+                training.PerformLayout();
+                var heading = training.GetControlFromPosition(0, 1);
+                var timer = training.GetControlFromPosition(0, 2);
+                if (heading.Text != "间奏 · 休息中" || timer.Text != "04:43" || heading.Bottom > timer.Top ||
+                    Math.Abs(heading.Left * 2 + heading.Width - training.ClientSize.Width) > 2 ||
+                    Math.Abs(timer.Left * 2 + timer.Width - training.ClientSize.Width) > 2 ||
+                    Math.Abs(heading.Top + timer.Bottom - training.ClientSize.Height) > 2)
+                    throw new Exception("Secondary training status is not centered");
                 screen.Display(counter);
                 screen.ShowPhoto(landscapes[1], core.Environment);
                 var view = screen.Controls.OfType<Microsoft.Web.WebView2.WinForms.WebView2>().Single();
                 await Until(() => screen.Controls[0] == view, "secondary wallpaper page");
                 await UntilPhoto(view.CoreWebView2, landscapes[1]);
+                // Exercise the same dynamic payload through both WebViews without network access.
                 string previous = landscapes[1];
+                await core.ExecuteScriptAsync(@"(() => {
+                    const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160;
+                    const jpeg=canvas.toDataURL('image/jpeg').split(',')[1],key='online/12345678.jpg';
+                    const caption={title:'测试湖',region:'湖区',coords:'12.00°N, 30.00°E',facts:['测试湖泊','湖岸','山麓'],intro:'湖面',detail:'本轮在线图文',credit:'摄影 · Test'};
+                    send('scenery',{photos:['primary',key],captions:[{},caption],downloads:{[key]:jpeg}});
+                })();true");
+                await Until(() => landscapes.Length == 2, "temporary scenery");
+                screen.ShowPhoto(landscapes[1], core.Environment, downloadedPhotos[landscapes[1]], landscapeCaptions[1]);
+                screen.Display("间奏 · 04:42");
+                long end = Program.Now + 5000;
+                while (await view.CoreWebView2.ExecuteScriptAsync("document.getElementById('detail').innerText==='本轮在线图文' && document.querySelector('main').innerText==='04:42'") != "true")
+                {
+                    if (Program.Now >= end) throw new Exception("Dynamic secondary image and caption");
+                    await Task.Delay(50);
+                }
                 await core.ExecuteScriptAsync("act('scenery');true");
-                await Until(() => landscapes[1] != previous, "change wallpapers");
+                await Until(() => landscapes.Length == 150 && landscapes[1] != previous && downloadedPhotos.Count == 0, "change wallpapers");
                 screen.ShowPhoto(landscapes[1], core.Environment);
                 await UntilPhoto(view.CoreWebView2, landscapes[1]);
             }

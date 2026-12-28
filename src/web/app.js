@@ -127,7 +127,7 @@ function restorePrefs() {
   if (typeof stored.guided==='boolean') prefs.guided=stored.guided
   if (typeof stored.compact==='boolean') prefs.compact=stored.compact
   if (typeof stored.onlinePhotos==='boolean') prefs.onlinePhotos=stored.onlinePhotos
-  if (Array.isArray(stored.recentPhotos)) prefs.recentPhotos=stored.recentPhotos.filter(key=>Object.hasOwn(globalThis.ONLINE_SCENERY || {},key)).slice(-12)
+  if (Array.isArray(stored.recentPhotos)) prefs.recentPhotos=stored.recentPhotos.filter(key=>typeof key==='string' && /^online\/[0-9]{1,12}\.jpg$/.test(key)).slice(-48)
   for (const [period,count] of Object.entries(landscapeCounts)) {
     const history=stored.landscapeHistory?.[period]
     if (Array.isArray(history) && history.length<=count && new Set(history).size===history.length &&
@@ -714,7 +714,7 @@ function settings() {
   dialog('间奏设置',`<nav class="tabs"><button data-act="tabClock" aria-pressed="true">计时</button><button data-act="tabLessons" aria-pressed="false">训练</button><button data-act="tabTempo" aria-pressed="false">节奏</button><button data-act="tabHours" aria-pressed="false">工作时段</button></nav>
     <div id="tabTempo" class="sheet" hidden>
       <div class="group">${picker('speed','勾脚速度','%')}<label class="row">远眺时跟随呼吸节奏<input type="checkbox" id="guided" ${prefs.guided?'checked':''}></label>
-        ${bridge?`<label class="row" title="从 Wikimedia 下载，返回桌面即释放。离线可看 150 张 4K 风景。">联网获取 4K 风景<span class="dim">用完即清</span><input id="onlinePhotos" type="checkbox" ${prefs.onlinePhotos?'checked':''}></label>`:''}</div>
+        ${bridge?`<label class="row" title="从中文维基百科和 Wikimedia Commons 实时取图，返回桌面即释放。离线可看 150 张 4K 风景。">联网获取 4K 风景<span class="dim">用完即清</span><input id="onlinePhotos" type="checkbox" ${prefs.onlinePhotos?'checked':''}></label>`:''}</div>
       <div class="group">
         <label class="row">防误触退出（双击 Esc）<input type="checkbox" id="exitGuard" ${prefs.exitGuard?'checked':''}></label>
         ${macHost?`<label class="row"><span class="line">全局快捷键<span class="dim">⌃⌥I / B / P</span></span><input type="checkbox" id="globalHotkeys" ${prefs.globalHotkeys?'checked':''}></label>
@@ -1501,65 +1501,7 @@ function prepareWallpapers(screenCount) {
   if (!session || session.photo || session.scenery || !prefs.onlinePhotos || !bridge) return
   const period=landscapePeriod()
   const batch=session.scenery={period,controller:new AbortController(),ready:[]}
-  const pool=Object.keys(globalThis.ONLINE_SCENERY || {}).filter(key=>ONLINE_SCENERY[key].period===period)
-  const count=Math.min(3,session.compact?1:screenCount,pool.length)
-  for (let i=0;i<count;i++) {
-    const fresh=pool.filter(key=>!prefs.recentPhotos.includes(key))
-    const choices=fresh.length?fresh:pool.filter(key=>!prefs.recentPhotos.slice(-3).includes(key))
-    const key=choices[Math.floor(Math.random()*choices.length)] || pool[0]
-    pool.splice(pool.indexOf(key),1)
-    loadWallpaper(ONLINE_SCENERY[key],batch.controller.signal,i>0).then(image=>{
-      if (batch.controller.signal.aborted) {
-        if (image.url) URL.revokeObjectURL(image.url)
-      } else batch.ready[i]={key,...image}
-    }).catch(()=>{}) // Unavailable, changed or invalid photo: use the local deck.
-  }
-}
-async function loadWallpaper(item,signal,secondary) {
-  const {imageUrl,bytes,sha256}=item
-  if (!imageUrl.startsWith('https://upload.wikimedia.org/wikipedia/commons/') || !Number.isInteger(bytes) || bytes<=0 || bytes>4*1024*1024) throw Error('Invalid photo')
-  const controller=new AbortController()
-  const abort=()=>controller.abort()
-  signal.addEventListener('abort',abort,{once:true})
-  const timeout=setTimeout(abort,15000)
-  let url
-  try {
-    const response=await fetch(imageUrl,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'})
-    if (response.status!==200 || response.headers.get('Content-Type')?.split(';')[0]!=='image/jpeg') throw Error('Unexpected response')
-    const reader=response.body.getReader()
-    const buffer=new Uint8Array(bytes)
-    let offset=0
-    while (true) {
-      const {value,done}=await reader.read()
-      if (done) break
-      buffer.set(value,offset) // Also rejects responses larger than the pinned size.
-      offset+=value.length
-    }
-    if (offset!==bytes) throw Error('Incomplete photo')
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))
-    if (Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==sha256) throw Error('Photo changed')
-    const blob=new Blob([buffer],{type:'image/jpeg'})
-    const photo=new Image()
-    photo.src=url=URL.createObjectURL(blob)
-    await photo.decode()
-    if (photo.naturalWidth<3840 || photo.naturalHeight<2160 || controller.signal.aborted) throw Error('Unavailable photo')
-    if (!secondary) {
-      url=null // Ownership passes to the current break.
-      return {url:photo.src}
-    }
-    // Object URLs cannot be dereferenced by AppKit or a separate WebView.
-    return await new Promise((resolve,reject)=>{
-      const reader=new FileReader()
-      reader.onload=()=>resolve({jpeg:reader.result.split(',')[1]})
-      reader.onerror=reject
-      reader.readAsDataURL(blob)
-    })
-  } finally {
-    if (url) URL.revokeObjectURL(url)
-    clearTimeout(timeout)
-    signal.removeEventListener('abort',abort)
-    controller.abort()
-  }
+  return onlineScenery.prepare(batch,Math.min(3,session.compact?1:screenCount),prefs.recentPhotos)
 }
 function discardWallpapers() {
   const batch=session?.scenery
@@ -1601,7 +1543,7 @@ function formatCoords(coords) {
   return `${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'}, ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}`
 }
 function sceneryMeta(source) {
-  const item=globalThis.SCENERY_META?.[source] || globalThis.ONLINE_SCENERY?.[source]
+  const item=globalThis.SCENERY_META?.[source] || session?.scenery?.ready.find(photo=>photo?.key===source)?.meta
   if (item) return item
   const period=source?.match(/^scenery\/(morning|afternoon|evening|night)-/)?.[1] || landscapePeriod()
   return {period,locationVerified:false,title:periodLabels[period] || '自然风景',region:'',coords:null,facts:[],intro:'',detail:'',photographer:'',license:'',wikiUrl:'',mapUrl:'',sourceUrl:'',topTone:'dark',trScrim:.44,blScrim:.54}
@@ -1634,6 +1576,13 @@ function syncDeferredUI() {
     if (prompt) prompt.textContent=count?`点击空白处或按任意键返回 · 将自动打开已预约的 ${count} 个页面`:'点击空白处或按任意键返回'
   }
 }
+function showFacts(element,facts) {
+  element.replaceChildren(...facts.map(text=>{
+    const tag=document.createElement('span')
+    tag.textContent=text
+    return tag
+  }))
+}
 function syncScenerySheet(source) {
   const sheet=byId('scenerySheet')
   if (!sheet) return
@@ -1645,11 +1594,12 @@ function syncScenerySheet(source) {
   const facts=[...(meta.facts || [])]
   const coordText=formatCoords(meta.coords)
   if (coordText) facts.push(coordText)
-  byId('sheetFacts').innerHTML=facts.map(f=>`<span>${f}</span>`).join('')
-  byId('sheetDetail').textContent=meta.detail || meta.intro || ''
+  showFacts(byId('sheetFacts'),facts)
+  byId('sheetDetail').textContent=meta.key?meta.intro+meta.detail:meta.detail || meta.intro || ''
   const creditParts=[]
   if (meta.photographer) creditParts.push(`摄影 · ${meta.photographer}`)
   if (meta.license) creditParts.push(meta.license)
+  if (meta.key) creditParts.push('文字 · 中文维基百科 CC BY-SA 4.0')
   byId('sheetCredit').textContent=creditParts.join(' · ')
   const wikiBtn=byId('sheetWikiBtn')
   const mapBtn=byId('sheetMapBtn')
@@ -1744,10 +1694,10 @@ function applySceneryPlaque(source) {
   const factsEl=byId('sceneryFacts')
   if (factsEl) {
     const facts=meta.facts || []
-    factsEl.innerHTML=facts.map(f=>`<span>${f}</span>`).join('')
+    showFacts(factsEl,facts)
     factsEl.hidden=!facts.length
   }
-  byId('sceneryIntro').textContent=meta.intro || ''
+  byId('sceneryIntro').textContent=meta.intro || (meta.key?meta.detail.slice(0,38)+(meta.detail.length>38?'…':''):'')
   byId('sceneryCredit').textContent=meta.photographer?`摄影 · ${meta.photographer}`:''
   plaque.hidden=false
   syncScenerySheet(source)
@@ -1791,13 +1741,13 @@ function changeLandscape(period=landscapePeriod()) {
         const captions=photos.map(path=>{
           const m=sceneryMeta(path)
           return {title:m.title,region:m.region || periodLabels[m.period] || '',intro:m.intro,detail:m.detail,coords:formatCoords(m.coords),facts:m.facts,
-            credit:[m.photographer && `摄影 · ${m.photographer}`,m.license].filter(Boolean).join(' · '),topTone:m.topTone,trScrim:m.trScrim,blScrim:m.blScrim}
+            credit:[m.photographer && `摄影 · ${m.photographer}`,m.license,m.key && '文字 · 维基百科 CC BY-SA 4.0'].filter(Boolean).join(' · '),topTone:m.topTone,trScrim:m.trScrim,blScrim:m.blScrim}
         })
         send('scenery',{photos,captions,downloads})
         // Native hosts retain secondary bytes for display reconnects until unlock.
         prepared.forEach(item=>{delete item.jpeg})
         if (prepared.length) {
-          prefs.recentPhotos=[...prefs.recentPhotos,...prepared.filter(Boolean).map(item=>item.key)].slice(-12)
+          prefs.recentPhotos=[...prefs.recentPhotos,...prepared.filter(Boolean).map(item=>item.key)].slice(-48)
           save()
         }
       }

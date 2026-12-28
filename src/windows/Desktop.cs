@@ -31,6 +31,7 @@ namespace Interlude
         private readonly List<Curtain> curtains = new List<Curtain>();
         private string[] landscapes = Array.Empty<string>();
         private Dictionary<string, string> downloadedPhotos;
+        private object[] landscapeCaptions;
         // Up to two secondary 4 MiB JPEGs, base64 encoded once per break.
         private readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 12 * 1024 * 1024 };
         private readonly Updates updates;
@@ -68,6 +69,7 @@ namespace Interlude
             public bool paused { get; set; }
             public bool compact { get; set; }
             public string[] photos { get; set; }
+            public object[] captions { get; set; }
             public Dictionary<string, string> downloads { get; set; }
             public string text { get; set; }
             public string icon { get; set; }
@@ -283,6 +285,7 @@ namespace Interlude
                     if (!locked || data.photos == null) break;
                     landscapes = data.photos;
                     downloadedPhotos = data.downloads;
+                    landscapeCaptions = data.captions;
                     ShowLandscapes();
                     break;
                 case "awaitInput":
@@ -372,7 +375,8 @@ namespace Interlude
             {
                 string path = landscapes[index + 1], jpeg = null;
                 downloadedPhotos?.TryGetValue(path, out jpeg);
-                curtains[index].ShowPhoto(path, web.CoreWebView2.Environment, jpeg);
+                object caption = jpeg != null && landscapeCaptions?.Length > index + 1 ? landscapeCaptions[index + 1] : null;
+                curtains[index].ShowPhoto(path, web.CoreWebView2.Environment, jpeg, caption);
             }
         }
 
@@ -393,6 +397,7 @@ namespace Interlude
             resumedAt = null;
             landscapes = Array.Empty<string>();
             downloadedPhotos = null;
+            landscapeCaptions = null;
             ClearScreens();
             Hide();
             SetPanelBounds();

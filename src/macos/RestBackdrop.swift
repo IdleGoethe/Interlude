@@ -31,6 +31,7 @@ struct SceneryCaption: Equatable {
 @MainActor
 final class RestBackdrop: NSView {
     let countdown = NSTextField(labelWithString: "")
+    let restLabel = NSTextField(labelWithString: "间奏 · 休息中")
     private let photo = CALayer()
     private let trScrimLayer = CAGradientLayer()
     private let blScrimLayer = CAGradientLayer()
@@ -70,9 +71,14 @@ final class RestBackdrop: NSView {
         blScrimLayer.endPoint = CGPoint(x: 0.2, y: 0.42)
         layer?.addSublayer(blScrimLayer)
 
-        countdown.font = .monospacedDigitSystemFont(ofSize: 44, weight: .light)
+        restLabel.font = .systemFont(ofSize: 18, weight: .medium)
+        restLabel.textColor = NSColor(srgbRed: 224/255, green: 229/255, blue: 238/255, alpha: 0.74)
+        restLabel.alignment = .center
+        addSubview(restLabel)
+
+        countdown.font = .monospacedDigitSystemFont(ofSize: 64, weight: .light)
         countdown.textColor = NSColor(srgbRed: 247/255, green: 245/255, blue: 240/255, alpha: 0.96)
-        countdown.alignment = .right
+        countdown.alignment = .center
         countdown.shadow = makeShadow(opacity: 0.35, radius: 14)
         addSubview(countdown)
 
@@ -136,7 +142,7 @@ final class RestBackdrop: NSView {
 
     private func applyTopTone() {
         let bright = !waiting && (caption?.topBright == true)
-        countdown.font = .monospacedDigitSystemFont(ofSize: hasPhoto ? 54 : 30, weight: hasPhoto ? .light : .medium)
+        countdown.font = .monospacedDigitSystemFont(ofSize: hasPhoto ? 54 : 64, weight: .light)
         countdown.alignment = hasPhoto ? .right : .center
         if bright {
             countdown.textColor = NSColor(srgbRed: 20/255, green: 25/255, blue: 34/255, alpha: 0.94)
@@ -181,11 +187,16 @@ final class RestBackdrop: NSView {
         }
         plaqueRule.frame = NSRect(x: marginX, y: marginY + 2, width: 1.5, height: max(0, y - gap - marginY - 4))
         blScrimLayer.endPoint.y = min(1, max(0.46, (y + 200) / max(1, bounds.height)))
-        if waiting && hasPhoto {
+        restLabel.isHidden = waiting || hasPhoto
+        if waiting {
             let y = max(bounds.midY - 22, plaqueRule.frame.maxY + 12)
             countdown.frame = NSRect(x: marginX, y: min(y, bounds.height - marginY - 48), width: bounds.width - marginX * 2, height: 48)
         } else if !hasPhoto {
-            countdown.frame = NSRect(x: marginX, y: bounds.midY - 22, width: max(120, bounds.width - marginX * 2), height: 48)
+            let width = max(120, bounds.width - marginX * 2)
+            let clockHeight: CGFloat = 80, gap: CGFloat = 8, titleHeight: CGFloat = 26
+            let bottom = bounds.midY - (clockHeight + gap + titleHeight) / 2
+            countdown.frame = NSRect(x: marginX, y: bottom, width: width, height: clockHeight)
+            restLabel.frame = NSRect(x: marginX, y: countdown.frame.maxY + gap, width: width, height: titleHeight)
         } else {
             let w = min(380.0, bounds.width - marginX * 2)
             countdown.frame = NSRect(x: bounds.width - marginX - w, y: bounds.height - marginY - 68, width: w, height: 68)
@@ -206,7 +217,7 @@ final class RestBackdrop: NSView {
 
     func animateExit(reducedMotion: Bool, duration: TimeInterval) {
         let timing = CAMediaTimingFunction(controlPoints: 0.22, 1.0, 0.36, 1.0)
-        let overlays: [NSView] = [countdown, plaqueRule] + labels
+        let overlays: [NSView] = [countdown, restLabel, plaqueRule] + labels
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = reducedMotion ? min(0.18, duration) : min(0.22, duration * 0.5)
             ctx.timingFunction = timing
@@ -246,7 +257,7 @@ final class RestBackdrop: NSView {
     func display(_ path: String, caption nextCaption: SceneryCaption? = nil, jpeg: String? = nil) {
         guard source != path else { return }
         let local = path.wholeMatch(of: #/scenery/(morning|afternoon|evening|night)-[0-9]{2}\.avif/#) != nil
-        guard local || (path.wholeMatch(of: #/online/[0-9]{1,4}\.jpg/#) != nil && jpeg != nil) else { return }
+        guard local || (path.wholeMatch(of: #/online/[0-9]{1,12}\.jpg/#) != nil && jpeg != nil) else { return }
         source = path
         loading?.cancel()
         loading = Task { [weak self] in

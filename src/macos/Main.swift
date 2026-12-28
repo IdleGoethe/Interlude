@@ -119,7 +119,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     private var waitingDetailOpen = false
     private var inputAfterWake: TimeInterval = 0
     private var secondaryStatus: String {
-        waitingSince == nil ? (secondary.first?.hasPhoto == true ? lastText : "间奏 · 休息中     " + lastText) : "休息结束 · 点击空白处或按任意键返回"
+        waitingSince == nil ? lastText : "休息结束 · 点击空白处或按任意键返回"
     }
     private var previewStep = 0
     private let toast = NSPanel(contentRect: NSRect(origin: .zero, size: NoticeCardHostView.panelSize), styleMask: [.nonactivatingPanel, .borderless], backing: .buffered, defer: false)
@@ -1194,7 +1194,8 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 configureTrainingWindow(window)
             } else {
                 let backdrop = RestBackdrop(frame: NSRect(origin: .zero, size: frame.size))
-                backdrop.countdown.stringValue = entering ? "间奏 · 休息中" : secondaryStatus
+                backdrop.countdown.stringValue = entering ? "" : secondaryStatus
+                if waitingSince != nil { backdrop.setWaiting(true) }
                 if landscapes.indices.contains(index) {
                     let cap = landscapeCaptions.indices.contains(index) ? landscapeCaptions[index] : nil
                     backdrop.display(landscapes[index], caption: cap, jpeg: downloadedPhotos[landscapes[index]])
@@ -1754,6 +1755,15 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         case (1,"lock"):
             precondition(locked && !curtains.isEmpty && curtains.count == NSScreen.screens.count)
             precondition(landscapes.isEmpty && secondary.allSatisfy { !$0.hasPhoto })
+            let sample = RestBackdrop(frame: NSRect(x: 0, y: 0, width: 1884, height: 924))
+            sample.countdown.stringValue = "04:43"
+            for view in secondary + [sample] {
+                view.layoutSubtreeIfNeeded()
+                let group = view.restLabel.frame.union(view.countdown.frame)
+                precondition(!view.restLabel.isHidden && view.countdown.alignment == .center && view.restLabel.alignment == .center)
+                precondition(abs(group.midX - view.bounds.midX) < 1 && abs(group.midY - view.bounds.midY) < 1)
+            }
+            print("PASS: center training status and timer together on secondary screens")
             precondition(curtains.allSatisfy { window in NSScreen.screens.contains { $0.frame == window.frame } && !window.isVisible })
             print("Offscreen curtains: \(curtains.count), sizes: \(curtains.map { $0.frame.size })")
             let original = curtains
@@ -2019,6 +2029,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         for (index, backdrop) in secondary.enumerated() {
             await backdrop.loading?.value
             precondition(backdrop.source == landscapes[index + 1] && backdrop.hasPhoto)
+            precondition(backdrop.restLabel.isHidden && backdrop.countdown.alignment == .right)
             precondition(backdrop.bounds.size == curtains[index + 1].frame.size)
             let caption = landscapeCaptions[index + 1]
             let text = backdrop.subviews.compactMap { ($0 as? NSTextField)?.stringValue }.joined(separator: "\n")

@@ -34,17 +34,18 @@ scenario('副屏横竖屏逐张排版，在线照片只发送一次，倒计时�
   await page.emulateMedia({reducedMotion:'reduce'})
   await inspect(()=>{
     const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160
-    window.remote=Object.keys(ONLINE_SCENERY)[0]
-    sync({photo:remote,counter:'04:10',jpeg:canvas.toDataURL('image/jpeg').split(',')[1]})
+    window.remote='online/90919293.jpg'
+    window.caption={title:'随机风景',region:'山谷',coords:'26.50°N, 30.00°W',facts:['峡谷','河谷','长河'],intro:'河水沿山谷向下流淌。',detail:'本轮新返回的风景介绍。',credit:'摄影 · 山川'}
+    sync({photo:remote,counter:'04:10',caption,jpeg:canvas.toDataURL('image/jpeg').split(',')[1]})
   })
   await page.waitForSelector('img')
   assert.ok(await inspect(()=>{
     const image=document.querySelector('img');sync({photo:remote,counter:'04:09'})
-    return image.naturalWidth===3840 && document.querySelector('img')===image && document.getElementById('detail').textContent===ONLINE_SCENERY[remote].detail
+    return image.naturalWidth===3840 && document.querySelector('img')===image && document.getElementById('detail').textContent===window.caption.detail
   }))
   for (const [width,height] of [[800,600],[720,1280],[1440,900]]) {
     await page.setViewportSize({width,height})
-    const bad=await inspect(()=>Object.values({...SCENERY_META,...ONLINE_SCENERY}).filter(m=>{
+    const bad=await inspect(()=>Object.values(SCENERY_META).filter(m=>{
       applyMeta(m)
       const box=plaque.getBoundingClientRect()
       return box.top<timer.getBoundingClientRect().bottom || box.bottom>innerHeight || box.right>innerWidth || plaque.scrollWidth>plaque.clientWidth ||
@@ -53,101 +54,101 @@ scenario('副屏横竖屏逐张排版，在线照片只发送一次，倒计时�
     assert.deepEqual(bad,[],`${width}×${height}: ${bad.join(',')}`)
   }
 })
-scenario('在线图库与 150 张备用图不重样，每张都绑定 HTTPS 原图、摘要和中文地点卡',async({inspect})=>{
-  const {remote,local}=await inspect(()=>({remote:ONLINE_SCENERY,local:SCENERY_META}))
-  const unique=new Set(Object.values(local).map(item=>item.sourceUrl))
-  for (const period of ['morning','afternoon','evening','night']) assert.ok(Object.values(remote).filter(m=>m.period===period).length>=3)
-  for (const [key,m] of Object.entries(remote)) {
-    assert.match(key,/^online\/\d{1,4}\.jpg$/)
-    assert.match(m.imageUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//)
-    assert.match(m.sha256,/^[a-f0-9]{64}$/)
-    assert.ok(m.bytes>0 && m.bytes<=4194304)
-    assert.ok(m.title && m.region && m.detail.length>=40 && m.intro && m.facts.length===3 && m.photographer && m.license)
-    assert.equal(new URL(m.mapUrl).searchParams.get('q'),m.title)
-    assert.match(m.wikiUrl,/^https:\/\/(zh|en)\.wikipedia\.org\/wiki\//)
-    assert.match(m.sourceUrl,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
-    assert.ok(!unique.has(m.sourceUrl));unique.add(m.sourceUrl)
-  }
-})
-scenario('跟练时匿名预取、换练不重下，双屏分图与详情一致，返回时释放且下一轮避重',async({page,inspect,seek})=>{
-  await page.setViewportSize({width:1440,height:900})
-  await page.emulateMedia({reducedMotion:'reduce'})
+// MediaWiki responses are generated per round. The fixture serves no image
+// until the client has discovered its page, joined its filename and checked rights.
+async function mockScenery(page) {
   await page.addInitScript(()=>{
-    Date.prototype.getHours=()=>9;Math.random=()=>0
-    window.scenes=[];window.requests=[]
+    window.calls=[];window.scenes=[];window.roundNumber=0;window.mode='ok'
     window.webkit={messageHandlers:{interlude:{postMessage:data=>{if (data.command==='scenery') scenes.push(data)}}}}
+    window.realFetch=window.fetch
+    Math.random=()=>0
+    const results=pages=>Response.json({query:{pages}})
+    const file=id=>`New_${id}.jpg`
+    const article=id=>({pageid:id,title:`新发现${id}湖`,pageimage:file(id),coordinates:[{lat:26.5,lon:-30}],original:{width:5300,height:3400}})
+    const source=id=>({ns:6,title:'File:'+file(id).replaceAll('_',' '),imagerepository:'shared',imageinfo:[{
+      thumburl:`https://${mode==='host'?'thumb.wikimedia.org.other.test':'thumb.wikimedia.org'}/wikipedia/commons/thumb/a/a9/${file(id)}/3840px-${file(id)}?discard=1`,
+      mime:'image/jpeg',thumbwidth:3840,thumbheight:2370,extmetadata:{Artist:{value:'<a>风光摄影师</a>'},LicenseShortName:{value:mode==='rights'?'not allowed':'CC BY-SA 4.0'}}
+    }]})
+    window.fetch=async(url,opts)=>{
+      const u=new URL(url),args=u.searchParams
+      calls.push({host:u.hostname,sort:args.get('gsrsort'),topic:args.get('gsrsearch'),path:u.pathname,signal:opts.signal,
+        flags:[opts.credentials,opts.referrerPolicy,opts.cache,opts.redirect]})
+      if (mode==='offline') throw Error('offline')
+      if (mode==='pending') return new Promise((resolve,reject)=>opts.signal.addEventListener('abort',()=>reject(Error('aborted'))))
+      if (u.hostname==='zh.wikipedia.org') {
+        if (args.has('generator')) {
+          const id=90000000+(++window.roundNumber)*100
+          return results([article(90000101),article(id+1),article(id+2),{...article(id+3),title:'火车站'}])
+        }
+        const ids=args.get('titles').split('|').filter(t=>t.startsWith('新')).map(t=>Number(t.match(/\d+/)[0]))
+        return results(ids.flatMap(id=>[{...article(id),categories:[{title:'Category:林地湖泊'}],extract:'湖泊位于山地和森林之间，沿岸林木茂密。'+`第${id}个湖泊，湖水由附近山坡汇入，湖岸分布着针叶林，沿着湖边的小径可以看到对岸的山峰和开阔的谷地。`},source(id)]).reverse())
+      }
+      if (u.hostname!=='upload.wikimedia.org' || u.search) throw Error('unexpected URL')
+      if (mode==='size') return new Response(new Uint8Array(4194305),{headers:{'Content-Type':'image/jpeg'}})
+      if (mode==='html') return new Response('<html>')
+      const canvas=document.createElement('canvas');canvas.width=mode==='small'?1280:3840;canvas.height=mode==='small'?720:2160
+      return new Response(await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg')))
+    }
   })
   await page.reload()
-  await inspect(async()=>{
-    const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160
-    const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg'))
-    const digest=await crypto.subtle.digest('SHA-256',await jpeg.arrayBuffer())
-    for (const m of Object.values(ONLINE_SCENERY)) {
-      m.bytes=jpeg.size;m.sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
-    }
-    window.realFetch=window.fetch
-    window.fetch=async(url,{credentials,referrerPolicy,cache,redirect})=>{
-      requests.push([url,credentials,referrerPolicy,cache,redirect]);return new Response(jpeg)
-    }
-    prefs.sound=false;start('eye');prepareWallpapers(2);act('swap');prepareWallpapers(2)
-  })
-  await page.waitForFunction(()=>session.scenery.ready.filter(Boolean).length===2)
-  const calls=await inspect(()=>requests)
-  assert.equal(calls.length,2);assert.notEqual(calls[0][0],calls[1][0])
-  for (const r of calls) assert.deepEqual(r.slice(1),['omit','no-referrer','no-store','error'])
-  await seek(250)
-  await page.waitForFunction(()=>scenes.length===1)
-  const state=await inspect(()=>{
-    const {photos,captions,downloads}=scenes[0],m=ONLINE_SCENERY[photos[0]],secondary=ONLINE_SCENERY[photos[1]]
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.evaluate(()=>{prefs.sound=false})
+}
+scenario('每轮向线上随机检索；能显示构建时未知的照片，双屏保持对应图文并避开最近地点',async({page,inspect,seek})=>{
+  await page.setViewportSize({width:1440,height:900});await mockScenery(page)
+  await inspect(async()=>{start('eye');const ready=prepareWallpapers(2);act('swap');prepareWallpapers(2);await ready})
+  await seek(250);await page.waitForFunction(()=>scenes.length===1)
+  assert.deepEqual(await inspect(()=>{
+    const {photos,captions,downloads}=scenes[0]
     openScenerySheet();window.firstUrl=session.photo.src
-    return [firstUrl.startsWith('blob:'),session.photo.naturalWidth,byId('sheetDetail').textContent===m.detail,
-      captions[1].detail===secondary.detail,!!downloads[photos[1]],new Set(photos).size,
+    return [calls.length,calls[0].sort,calls.every(c=>c.flags.join()==='omit,no-referrer,no-store,error'),
+      firstUrl.startsWith('blob:'),session.photo.naturalWidth,byId('sheetDetail').textContent.includes('90000101'),
+      captions[1].detail.includes('90000102'),!!downloads[photos[1]],new Set(photos).size,
       !!prefs.landscapeHistory.morning,JSON.stringify(prefs).includes('blob:'),prefs.recentPhotos.length]
-  })
-  assert.deepEqual(state,[true,3840,true,true,true,150,false,false,2])
+  }),[4,'random',true,true,3840,true,true,true,150,false,false,2])
   await seek(301)
   assert.ok(await inspect(()=>session.scene==='waiting' && session.photo.src===firstUrl))
   assert.ok(await inspect(async()=>{
-    finish('done');start('eye');prepareWallpapers(1)
-    const fresh=requests.slice(0,2).every(call=>call[0]!==requests[2][0]);finish('skip')
+    finish('done');start('eye');await prepareWallpapers(1)
+    const fresh=session.scenery.ready[0]?.meta.title==='新发现90000201湖';finish('skip')
     try {await realFetch.call(window,firstUrl);return false} catch {return fresh}
   }))
 })
-scenario('关闭联网后重开仍生效；弱网立即用本地 4K，跳过和中断取消预取',async({page,inspect,click,seek})=>{
-  await page.addInitScript(()=>{
-    window.chrome ??= {};window.chrome.webview={postMessage:()=>{}}
-    window.pendingPhotos=[];window.fetch=(url,{signal})=>new Promise((resolve,reject)=>{
-      pendingPhotos.push(signal);signal.addEventListener('abort',()=>reject(Error('aborted')))
-    })
-  })
-  await page.reload();await click('settings');await click('tabTempo');await page.uncheck('#onlinePhotos');await click('save');await page.reload()
-  assert.deepEqual(await inspect(()=>{prefs.sound=false;start('eye');prepareWallpapers(1);finish('skip');return [prefs.onlinePhotos,pendingPhotos.length]}),[false,0])
-  await inspect(()=>{prefs.onlinePhotos=true;start('eye');prepareWallpapers(12)})
+scenario('关闭联网后重开仍生效；弱网立即用本地 4K，跳过和中断取消检索',async({page,inspect,click,seek})=>{
+  await mockScenery(page)
+  await click('settings');await click('tabTempo');await page.uncheck('#onlinePhotos');await click('save');await page.reload()
+  assert.deepEqual(await inspect(()=>{prefs.sound=false;start('eye');prepareWallpapers(1);finish('skip');return [prefs.onlinePhotos,calls.length]}),[false,0])
+  await inspect(()=>{prefs.onlinePhotos=true;mode='pending';start('eye');prepareWallpapers(12)})
   await seek(30);await page.waitForSelector('img.landscape')
-  assert.deepEqual(await inspect(()=>[pendingPhotos.length,pendingPhotos.every(x=>x.aborted),session.photo.naturalWidth,session.photo.naturalHeight]),[3,true,3840,2160])
+  assert.deepEqual(await inspect(()=>[calls.length,calls.every(x=>x.signal.aborted),session.photo.naturalWidth,session.photo.naturalHeight]),[1,true,3840,2160])
   assert.ok(await inspect(()=>{
     finish('skip');start('eye');prepareWallpapers(1);finish('skip');start('eye');prepareWallpapers(1);setActivity('camera')
-    return !session && pendingPhotos.length===5 && pendingPhotos.every(x=>x.aborted)
+    return !session && calls.length===3 && calls.every(x=>x.signal.aborted)
   }))
 })
-scenario('拒绝非图库域名、错误类型、响应过大、摘要不符和超时',async({inspect})=>{
+scenario('拒绝非图源域名、未知许可、过大或不够 4K 的响应；超时、断网都不会替换本地图',async({page,inspect})=>{
+  await mockScenery(page)
   const result=await inspect(async()=>{
-    const item={...Object.values(ONLINE_SCENERY)[0],bytes:3}
-    const signal=new AbortController().signal
-    const attempts=[]
-    window.fetch=async url=>{attempts.push(url);return new Response(new Uint8Array(3),{headers:{'Content-Type':'image/jpeg'}})}
-    const rejects=async m=>{try {await loadWallpaper(m,signal,false);return false} catch {return true}}
-    const invalid=await rejects({...item,imageUrl:'https://upload.wikimedia.org.example.org/image.jpg'})
-    const wrongDigest=await rejects(item),oversize=await rejects({...item,bytes:2})
-    window.fetch=async()=>new Response('<html>')
-    const html=await rejects(item)
-    let abort
-    window.setTimeout=(fn,ms)=>{if (ms===15000) abort=fn}
-    window.fetch=(url,{signal})=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('timeout'))))
-    const timedOut=rejects(item);abort()
-    return [invalid,attempts.length,wrongDigest,oversize,html,await timedOut]
+    const rejected=[]
+    for (const value of ['host','rights','html','small','size','offline','pending']) {
+      mode=value;calls.length=0;start('eye')
+      const original=window.setTimeout
+      if (value==='pending') window.setTimeout=(fn,ms)=>original(fn,ms===15000?0:ms)
+      await prepareWallpapers(1);window.setTimeout=original
+      if (!session.scenery.ready.length) rejected.push(value)
+      if (['host','rights'].includes(value) && !calls.every(c=>c.host==='zh.wikipedia.org')) throw Error('untrusted download')
+      if (calls.length>8) throw Error('unbounded requests')
+      finish('skip')
+    }
+    return rejected
   })
-  assert.deepEqual(result,[true,2,true,true,true,true])
+  assert.deepEqual(result,['host','rights','html','small','size','offline','pending'])
+})
+scenario('实时看点中的标记只作纯文本，不作为页面内容执行',async({inspect})=>{
+  assert.ok(await inspect(()=>{
+    const box=document.createElement('div'),text='<img src=x onerror="alert(1)">'
+    showFacts(box,[text]);return box.innerText===text && box.querySelector('img')===null
+  }))
 })
 scenario('四个时段共 150 张离线 4K 风景，每轮不重复且换轮不连播',async({inspect})=>{
   const result=await inspect(async()=>{
