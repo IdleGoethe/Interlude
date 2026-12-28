@@ -102,6 +102,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     private var verifyReducedMotionOverride: Bool?
     private var lastExitDuration: TimeInterval = 0
     private var landscapes: [String] = []
+    private var downloadedPhotos: [String: String] = [:]
     private var landscapeCaptions: [SceneryCaption] = []
     private var trainingDisplay: CGDirectDisplayID?
     private var priorApp: NSRunningApplication?
@@ -1196,7 +1197,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 backdrop.countdown.stringValue = entering ? "间奏 · 休息中" : secondaryStatus
                 if landscapes.indices.contains(index) {
                     let cap = landscapeCaptions.indices.contains(index) ? landscapeCaptions[index] : nil
-                    backdrop.display(landscapes[index], caption: cap)
+                    backdrop.display(landscapes[index], caption: cap, jpeg: downloadedPhotos[landscapes[index]])
                 }
                 window.contentView = backdrop
                 secondary.append(backdrop)
@@ -1289,6 +1290,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         secondary.removeAll()
         landscapes.removeAll()
         landscapeCaptions.removeAll()
+        downloadedPhotos.removeAll()
     }
 
     private func finishPendingUncover(restoreMainIfNeeded: Bool = true) {
@@ -1343,6 +1345,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         secondary.removeAll()
         landscapes.removeAll()
         landscapeCaptions.removeAll()
+        downloadedPhotos.removeAll()
 
         // Apple Design §1 & §3: Frame 0 click-through + immediate focus handoff back to workspace
         for window in departing {
@@ -1505,7 +1508,9 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             }
             setLoginItem(enabled)
         case "reminder": showReminder(data)
-        case "lock": cover(compact: data["compact"] as? Bool ?? false)
+        case "lock":
+            cover(compact: data["compact"] as? Bool ?? false)
+            if locked && !verifying { player.evaluateJavaScript("prepareWallpapers(\(NSScreen.screens.count))") }
         case "windowMode" where locked:
             guard let requested = data["compact"] as? Bool, requested != compact else { return }
             compact = requested
@@ -1529,23 +1534,11 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         case "scenery" where locked:
             guard let photos = data["photos"] as? [String] else { return }
             landscapes = photos
-            if let rawCaptions = data["captions"] as? [[String: Any]] {
-                landscapeCaptions = rawCaptions.map { item in
-                    SceneryCaption(
-                        title: item["title"] as? String ?? "",
-                        region: item["region"] as? String ?? "",
-                        intro: item["intro"] as? String ?? "",
-                        topBright: (item["topTone"] as? String) == "bright",
-                        trScrim: CGFloat(item["trScrim"] as? Double ?? 0.42),
-                        blScrim: CGFloat(item["blScrim"] as? Double ?? 0.54)
-                    )
-                }
-            } else {
-                landscapeCaptions = []
-            }
+            downloadedPhotos = data["downloads"] as? [String: String] ?? [:]
+            landscapeCaptions = (data["captions"] as? [[String: Any]] ?? []).map(SceneryCaption.init)
             for (index, (backdrop, path)) in zip(secondary, photos.dropFirst()).enumerated() {
                 let cap = landscapeCaptions.indices.contains(index + 1) ? landscapeCaptions[index + 1] : nil
-                backdrop.display(path, caption: cap)
+                backdrop.display(path, caption: cap, jpeg: downloadedPhotos[path])
             }
         case "tick" where locked && waitingSince == nil:
             lastPulse = Date()
@@ -1848,9 +1841,9 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                         }
                     }
                     await saveWeb("app-rest-default")
-                    for (tag, photo) in [("app-rest-verified-braies", "scenery/afternoon-01.webp"),
-                                         ("app-rest-bright-kythira", "scenery/afternoon-08.webp"),
-                                         ("app-rest-unverified-scene", "scenery/morning-01.webp")] {
+                    for (tag, photo) in [("app-rest-verified-braies", "scenery/afternoon-01.avif"),
+                                         ("app-rest-bright-kythira", "scenery/afternoon-08.avif"),
+                                         ("app-rest-unverified-scene", "scenery/morning-01.avif")] {
                         _ = try? await player.evaluateJavaScript("""
                         new Promise(res => {
                           const orig = nextLandscape;
@@ -1876,11 +1869,8 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                     // Also render an offscreen secondary RestBackdrop bitmap with verified caption
                     let sampleBackdrop = RestBackdrop(frame: NSRect(x: 0, y: 0, width: 1280, height: 720))
                     sampleBackdrop.countdown.stringValue = "04:12"
-                    sampleBackdrop.display("scenery/afternoon-01.webp", caption: SceneryCaption(
-                        title: "布莱埃斯湖", region: "意大利南蒂罗尔",
-                        intro: "多洛米蒂山谷深处的冰川高山湖，碧蓝湖水映着石灰岩峭壁与木船。",
-                        topBright: false, trScrim: 0.34, blScrim: 0.50
-                    ))
+                    let sample = landscapes.firstIndex(of: "scenery/afternoon-03.avif")!
+                    sampleBackdrop.display(landscapes[sample], caption: landscapeCaptions[sample])
                     await sampleBackdrop.loading?.value
                     sampleBackdrop.layoutSubtreeIfNeeded()
                     if let bmp = sampleBackdrop.bitmapImageRepForCachingDisplay(in: sampleBackdrop.bounds) {
@@ -2030,6 +2020,12 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             await backdrop.loading?.value
             precondition(backdrop.source == landscapes[index + 1] && backdrop.hasPhoto)
             precondition(backdrop.bounds.size == curtains[index + 1].frame.size)
+            let caption = landscapeCaptions[index + 1]
+            let text = backdrop.subviews.compactMap { ($0 as? NSTextField)?.stringValue }.joined(separator: "\n")
+            precondition(caption.facts.count == 3 && caption.detail.count >= 40)
+            for field in [caption.title, caption.region, caption.coords, caption.intro, caption.detail, caption.credit] + caption.facts {
+                precondition(!field.isEmpty && text.contains(field), "Missing secondary scenery field")
+            }
         }
         print("PASS: distinct rest wallpapers across \(curtains.count) screens: \(landscapes.prefix(curtains.count))")
     }

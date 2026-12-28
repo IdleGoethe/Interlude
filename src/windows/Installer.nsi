@@ -78,6 +78,23 @@ Function un.onInit
   SetRegView 64
 FunctionEnd
 
+!macro RemoveWallpaperSet ext
+  ; Do not delete other files matching a wildcard in this directory.
+  Push $R0
+  Push $R1
+  ${For} $R0 1 38
+    IntFmt $R1 "%02u" $R0
+    Delete "$INSTDIR\web\scenery\morning-$R1.${ext}"
+    Delete "$INSTDIR\web\scenery\afternoon-$R1.${ext}"
+    ${If} $R0 < 38
+      Delete "$INSTDIR\web\scenery\evening-$R1.${ext}"
+      Delete "$INSTDIR\web\scenery\night-$R1.${ext}"
+    ${EndIf}
+  ${Next}
+  Pop $R1
+  Pop $R0
+!macroend
+
 !macro RemoveProgramFiles
   Delete "$INSTDIR\Interlude.exe"
   Delete "$INSTDIR\Interlude.ico"
@@ -90,10 +107,9 @@ FunctionEnd
   Delete "$INSTDIR\web\index.html"
   Delete "$INSTDIR\web\app.js"
   Delete "$INSTDIR\web\backdrop.html"
-  Delete "$INSTDIR\web\scenery\morning-??.webp"
-  Delete "$INSTDIR\web\scenery\afternoon-??.webp"
-  Delete "$INSTDIR\web\scenery\evening-??.webp"
-  Delete "$INSTDIR\web\scenery\night-??.webp"
+  !insertmacro RemoveWallpaperSet webp
+  !insertmacro RemoveWallpaperSet avif
+  Delete "$INSTDIR\web\scenery\online.js"
   Delete "$INSTDIR\web\scenery\CREDITS.txt"
   Delete "$INSTDIR\web\scenery\meta.js"
   RMDir "$INSTDIR\web\scenery"
@@ -137,6 +153,11 @@ Section "Interlude"
     StrCpy $INSTDIR "$Backup"
     !insertmacro RemoveProgramFiles
     Pop $INSTDIR
+  ${EndIf}
+  ; A conventional reinstall (not staged update) can leave the previous set behind.
+  ${If} $Upgrade != 1
+  ${AndIf} ${FileExists} "$INSTDIR\web\scenery\night-37.avif"
+    !insertmacro RemoveWallpaperSet webp
   ${EndIf}
   CreateShortcut "$SMPROGRAMS\间奏 · Interlude.lnk" "$INSTDIR\Interlude.exe"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "间奏 · Interlude"

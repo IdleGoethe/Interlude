@@ -4,7 +4,152 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const scenarios=[]
 function scenario(name,run){scenarios.push({name,run})}
-scenario('四个时段共 150 张离线 1080p 风景，每轮不重复且换轮不连播',async({inspect})=>{
+scenario('百内国家公园副屏有完整介绍、坐标、看点和摄影署名，等待时不遮挡提示',async({page,inspect})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.addInitScript(()=>{
+    window.chrome ??= {}
+    window.chrome.webview=new EventTarget()
+    window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
+  })
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
+  await inspect(()=>sync({photo:'scenery/afternoon-03.avif',counter:'04:12'}))
+  await page.waitForSelector('#plaque:not([hidden])')
+  const {text,meta}=await inspect(()=>({text:document.getElementById('plaque').innerText,meta:SCENERY_META['scenery/afternoon-03.avif']}))
+  for (const part of [meta.title,meta.region,meta.intro,meta.detail,...meta.facts,'50.94°S','73.41°W',meta.photographer,meta.license]) assert.ok(text.includes(part),part)
+  await inspect(()=>sync({photo:'scenery/afternoon-03.avif',counter:'休息结束 · 点击空白处或按任意键返回'}))
+  for (const [width,height] of [[1280,720],[720,1280],[800,600]]) {
+    await page.setViewportSize({width,height})
+    assert.ok(await inspect(()=>{
+      const card=document.getElementById('plaque'),box=card.getBoundingClientRect()
+      return box.top>document.querySelector('main').getBoundingClientRect().bottom && box.bottom<=innerHeight && card.scrollWidth<=card.clientWidth
+    }))
+  }
+})
+scenario('副屏横竖屏逐张排版，在线照片只发送一次，倒计时刷新不丢详情',async({page,inspect})=>{
+  await page.addInitScript(()=>{
+    window.chrome ??= {};window.chrome.webview=new EventTarget()
+    window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
+  })
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await inspect(()=>{
+    const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160
+    window.remote=Object.keys(ONLINE_SCENERY)[0]
+    sync({photo:remote,counter:'04:10',jpeg:canvas.toDataURL('image/jpeg').split(',')[1]})
+  })
+  await page.waitForSelector('img')
+  assert.ok(await inspect(()=>{
+    const image=document.querySelector('img');sync({photo:remote,counter:'04:09'})
+    return image.naturalWidth===3840 && document.querySelector('img')===image && document.getElementById('detail').textContent===ONLINE_SCENERY[remote].detail
+  }))
+  for (const [width,height] of [[800,600],[720,1280],[1440,900]]) {
+    await page.setViewportSize({width,height})
+    const bad=await inspect(()=>Object.values({...SCENERY_META,...ONLINE_SCENERY}).filter(m=>{
+      applyMeta(m)
+      const box=plaque.getBoundingClientRect()
+      return box.top<timer.getBoundingClientRect().bottom || box.bottom>innerHeight || box.right>innerWidth || plaque.scrollWidth>plaque.clientWidth ||
+        ![m.title,m.region,m.intro,m.detail,...m.facts,m.photographer,m.license].every(field=>plaque.innerText.includes(field))
+    }).map(m=>m.title))
+    assert.deepEqual(bad,[],`${width}×${height}: ${bad.join(',')}`)
+  }
+})
+scenario('在线图库与 150 张备用图不重样，每张都绑定 HTTPS 原图、摘要和中文地点卡',async({inspect})=>{
+  const {remote,local}=await inspect(()=>({remote:ONLINE_SCENERY,local:SCENERY_META}))
+  const unique=new Set(Object.values(local).map(item=>item.sourceUrl))
+  for (const period of ['morning','afternoon','evening','night']) assert.ok(Object.values(remote).filter(m=>m.period===period).length>=3)
+  for (const [key,m] of Object.entries(remote)) {
+    assert.match(key,/^online\/\d{1,4}\.jpg$/)
+    assert.match(m.imageUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//)
+    assert.match(m.sha256,/^[a-f0-9]{64}$/)
+    assert.ok(m.bytes>0 && m.bytes<=4194304)
+    assert.ok(m.title && m.region && m.detail.length>=40 && m.intro && m.facts.length===3 && m.photographer && m.license)
+    assert.equal(new URL(m.mapUrl).searchParams.get('q'),m.title)
+    assert.match(m.wikiUrl,/^https:\/\/(zh|en)\.wikipedia\.org\/wiki\//)
+    assert.match(m.sourceUrl,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    assert.ok(!unique.has(m.sourceUrl));unique.add(m.sourceUrl)
+  }
+})
+scenario('跟练时匿名预取、换练不重下，双屏分图与详情一致，返回时释放且下一轮避重',async({page,inspect,seek})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.addInitScript(()=>{
+    Date.prototype.getHours=()=>9;Math.random=()=>0
+    window.scenes=[];window.requests=[]
+    window.webkit={messageHandlers:{interlude:{postMessage:data=>{if (data.command==='scenery') scenes.push(data)}}}}
+  })
+  await page.reload()
+  await inspect(async()=>{
+    const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160
+    const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg'))
+    const digest=await crypto.subtle.digest('SHA-256',await jpeg.arrayBuffer())
+    for (const m of Object.values(ONLINE_SCENERY)) {
+      m.bytes=jpeg.size;m.sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
+    }
+    window.realFetch=window.fetch
+    window.fetch=async(url,{credentials,referrerPolicy,cache,redirect})=>{
+      requests.push([url,credentials,referrerPolicy,cache,redirect]);return new Response(jpeg)
+    }
+    prefs.sound=false;start('eye');prepareWallpapers(2);act('swap');prepareWallpapers(2)
+  })
+  await page.waitForFunction(()=>session.scenery.ready.filter(Boolean).length===2)
+  const calls=await inspect(()=>requests)
+  assert.equal(calls.length,2);assert.notEqual(calls[0][0],calls[1][0])
+  for (const r of calls) assert.deepEqual(r.slice(1),['omit','no-referrer','no-store','error'])
+  await seek(250)
+  await page.waitForFunction(()=>scenes.length===1)
+  const state=await inspect(()=>{
+    const {photos,captions,downloads}=scenes[0],m=ONLINE_SCENERY[photos[0]],secondary=ONLINE_SCENERY[photos[1]]
+    openScenerySheet();window.firstUrl=session.photo.src
+    return [firstUrl.startsWith('blob:'),session.photo.naturalWidth,byId('sheetDetail').textContent===m.detail,
+      captions[1].detail===secondary.detail,!!downloads[photos[1]],new Set(photos).size,
+      !!prefs.landscapeHistory.morning,JSON.stringify(prefs).includes('blob:'),prefs.recentPhotos.length]
+  })
+  assert.deepEqual(state,[true,3840,true,true,true,150,false,false,2])
+  await seek(301)
+  assert.ok(await inspect(()=>session.scene==='waiting' && session.photo.src===firstUrl))
+  assert.ok(await inspect(async()=>{
+    finish('done');start('eye');prepareWallpapers(1)
+    const fresh=requests.slice(0,2).every(call=>call[0]!==requests[2][0]);finish('skip')
+    try {await realFetch.call(window,firstUrl);return false} catch {return fresh}
+  }))
+})
+scenario('关闭联网后重开仍生效；弱网立即用本地 4K，跳过和中断取消预取',async({page,inspect,click,seek})=>{
+  await page.addInitScript(()=>{
+    window.chrome ??= {};window.chrome.webview={postMessage:()=>{}}
+    window.pendingPhotos=[];window.fetch=(url,{signal})=>new Promise((resolve,reject)=>{
+      pendingPhotos.push(signal);signal.addEventListener('abort',()=>reject(Error('aborted')))
+    })
+  })
+  await page.reload();await click('settings');await click('tabTempo');await page.uncheck('#onlinePhotos');await click('save');await page.reload()
+  assert.deepEqual(await inspect(()=>{prefs.sound=false;start('eye');prepareWallpapers(1);finish('skip');return [prefs.onlinePhotos,pendingPhotos.length]}),[false,0])
+  await inspect(()=>{prefs.onlinePhotos=true;start('eye');prepareWallpapers(12)})
+  await seek(30);await page.waitForSelector('img.landscape')
+  assert.deepEqual(await inspect(()=>[pendingPhotos.length,pendingPhotos.every(x=>x.aborted),session.photo.naturalWidth,session.photo.naturalHeight]),[3,true,3840,2160])
+  assert.ok(await inspect(()=>{
+    finish('skip');start('eye');prepareWallpapers(1);finish('skip');start('eye');prepareWallpapers(1);setActivity('camera')
+    return !session && pendingPhotos.length===5 && pendingPhotos.every(x=>x.aborted)
+  }))
+})
+scenario('拒绝非图库域名、错误类型、响应过大、摘要不符和超时',async({inspect})=>{
+  const result=await inspect(async()=>{
+    const item={...Object.values(ONLINE_SCENERY)[0],bytes:3}
+    const signal=new AbortController().signal
+    const attempts=[]
+    window.fetch=async url=>{attempts.push(url);return new Response(new Uint8Array(3),{headers:{'Content-Type':'image/jpeg'}})}
+    const rejects=async m=>{try {await loadWallpaper(m,signal,false);return false} catch {return true}}
+    const invalid=await rejects({...item,imageUrl:'https://upload.wikimedia.org.example.org/image.jpg'})
+    const wrongDigest=await rejects(item),oversize=await rejects({...item,bytes:2})
+    window.fetch=async()=>new Response('<html>')
+    const html=await rejects(item)
+    let abort
+    window.setTimeout=(fn,ms)=>{if (ms===15000) abort=fn}
+    window.fetch=(url,{signal})=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('timeout'))))
+    const timedOut=rejects(item);abort()
+    return [invalid,attempts.length,wrongDigest,oversize,html,await timedOut]
+  })
+  assert.deepEqual(result,[true,2,true,true,true,true])
+})
+scenario('四个时段共 150 张离线 4K 风景，每轮不重复且换轮不连播',async({inspect})=>{
   const result=await inspect(async()=>{
     const files=[]
     for (const [period,count] of Object.entries(landscapeCounts)) {
@@ -14,7 +159,7 @@ scenario('四个时段共 150 张离线 1080p 风景，每轮不重复且换轮�
         const photo=new Image()
         photo.src=file
         await photo.decode()
-        if (photo.naturalWidth!==1920 || photo.naturalHeight!==1080) throw Error(file)
+        if (photo.naturalWidth!==3840 || photo.naturalHeight!==2160) throw Error(file)
         files.push(file)
       }
     }
@@ -60,17 +205,17 @@ scenario('离线风景跨时段自动切换，换图保留计时，图片缺失�
   await inspect(()=>{prefs.sound=false;start('eye')})
   assert.equal(await page.locator('.landscape').count(),0)
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   const initial=await inspect(()=>[session.start,session.limit,today().length])
   await click('scenery')
-  await page.waitForSelector('img[src="scenery/morning-02.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-02.avif"]')
   assert.deepEqual(await inspect(()=>[session.start,session.limit,today().length]),initial)
   await click('skip');await page.reload();await click('eye');await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-03.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-03.avif"]')
   const before=await inspect(()=>{Date.prototype.getHours=()=>12;return session.start})
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   assert.equal(await inspect(()=>session.start),before)
-  await click('skip');await inspect(()=>{nextLandscape=()=>'scenery/missing.webp'})
+  await click('skip');await inspect(()=>{nextLandscape=()=>'scenery/missing.avif'})
   await click('eye');await seek(30)
   await page.waitForFunction(()=>session.photo?.complete && !session.photo.naturalWidth)
   assert.equal(await page.locator('.rest .valley').isVisible(),true)
@@ -124,25 +269,25 @@ scenario('Windows 副屏等比铺满，更新倒计时不重新加载图片，�
     window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
   })
   await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
-  await inspect(()=>sync({photo:'scenery/night-03.webp',counter:'间奏 · 04:00'}))
-  await page.waitForSelector('img[src="scenery/night-03.webp"]')
+  await inspect(()=>sync({photo:'scenery/night-03.avif',counter:'间奏 · 04:00'}))
+  await page.waitForSelector('img[src="scenery/night-03.avif"]')
   assert.deepEqual(await inspect(()=>{
     const image=document.querySelector('img')
     window.original=image
     return [image.width,image.height,getComputedStyle(image).objectFit]
   }),[720,1280,'cover'])
-  await inspect(()=>sync({photo:'scenery/night-03.webp',counter:'已暂停'}))
+  await inspect(()=>sync({photo:'scenery/night-03.avif',counter:'已暂停'}))
   assert.equal(await page.locator('main').textContent(),'已暂停')
   assert.equal(await inspect(()=>original===document.querySelector('img')),true)
-  const failure=page.waitForEvent('requestfailed',request=>request.url().endsWith('/night-99.webp'))
-  await inspect(()=>sync({photo:'scenery/night-99.webp',counter:'间奏 · 03:59'}))
+  const failure=page.waitForEvent('requestfailed',request=>request.url().endsWith('/night-99.avif'))
+  await inspect(()=>sync({photo:'scenery/night-99.avif',counter:'间奏 · 03:59'}))
   await failure
   assert.equal(await inspect(()=>original.isConnected),true)
   await inspect(()=>{
-    sync({photo:'scenery/night-06.webp',counter:'间奏 · 03:58'})
-    sync({photo:'scenery/night-07.webp',counter:'间奏 · 03:58'})
+    sync({photo:'scenery/night-06.avif',counter:'间奏 · 03:58'})
+    sync({photo:'scenery/night-07.avif',counter:'间奏 · 03:58'})
   })
-  await page.waitForSelector('img[src="scenery/night-07.webp"]')
+  await page.waitForSelector('img[src="scenery/night-07.avif"]')
   assert.equal(await page.locator('img').count(),1)
 })
 scenario('右下角小窗默认关闭，设置可取消并保存，临时切换不改下一轮',async({page,inspect,click,seek})=>{
@@ -201,7 +346,7 @@ scenario('Windows 等待页点击地图时，预约保留且手动目标是地�
     window.events=[];window.chrome ??= {};window.chrome.webview={postMessage:m=>events.push(m)}
   })
   await page.reload()
-  await inspect(()=>{nextLandscape=()=>'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{nextLandscape=()=>'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
   await page.waitForSelector('#sceneryPlaque:not([hidden])')
   await click('sceneryDetail')
@@ -1131,13 +1276,13 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   await page.setViewportSize({width:1440,height:900})
   await page.emulateMedia({reducedMotion:'reduce'})
   await inspect(()=>{
-    window.seq=['scenery/afternoon-01.webp','scenery/afternoon-08.webp','scenery/morning-01.webp']
-    nextLandscape=()=>window.seq.shift() || 'scenery/night-12.webp'
+    window.seq=['scenery/afternoon-01.avif','scenery/afternoon-08.avif','scenery/morning-01.avif']
+    nextLandscape=()=>window.seq.shift() || 'scenery/night-12.avif'
     prefs.sound=false
     start('eye')
   })
   await seek(30)
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   const verifiedState=await inspect(()=>{
     const headerBox=app.querySelector('header').getBoundingClientRect()
     const clockBox=byId('restClock').getBoundingClientRect()
@@ -1190,7 +1335,7 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
 
   // ArrowRight while detail sheet is open live-syncs sheet to next verified landmark (Kythira)
   await page.keyboard.press('ArrowRight')
-  await page.waitForSelector('img[src="scenery/afternoon-08.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-08.avif"]')
   assert.deepEqual(await inspect(()=>[byId('sceneryTitle').textContent,byId('sheetTitle').textContent,app.dataset.topTone]),['基西拉岛','基西拉岛','bright'])
 
   // Pressing Esc closes the detail sheet FIRST without exiting rest!
@@ -1199,7 +1344,7 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
 
   // Button click switches to morning-01 (now verified Mount Fuji!)
   await click('scenery')
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   assert.deepEqual(await inspect(()=>[
     byId('sceneryTitle').textContent,
     byId('sceneryRegionText').textContent,
@@ -1231,9 +1376,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
     }}}}
   })
   await page.reload()
-  await inspect(()=>{window.seq=['scenery/morning-01.webp','scenery/afternoon-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.seq=['scenery/morning-01.avif','scenery/afternoon-01.avif'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   const nativeTopRight=await inspect(()=>{
     const h=app.querySelector('header').getBoundingClientRect()
     const m=byId('windowMode').getBoundingClientRect()
@@ -1306,9 +1451,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   assert.equal(flushed.extCalls[0].exitRest,false)
 
   // Verify meeting interruption during rest does NOT pop queued browser tabs over the meeting
-  await inspect(()=>{window.extCalls.length=0;window.unlockCalls.length=0;window.seq=['scenery/morning-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.extCalls.length=0;window.unlockCalls.length=0;window.seq=['scenery/morning-01.avif'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   await click('sceneryDetail')
   await click('openSceneryWiki')
   await inspect(()=>setActivity('meeting'))
@@ -1316,9 +1461,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   await inspect(()=>setActivity(''))
 
   // Verify waiting (post-break) screen keeps plaque & detail sheet interactive, ignores mouse move, and opens immediately when clicked
-  await inspect(()=>{window.extCalls.length=0;window.inspectCalls.length=0;window.seq=['scenery/night-02.webp'];nextLandscape=()=>window.seq.shift()||'scenery/night-02.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.extCalls.length=0;window.inspectCalls.length=0;window.seq=['scenery/night-02.avif'];nextLandscape=()=>window.seq.shift()||'scenery/night-02.avif';prefs.sound=false;start('eye')})
   await seek(301)
-  await page.waitForSelector('img[src="scenery/night-02.webp"]')
+  await page.waitForSelector('img[src="scenery/night-02.avif"]')
   await page.mouse.move(700,450)
   const waitingReady=await inspect(()=>{
     const explore=app.querySelector('.rest-explore').getBoundingClientRect()
@@ -1347,13 +1492,13 @@ scenario('macOS 已约 8 个页面时，等待页新点的原图不占预约名�
   await page.reload()
   await inspect(()=>{
     const photos=['morning-01','morning-02','morning-03']
-    nextLandscape=()=>'scenery/'+photos.shift()+'.webp'
+    nextLandscape=()=>'scenery/'+photos.shift()+'.avif'
     prefs.sound=false;start('eye')
   })
   await seek(30)
   for (let i=1;i<=3;i++){
     if (i!==1) await click('scenery')
-    await page.waitForSelector(`#sceneryPlaque[data-photo="scenery/morning-0${i}.webp"]`)
+    await page.waitForSelector(`#sceneryPlaque[data-photo="scenery/morning-0${i}.avif"]`)
     await click('sceneryDetail')
     await click('openSceneryWiki')
     await click('openSceneryMap')
@@ -1428,16 +1573,16 @@ scenario('Windows 副屏 backdrop.html 切图同步壁纸地名简介与明暗�
     window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
   })
   await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
-  await inspect(()=>sync({photo:'scenery/afternoon-01.webp',counter:'04:12'}))
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await inspect(()=>sync({photo:'scenery/afternoon-01.avif',counter:'04:12'}))
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   assert.deepEqual(await inspect(()=>[
     document.getElementById('place').textContent,
     document.getElementById('region').textContent,
     document.getElementById('intro').textContent.length>10,
     document.body.dataset.topTone
   ]),['布莱埃斯湖','意大利南蒂罗尔',true,'dark'])
-  await inspect(()=>sync({photo:'scenery/afternoon-08.webp',counter:'04:10'}))
-  await page.waitForSelector('img[src="scenery/afternoon-08.webp"]')
+  await inspect(()=>sync({photo:'scenery/afternoon-08.avif',counter:'04:10'}))
+  await page.waitForSelector('img[src="scenery/afternoon-08.avif"]')
   assert.deepEqual(await inspect(()=>[document.getElementById('place').textContent,document.body.dataset.topTone]),['基西拉岛','bright'])
 })
 scenario('预告支持 +1/+5/+15 多档延后、自定义推迟、立即休息与跳过本轮',async({inspect})=>{

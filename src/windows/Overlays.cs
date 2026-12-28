@@ -51,7 +51,7 @@ namespace Interlude
     {
         private readonly Label countdown;
         private WebView2 backdrop;
-        private string photo;
+        private string photo, pendingJpeg;
         private bool ready;
         internal Curtain(Rectangle bounds, Action dismiss)
         {
@@ -71,8 +71,12 @@ namespace Interlude
         private void RefreshPhoto()
         {
             if (!ready || IsDisposed) return;
-            var message = new JavaScriptSerializer().Serialize(new { photo, counter = countdown.Text });
-            try { backdrop.CoreWebView2.PostWebMessageAsJson(message); }
+            try
+            {
+                var json = new JavaScriptSerializer { MaxJsonLength = 6 * 1024 * 1024 };
+                backdrop.CoreWebView2.PostWebMessageAsJson(json.Serialize(new { photo, counter = countdown.Text, jpeg = pendingJpeg }));
+                pendingJpeg = null; // Never retransmit image data on timer ticks.
+            }
             catch (Exception error) when (error is InvalidOperationException || error is System.Runtime.InteropServices.COMException)
             {
                 ShowCountdown();
@@ -85,9 +89,10 @@ namespace Interlude
             if (!IsDisposed) countdown.BringToFront();
         }
 
-        internal async void ShowPhoto(string path, CoreWebView2Environment environment)
+        internal async void ShowPhoto(string path, CoreWebView2Environment environment, string jpeg = null)
         {
             photo = path;
+            pendingJpeg = jpeg;
             if (backdrop != null) { RefreshPhoto(); return; }
             const string entry = "https://" + Desktop.Host + "/backdrop.html";
             backdrop = new WebView2 { Dock = DockStyle.Fill, TabStop = false, Enabled = false, DefaultBackgroundColor = BackColor };

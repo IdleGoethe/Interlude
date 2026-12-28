@@ -9,6 +9,23 @@ struct SceneryCaption: Equatable {
     let topBright: Bool
     let trScrim: CGFloat
     let blScrim: CGFloat
+    let coords: String
+    let facts: [String]
+    let detail: String
+    let credit: String
+
+    init(_ item: [String: Any]) {
+        title = item["title"] as? String ?? ""
+        region = item["region"] as? String ?? ""
+        coords = item["coords"] as? String ?? ""
+        facts = item["facts"] as? [String] ?? []
+        intro = item["intro"] as? String ?? ""
+        detail = item["detail"] as? String ?? ""
+        credit = item["credit"] as? String ?? ""
+        topBright = (item["topTone"] as? String) == "bright"
+        trScrim = CGFloat(item["trScrim"] as? Double ?? 0.42)
+        blScrim = CGFloat(item["blScrim"] as? Double ?? 0.54)
+    }
 }
 
 @MainActor
@@ -18,9 +35,13 @@ final class RestBackdrop: NSView {
     private let trScrimLayer = CAGradientLayer()
     private let blScrimLayer = CAGradientLayer()
     private let plaqueRule = NSView()
-    private let placeLabel = NSTextField(labelWithString: "")
-    private let regionLabel = NSTextField(labelWithString: "")
+    private let placeLabel = NSTextField(wrappingLabelWithString: "")
+    private let regionLabel = NSTextField(wrappingLabelWithString: "")
+    private let factsLabel = NSTextField(wrappingLabelWithString: "")
     private let introLabel = NSTextField(wrappingLabelWithString: "")
+    private let detailLabel = NSTextField(wrappingLabelWithString: "")
+    private let creditLabel = NSTextField(wrappingLabelWithString: "")
+    private var labels: [NSTextField] { [placeLabel, regionLabel, factsLabel, introLabel, detailLabel, creditLabel] }
     private var caption: SceneryCaption?
     private var waiting = false
     private(set) var source: String?
@@ -60,24 +81,20 @@ final class RestBackdrop: NSView {
         plaqueRule.isHidden = true
         addSubview(plaqueRule)
 
-        placeLabel.font = NSFont(name: "Songti SC", size: 28) ?? .systemFont(ofSize: 26, weight: .medium)
-        placeLabel.textColor = NSColor(srgbRed: 250/255, green: 248/255, blue: 244/255, alpha: 0.98)
-        placeLabel.shadow = makeShadow(opacity: 0.42, radius: 14)
-        placeLabel.isHidden = true
-        addSubview(placeLabel)
-
-        regionLabel.font = .systemFont(ofSize: 12, weight: .regular)
-        regionLabel.textColor = NSColor(srgbRed: 247/255, green: 245/255, blue: 240/255, alpha: 0.86)
-        regionLabel.shadow = makeShadow(opacity: 0.55, radius: 8)
-        regionLabel.isHidden = true
-        addSubview(regionLabel)
-
-        introLabel.font = .systemFont(ofSize: 13.5, weight: .regular)
-        introLabel.textColor = NSColor(srgbRed: 247/255, green: 245/255, blue: 240/255, alpha: 0.90)
-        introLabel.maximumNumberOfLines = 2
-        introLabel.shadow = makeShadow(opacity: 0.52, radius: 10)
-        introLabel.isHidden = true
-        addSubview(introLabel)
+        placeLabel.font = NSFont(name: "Songti SC", size: 30) ?? .systemFont(ofSize: 28, weight: .medium)
+        regionLabel.font = .systemFont(ofSize: 13)
+        factsLabel.font = .systemFont(ofSize: 13, weight: .medium)
+        introLabel.font = .systemFont(ofSize: 15, weight: .medium)
+        detailLabel.font = .systemFont(ofSize: 14)
+        creditLabel.font = .systemFont(ofSize: 12)
+        for label in labels {
+            label.textColor = NSColor(srgbRed: 250/255, green: 248/255, blue: 244/255, alpha: label === creditLabel ? 0.78 : 0.97)
+            label.shadow = makeShadow(opacity: 0.65, radius: 8)
+            label.maximumNumberOfLines = 0
+            label.isHidden = true
+            addSubview(label)
+        }
+        factsLabel.textColor = NSColor(srgbRed: 1, green: 0.9, blue: 0.71, alpha: 1)
 
         updateScrims()
         layoutContent()
@@ -132,7 +149,7 @@ final class RestBackdrop: NSView {
 
     private func updateScrims() {
         let trAlpha = (!hasPhoto || waiting) ? 0.0 : (caption?.topBright == true ? 0.0 : (caption?.trScrim ?? 0.42))
-        let blAlpha = hasPhoto ? (caption?.blScrim ?? 0.54) : 0.0
+        let blAlpha = hasPhoto ? max(0.76, caption?.blScrim ?? 0.54) : 0.0
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         trScrimLayer.colors = [
@@ -149,37 +166,31 @@ final class RestBackdrop: NSView {
     private func layoutContent() {
         let marginX = min(56.0, max(24.0, bounds.width * 0.04))
         let marginY = min(48.0, max(24.0, bounds.height * 0.045))
-        if waiting || !hasPhoto {
+        let showPlaque = hasPhoto && caption != nil
+        plaqueRule.isHidden = !showPlaque
+        var y = marginY
+        let width = max(120, min(560, bounds.width - 2 * marginX - 16, max(420, bounds.width * 0.45)))
+        let gap: CGFloat = bounds.height < 680 ? 5 : 9
+        for label in labels.reversed() {
+            label.isHidden = !showPlaque || label.stringValue.isEmpty
+            if label.isHidden { continue }
+            label.preferredMaxLayoutWidth = width
+            let height = ceil(label.fittingSize.height)
+            label.frame = NSRect(x: marginX + 16, y: y, width: width, height: height)
+            y += height + gap
+        }
+        plaqueRule.frame = NSRect(x: marginX, y: marginY + 2, width: 1.5, height: max(0, y - gap - marginY - 4))
+        blScrimLayer.endPoint.y = min(1, max(0.46, (y + 200) / max(1, bounds.height)))
+        if waiting && hasPhoto {
+            let y = max(bounds.midY - 22, plaqueRule.frame.maxY + 12)
+            countdown.frame = NSRect(x: marginX, y: min(y, bounds.height - marginY - 48), width: bounds.width - marginX * 2, height: 48)
+        } else if !hasPhoto {
             countdown.frame = NSRect(x: marginX, y: bounds.midY - 22, width: max(120, bounds.width - marginX * 2), height: 48)
         } else {
             let w = min(380.0, bounds.width - marginX * 2)
             countdown.frame = NSRect(x: bounds.width - marginX - w, y: bounds.height - marginY - 68, width: w, height: 68)
         }
 
-        let showPlaque = hasPhoto && caption != nil
-        plaqueRule.isHidden = !showPlaque
-        placeLabel.isHidden = !showPlaque
-        regionLabel.isHidden = !showPlaque || (caption?.region.isEmpty ?? true)
-        introLabel.isHidden = !showPlaque || (caption?.intro.isEmpty ?? true)
-        guard showPlaque else { return }
-
-        let maxW = min(420.0, max(200.0, bounds.width * 0.46))
-        introLabel.preferredMaxLayoutWidth = maxW - 18
-        let introH = introLabel.isHidden ? 0 : ceil(introLabel.fittingSize.height)
-        let regionH: CGFloat = regionLabel.isHidden ? 0 : 18
-        let placeH: CGFloat = 36
-        var y = marginY
-        if !introLabel.isHidden {
-            introLabel.frame = NSRect(x: marginX + 16, y: y, width: maxW - 16, height: introH)
-            y += introH + 6
-        }
-        if !regionLabel.isHidden {
-            regionLabel.frame = NSRect(x: marginX + 16, y: y, width: maxW - 16, height: regionH)
-            y += regionH + 4
-        }
-        placeLabel.frame = NSRect(x: marginX + 16, y: y, width: maxW - 16, height: placeH)
-        let totalH = (y + placeH) - marginY
-        plaqueRule.frame = NSRect(x: marginX, y: marginY + 2, width: 1.5, height: max(24, totalH - 4))
     }
 
     func animateEnter(reducedMotion: Bool, duration: TimeInterval) {
@@ -195,7 +206,7 @@ final class RestBackdrop: NSView {
 
     func animateExit(reducedMotion: Bool, duration: TimeInterval) {
         let timing = CAMediaTimingFunction(controlPoints: 0.22, 1.0, 0.36, 1.0)
-        let overlays: [NSView] = [countdown, plaqueRule, placeLabel, regionLabel, introLabel]
+        let overlays: [NSView] = [countdown, plaqueRule] + labels
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = reducedMotion ? min(0.18, duration) : min(0.22, duration * 0.5)
             ctx.timingFunction = timing
@@ -232,15 +243,21 @@ final class RestBackdrop: NSView {
         }
     }
 
-    func display(_ path: String, caption nextCaption: SceneryCaption? = nil) {
-        guard source != path, path.wholeMatch(of: #/scenery/(morning|afternoon|evening|night)-[0-9]{2}\.webp/#) != nil,
-              let url = Bundle.main.resourceURL?.appendingPathComponent(path) else { return }
+    func display(_ path: String, caption nextCaption: SceneryCaption? = nil, jpeg: String? = nil) {
+        guard source != path else { return }
+        let local = path.wholeMatch(of: #/scenery/(morning|afternoon|evening|night)-[0-9]{2}\.avif/#) != nil
+        guard local || (path.wholeMatch(of: #/online/[0-9]{1,4}\.jpg/#) != nil && jpeg != nil) else { return }
         source = path
-        caption = nextCaption
         loading?.cancel()
         loading = Task { [weak self] in
             let image = await Task.detached(priority: .userInitiated) { () -> CGImage? in
-                guard let file = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+                let file: CGImageSource?
+                if local, let url = Bundle.main.resourceURL?.appendingPathComponent(path) {
+                    file = CGImageSourceCreateWithURL(url as CFURL, nil)
+                } else if let jpeg, let bytes = Data(base64Encoded: jpeg) {
+                    file = CGImageSourceCreateWithData(bytes as CFData, nil)
+                } else { return nil }
+                guard let file else { return nil }
                 return CGImageSourceCreateImageAtIndex(file, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
             }.value
             guard let self, !Task.isCancelled, let image else { return }
@@ -250,9 +267,17 @@ final class RestBackdrop: NSView {
                 fade.type = .fade
                 photo.add(fade, forKey: "scenery")
             }
+            caption = nextCaption
             photo.contents = image
             placeLabel.stringValue = caption?.title ?? ""
-            regionLabel.stringValue = caption?.region ?? ""
+            regionLabel.stringValue = [caption?.region, caption?.coords].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "   ·   ")
+            factsLabel.stringValue = caption?.facts.joined(separator: "   /   ") ?? ""
+            let style = NSMutableParagraphStyle()
+            style.lineSpacing = 4
+            detailLabel.attributedStringValue = NSAttributedString(string: caption?.detail ?? "", attributes: [
+                .font: detailLabel.font!, .foregroundColor: detailLabel.textColor!, .paragraphStyle: style
+            ])
+            creditLabel.stringValue = caption?.credit ?? ""
             introLabel.stringValue = caption?.intro ?? ""
             updateScrims()
             if !waiting { applyTopTone() }

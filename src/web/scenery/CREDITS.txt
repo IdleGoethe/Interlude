@@ -1,6 +1,7 @@
 Interlude rest backgrounds
 Each photograph retains the license or public domain status listed below.
-The app distributes 1920 × 1080 WebP renditions, cropped or resized to fit.
+The app distributes 3840 × 2160 AVIF renditions, cropped or resized to fit.
+The optional online photographs are loaded from Wikimedia Commons for one break.
 Adaptations of CC BY-SA images retain the same CC BY-SA license and version.
 
 Unsplash License https://unsplash.com/license
@@ -15,162 +16,205 @@ CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 
 File | Location | Photographer | License | Source
-afternoon-01.webp | 布莱埃斯湖 (意大利南蒂罗尔) | Pietro De Grandi | Unsplash License | https://images.unsplash.com/photo-1501785888041-af3ef285b470
-afternoon-02.webp | 马略卡岛 (西班牙巴利阿里群岛) | Stefan Kunze | Unsplash License | https://unsplash.com/photos/1-C334jLxG0
-afternoon-03.webp | 百内国家公园 (智利巴塔哥尼亚) | Pedro Szekely | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg
-afternoon-04.webp | 杜米托尔国家公园 (黑山共和国) | Aleksandra Boguslawska | Unsplash License | https://unsplash.com/photos/c54ZhWDLEDo
-afternoon-05.webp | 布道岩 (挪威吕瑟峡湾) | Oleksii Topolianskyi | Unsplash License | https://unsplash.com/photos/-oWyJoSqBRM
-afternoon-06.webp | 岚山竹林 (日本京都嵯峨野) | Ståle Grut | Unsplash License | https://unsplash.com/photos/NUgw97CVdAk
-afternoon-07.webp | 采尔马特雪峰 (瑞士瓦莱州) | Andras Toth | Unsplash License | https://unsplash.com/photos/E9CrQou9K0Y
-afternoon-08.webp | 基西拉岛 (希腊爱奥尼亚海) | Mikkel Jönck Schmidt | Unsplash License | https://unsplash.com/photos/SR68yPh06As
-afternoon-09.webp | 喀纳斯湖 (中国新疆阿勒泰) | Wang Xiaozhe and Meng Jie Taken in Jul. 2005 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lake_Kanas.jpg
-afternoon-10.webp | 塞里雅兰瀑布 (冰岛南部高地) | Jeff Sheldon | Unsplash License | https://unsplash.com/photos/SdSc4sWVMRU
-afternoon-11.webp | 库克山 · 胡克山谷 (新西兰南岛) | Pseudopanax | Public domain | https://commons.wikimedia.org/wiki/File:Hooker_Valley_in_front_of_Mount_Cook_Range.jpg
-afternoon-12.webp | 九寨沟 · 五花海 (中国四川阿坝) | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg
-afternoon-13.webp | 大棱镜温泉 (美国怀俄明 · 黄石) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg
-afternoon-14.webp | 瓦纳卡湖 (新西兰奥塔哥) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakeWanakaNov272024.jpg
-afternoon-15.webp | 特卡波湖 (新西兰坎特伯雷) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakeTekapoNov242024_05.jpg
-afternoon-16.webp | 火山口湖 (美国俄勒冈州) | John Manard | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Crater_Lake_National_Park_(2023).jpg
-afternoon-17.webp | 纳木错 (中国西藏) | Peter Vigier | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Namtso-and-holy-rock.jpg
-afternoon-18.webp | 图恩湖 (瑞士伯尔尼州) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Thun_(view_from_the_east).jpg
-afternoon-19.webp | 科莫湖 (意大利伦巴第) | Luca Casartelli | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg
-afternoon-20.webp | 拉瓦雷多三峰 (意大利多洛米蒂山区) | Tiia Monto | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg
-afternoon-21.webp | 盖朗厄尔峡湾 (挪威默勒鲁姆斯达尔郡) | Andreas Trepte | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg
-afternoon-22.webp | 克尔卡瀑布群 (克罗地亚达尔马提亚) | Rkoster | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Krkawatervallen.jpg
-afternoon-23.webp | 新天鹅堡 (德国巴伐利亚州) | AuHaidhausen | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg
-afternoon-24.webp | 埃特勒塔 (法国诺曼底) | Jörg Braukmann | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vue_d%27%C3%89tretat.jpg
-afternoon-25.webp | 莫赫悬崖 (爱尔兰克莱尔郡) | Bjørn Christian Tørrissen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG
-afternoon-26.webp | 巨人堤道 (英国北爱尔兰) | code poet on flickr. | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg
-afternoon-27.webp | 奎雷英山崖 (英国苏格兰斯凯岛) | Colin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:North_over_the_Quiraing,_Isle_of_Skye.jpg
-afternoon-28.webp | 阿贝尔塔斯曼海岸 (新西兰南岛北部) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:AnchorageBayNZDec022024_02.jpg
-afternoon-29.webp | 莫雷阿岛 (法属波利尼西亚社会群岛) | DANIEL JULIE from Paris, France | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:DSC00042_Polyn%C3%A9sia_Moor%C3%A9a_Island_Motu_Mo%C3%A9a_Lagoon_and_transportation_Boat_(8076082190).jpg
-afternoon-30.webp | 威美亚峡谷 (美国夏威夷考艾岛) | Aaronbernstein | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Waimea_Canyon_mar_2010.jpg
-afternoon-31.webp | 科罗拉达湖 (玻利维亚波托西省) | madras91 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Laguna_Colorada_(15764090609).jpg
-afternoon-32.webp | 死亡谷白泥滩 (纳米比亚纳米布沙漠) | Bjørn Christian Tørrissen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Deadvlei_in_the_morning.JPG
-afternoon-33.webp | 瓦迪拉姆 (约旦南部) | Daniel Case | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mountain_in_Wadi_Rum,_Jordan.jpg
-afternoon-34.webp | 棉花堡 (土耳其代尼兹利省) | Biologg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg
-afternoon-35.webp | 张掖彩色丘陵 (中国甘肃张掖) | H2v5o68z | CC0 | https://commons.wikimedia.org/wiki/File:Zhangye_National_Geopark_5.jpg
-afternoon-36.webp | 布莱斯岩柱群 (美国犹他州) | King of Hearts | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg
-afternoon-37.webp | 尼亚加拉瀑布 (加拿大与美国边境) | Saffron Blaze | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg
-afternoon-38.webp | 佩尼达岛 (印度尼西亚巴厘岛东南) | Georgi Kovachev | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Broken_Bay,_Nusa_Penida.jpg
-evening-01.webp | 伦迪岛 (英国德文郡) | Leah Tardivel | Unsplash License | https://unsplash.com/photos/v8-AqxWvb6A
-evening-02.webp | 教会山 (冰岛斯奈山半岛) | Anjali Kiggal | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kirkjufell_in_Iceland.jpg
-evening-03.webp | 纪念碑谷 (美国犹他 / 亚利桑那州) | Domenico Convertini | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg
-evening-04.webp | 圣托里尼 · 伊亚 (希腊爱琴海) | TomasEE | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg
-evening-05.webp | 科罗拉多大峡谷 (美国亚利桑那州) | Lennart Sikkema | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg
-evening-06.webp | 班登海岸 (美国俄勒冈州) | Jenna Beekhuis | Unsplash License | https://unsplash.com/photos/Bm0Ja6LZWl4
-evening-07.webp | 圣莫尼卡码头 (美国加利福尼亚州) | Tim Mossholder | Unsplash License | https://unsplash.com/photos/P3ek4SMx_kc
-evening-08.webp | 精致拱门 · 拱门国家公园 (美国犹他州) | Palacemusic | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg
-evening-09.webp | 十二使徒岩 (澳大利亚维多利亚州) | Michael J Fromholtz | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg
-evening-10.webp | 马丘比丘 (秘鲁库斯科 · 安第斯) | Draceane | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg
-evening-11.webp | 五渔村 (意大利利古里亚) | Bruno Rijsman | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cinque_Terre_(Italy,_October_2020)_-_24_(50543603956).jpg
-evening-12.webp | 圣米歇尔山 (法国诺曼底) | Amaustan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg
-evening-13.webp | 雷尼尔山 (美国华盛顿州) | Caleb Riston | CC0 | https://commons.wikimedia.org/wiki/File:Rainier20200906.jpg
-evening-14.webp | 舒克桑山 (美国华盛顿州) | BiggusDiccus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MyShuksanSunset.jpg
-evening-15.webp | 贡嘎山 (中国四川甘孜) | xin.tang | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%98%8E.jpg
-evening-16.webp | 艾琳多南城堡 (英国苏格兰高地) | Syxaxis Photography | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Eilean_Donan_at_Dusk.jpg
-evening-17.webp | 乌鲁鲁 (澳大利亚北领地) | Ek2030372672 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:ULURU.jpg
-evening-18.webp | 纳帕利海岸 (美国夏威夷考艾岛) | Dcrjsr | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:NaPali_overlook_Kalalau_Valley.jpg
-evening-19.webp | 乌尤尼盐沼 (玻利维亚波托西省) | Christopher Crouzet | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Reflection_on_the_Salar_de_Uyuni,_bolivia.jpg
-evening-20.webp | 白沙漠 (埃及新河谷省) | L-BBE | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Al_Farafrah,_New_Valley_Governorate,_Egypt_-_panoramio_(21).jpg
-evening-21.webp | 恶地国家公园 (美国南达科他州) | DimiTalen | CC0 | https://commons.wikimedia.org/wiki/File:View_of_badland_formations_during_golden_hour_from_Cedar_Pass_Campground,_Badlands_National_Park,_2009.jpg
-evening-22.webp | 故宫 (中国北京) | Pixelflake | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg
-evening-23.webp | 哈利法塔 (阿联酋迪拜) | imran shahabuddin | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg
-evening-24.webp | 迪拜码头 (阿联酋迪拜) | Norlando Pobre | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg
-evening-25.webp | 圣母百花大教堂 (意大利佛罗伦萨) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Florence_Cathedral_seen_from_Piazzale_Michelangelo_night_dllu.jpg
-evening-26.webp | 威斯敏斯特桥 (英国伦敦) | Martin Dunst | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Westminster_Bridge_and_Palace_of_Westminster.jpg
-evening-27.webp | 金门大桥 (美国旧金山湾区) | Brocken Inaglory | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg
-evening-28.webp | 西雅图中心 (美国华盛顿州) | Jeffery Hayes | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Seattle_Center_as_night_falls.jpg
-evening-29.webp | 岚山渡月桥 (日本京都) | Basile Morin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Togetsu-ky%C5%8D_bridge_at_golden_hour,_Kyoto,_Japan.jpg
-evening-30.webp | 大阪城 (日本大阪) | Luka Peternel | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Osaka-Castle-twilight-2016-Luka-Peternel.jpg
-evening-31.webp | 仙女座山 (加拿大阿尔伯塔省) | Ethan Sahagun | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Mount_Andromeda_at_dusk,_Jasper_National_Park,_Alberta,_Canada.jpg
-evening-32.webp | 森瓦普塔瀑布 (加拿大阿尔伯塔省) | Guavila | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sunwapta_Falls_sunset.jpg
-evening-33.webp | 帕拉纳尔望远镜阵列 (智利阿塔卡马沙漠) | ESO/G. Hüdepohl (atacamaphoto.com) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Paranal_and_the_Pacific_at_sunset_(dsc4088,_retouched,_cropped).jpg
-evening-34.webp | 圣路易斯谷沙丘湿地 (美国科罗拉多州) | NPS/Patrick Myers | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Sandhill_Cranes_Dancing,_Dunes,_and_Mount_Herard_at_Sunset_(16536237127).jpg
-evening-35.webp | 米苏里纳湖 (意大利威尼托) | Giampaolo.Trapasso / ThomasKloiber | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lago_di_misurina.jpg
-evening-36.webp | 圣斯特凡岛 (黑山布德瓦海岸) | Marcin Konsek | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sveti_Stefan_(06).jpg
-evening-37.webp | 遇龙河 (中国广西阳朔) | Qeqertaq | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Yulong.JPG
-morning-01.webp | 富士山 (日本山梨 / 静冈县) | Suicasmo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg
-morning-02.webp | 桂林漓江 (中国广西桂林) | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:87318-Li-River.jpg
-morning-03.webp | 巴特皮尔蒙特森林 (德国下萨克森州) | Sebastian Unrau | Unsplash License | https://unsplash.com/photos/CoD2Q92UaEg
-morning-04.webp | 优胜美地山谷 (美国加利福尼亚州) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg
-morning-05.webp | 梦莲湖 (加拿大阿尔伯塔 · 班夫) | Gorgo | Public domain | https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
-morning-06.webp | 卡帕多西亚 (土耳其安纳托利亚) | Arian Zwegers | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg
-morning-07.webp | 贝恩多兰山谷 (英国苏格兰高地) | Michal Klajban | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_small_loch_in_the_saddle_between_Beinn_an_Dothaidh_and_Beinn_Dorain,_Scotland_01.jpg
-morning-08.webp | 劳特布龙嫩山谷 (瑞士伯尔尼高地) | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg
-morning-09.webp | 马特宏峰 · 采尔马特 (瑞士瓦莱州) | Samuel Zeller | Unsplash License | https://unsplash.com/photos/9RqA6tnT0gA
-morning-10.webp | 张家界 · 武陵源 (中国湖南张家界) | chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg
-morning-11.webp | 哈尔施塔特 (奥地利萨尔茨卡默古特) | C.Stadler/Bwag | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG
-morning-12.webp | 法尔扎雷戈山口 (意大利多洛米蒂) | Ales Krivec | Unsplash License | https://unsplash.com/photos/OmelL9tVVno
-morning-13.webp | 黄山 (中国安徽黄山) | Chi King | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg
-morning-14.webp | 布莱德湖 (斯洛文尼亚西北部) | Kemalcan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sunrise_at_Lake_Bled.jpg
-morning-15.webp | 马瑟森湖 (新西兰南岛西海岸) | Pseudopanax at English Wikipedia | Public domain | https://commons.wikimedia.org/wiki/File:Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg
-morning-16.webp | 翡翠湖 (加拿大不列颠哥伦比亚省) | Smith609 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Emerald_lake.jpg
-morning-17.webp | 胡德山 (美国俄勒冈州) | Kevin Crosby | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Oregon_Mount_Hood_from_Trillium_Lake_2024.jpg
-morning-18.webp | 栗色双峰 (美国科罗拉多州) | John Fowler from Placitas, NM, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Alpenglow_Maroon_Bells,_Maroon_Lake,_Colorado.jpg
-morning-19.webp | 迪纳利峰 (美国阿拉斯加州) | Denali National Park and Preserve | Public domain | https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg
-morning-20.webp | 锡安峡谷 (美国犹他州) | NPS/Sierra Coon | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Morning_Fog_on_the_Towers_of_the_Virgin.jpg
-morning-21.webp | 龙脊梯田 (中国广西龙胜) | severin.stalder | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:LongshengRiceTerrace.jpg
-morning-22.webp | 峨眉山 (中国四川乐山) | George N | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg
-morning-23.webp | 泰山 (中国山东泰安) | AlexHe34 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunrise_viewed_from_Mount_Tai.jpg
-morning-24.webp | 三清山 (中国江西上饶) | Dcpeets | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sanqingshan_sunrise_python.jpg
-morning-25.webp | 布罗莫火山 (印度尼西亚东爪哇) | Thomas Hirsch (= user Ravn) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mount_Bromo_at_sunrise,_showing_its_volcanoes_and_Mount_Semeru_(background).jpg
-morning-26.webp | 吴哥窟 (柬埔寨暹粒) | Bjørn Christian Tørrissen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg
-morning-27.webp | 白川乡 (日本岐阜县) | 663highland | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg
-morning-28.webp | 斯科加瀑布 (冰岛南岸) | Alpár Bakó | CC0 | https://commons.wikimedia.org/wiki/File:Skogafoss_At_Night_(167821181).jpeg
-morning-29.webp | 萨克森瑞士 (德国萨克森州) | Merops | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lilienstein_Saxon_Switzerland.jpg
-morning-30.webp | 米尔福德峡湾 (新西兰南岛西南部) | Maros M r a z (Maros) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG
-morning-31.webp | 罗赖马山 (南美圭亚那高原) | Paolo Costa Baldi | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Roraima3_(79).JPG
-morning-32.webp | 戈基奥湖群 (尼泊尔昆布地区) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Gokyo_Ri_summit,_Gokyo_Lake,_Nepal,_Himalayas.jpg
-morning-33.webp | 八达岭长城 (中国北京延庆) | Reinhold Möller (Ermell) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peking_Grosse_Mauer-20071019-RM-115708.jpg
-morning-34.webp | 面包山 (巴西里约热内卢) | Donatas Dabravolskas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sugarloaf_Sunrise_2.jpg
-morning-35.webp | 罗威纳海岸 (印度尼西亚巴厘岛北部) | Michelle Maria | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Dolphins_and_Sunrise_in_Lovina,_Indonesia_Bali_-_panoramio.jpg
-morning-36.webp | 太浩湖 (美国加利福尼亚州与内华达州) | Lara Farhadi | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Tahoe_North_Shore_from_the_East_Shore.jpg
-morning-37.webp | 珠穆朗玛峰 (中国西藏与尼泊尔交界) | Rdevany | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg
-morning-38.webp | 哈姆诺伊渔村 (挪威罗弗敦群岛) | Bjørn Christian Tørrissen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hamnoey2016.jpg
-night-01.webp | 莫埃纳 · 多洛米蒂 (意大利特伦蒂诺) | Benjamin Voros | Unsplash License | https://images.unsplash.com/photo-1519681393784-d120267933ba
-night-02.webp | 特罗姆瑟 (挪威北极圈) | Marcelo Quinan | Unsplash License | https://unsplash.com/photos/R3pUGn5YiTg
-night-03.webp | 莫尔旺 · 萨沃礼拜堂 (法国勃艮第) | Benh LIEU SONG | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Savault_Chapel_Under_Milky_Way_BLS.jpg
-night-04.webp | 米湖 (冰岛东北部) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:039_Northern_lights_over_M%C3%BDvatn_(Iceland)_Photo_by_Giles_Laurent.jpg
-night-05.webp | 托尼格罗夫湖 (美国犹他州) | Greg Rakozy | Unsplash License | https://unsplash.com/photos/0LU4vO5iFpM
-night-06.webp | 罗弗敦群岛 · 弗拉克斯塔 (挪威诺尔兰郡) | Johannes Groll followhansi | CC0 | https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg
-night-07.webp | 厄希嫩湖 (瑞士伯尔尼高地) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg
-night-08.webp | 蓝石峰 (巴西圣埃斯皮里图州) | EduardoMSNeves | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pedra_Azul_Milky_Way.jpg
-night-09.webp | 阿比斯库国家公园 (瑞典拉普兰) | Pavel.shyshkouski | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aurora_in_Abisko_near_Tornetr%C3%A4sk.jpg
-night-10.webp | 杰古沙龙冰河湖 (冰岛瓦特纳冰川) | Pierre Bouillot | Unsplash License | https://unsplash.com/photos/FRYtAMzphLs
-night-11.webp | 西庸城堡 · 日内瓦湖 (瑞士沃州) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg
-night-12.webp | 阿斯塔峰 (意大利特伦蒂诺) | Vincentiu Solomon | Unsplash License | https://images.unsplash.com/photo-1419242902214-272b3f66ee7a
-night-13.webp | 洞爷湖 (日本北海道) | Photos of Japan | CC0 | https://commons.wikimedia.org/wiki/File:Lake_T%C5%8Dya_at_night.jpg
-night-14.webp | 约书亚树国家公园 (美国加利福尼亚州) | InceptedNoggin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Joshua_Tree_at_night.jpg
-night-15.webp | 外滩 (中国上海) | Mr. Tickle | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bund_at_night.jpg
-night-16.webp | 太平山顶 (中国香港) | Benh LIEU SONG (Flickr) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg
-night-17.webp | 滨海湾金沙 (新加坡滨海湾) | Ivan Bandura | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_at_twilight_(6810544192).jpg
-night-18.webp | 金庙 (印度旁遮普邦阿姆利则) | Bijay Chaurasia | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Golden_Temple_night_view_-_IMG_6323-2.jpg
-night-19.webp | 匈牙利国会大厦 (匈牙利布达佩斯) | Aleksander Kracht-Winter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_(Night)_by_AKW.jpg
-night-20.webp | 塞切尼链桥 (匈牙利布达佩斯) | Wilfredo Rodríguez (Wilfredor) | CC0 | https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg
-night-21.webp | 圣伯多禄大殿 (梵蒂冈) | Eugene Pivovarov | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_(notte).jpg
-night-22.webp | 伦敦塔桥 (英国伦敦) | Fuzzypiggy | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg
-night-23.webp | 查理大桥 (捷克布拉格) | Jorge Royan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Night_view_of_the_Castle_and_Charles_Bridge,_Prague_-_8034.jpg
-night-24.webp | 帕拉纳尔天文台 (智利安托法加斯塔大区) | ESO/Yuri Beletsky | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg
-night-25.webp | 拉西拉天文台 (智利科金博大区) | ESO/José Francisco Salgado | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Milky_Way_Shines_over_Snowy_La_Silla.jpg
-night-26.webp | 奥瓦乔莫天然桥 (美国犹他州) | NPS / Jacob W. Frank | Public domain | https://commons.wikimedia.org/wiki/File:Night_sky_at_Owachomo_Bridge.jpg
-night-27.webp | 悉尼歌剧院 (澳大利亚新南威尔士州) | Boyd159 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_At_Night_2.jpg
-night-28.webp | 旧金山湾大桥 (美国加利福尼亚州) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:San_Francisco_Bay_Bridge_Western_Span_at_night.jpg
-night-29.webp | 曼哈顿大桥 (美国纽约) | Sjg310 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_at_Night.jpg
-night-30.webp | 温哥华科学馆 (加拿大不列颠哥伦比亚省) | Kenny Louie from Vancouver, Canada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Vancouver_and_Science_World_blue_hour_dusk_2008.jpg
-night-31.webp | 东京塔 (日本东京港区) | Melv_L - MACASR | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_(1).jpg
-night-32.webp | 函馆山 (日本北海道) | User:Satellizer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Evening_view_of_Hakodate_city_from_Mount_Hakodate.jpg
-night-33.webp | 清水寺 (日本京都东山) | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_autumn_night.jpg
-night-34.webp | 姬路城 (日本兵库县) | Corpse Reviver | Public domain | https://commons.wikimedia.org/wiki/File:Blue_Himeji_Castle_at_night_09.jpg
-night-35.webp | 里亚托桥 (意大利威尼斯) | Livioandronico2013 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rialto_Bridge_at_night2.jpg
-night-36.webp | 迈泰奥拉石林 (希腊色萨利) | Argiriskaramouzas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B5%CF%84%CE%B5%CF%89%CF%81%CE%B1_by_night.jpg
-night-37.webp | 大沙丘星空 (美国科罗拉多州) | NPS/Patrick Myers | Public domain | https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg
+afternoon-01.avif | 布莱埃斯湖 (意大利南蒂罗尔) | Pietro De Grandi | Unsplash License | https://images.unsplash.com/photo-1501785888041-af3ef285b470
+afternoon-02.avif | 马略卡岛 (西班牙巴利阿里群岛) | Stefan Kunze | Unsplash License | https://unsplash.com/photos/1-C334jLxG0
+afternoon-03.avif | 百内国家公园 (智利巴塔哥尼亚) | Pedro Szekely | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg
+afternoon-04.avif | 杜米托尔国家公园 (黑山共和国) | Aleksandra Boguslawska | Unsplash License | https://unsplash.com/photos/c54ZhWDLEDo
+afternoon-05.avif | 布道岩 (挪威吕瑟峡湾) | Oleksii Topolianskyi | Unsplash License | https://unsplash.com/photos/-oWyJoSqBRM
+afternoon-06.avif | 岚山竹林 (日本京都嵯峨野) | Ståle Grut | Unsplash License | https://unsplash.com/photos/NUgw97CVdAk
+afternoon-07.avif | 采尔马特雪峰 (瑞士瓦莱州) | Andras Toth | Unsplash License | https://unsplash.com/photos/E9CrQou9K0Y
+afternoon-08.avif | 基西拉岛 (希腊爱奥尼亚海) | Mikkel Jönck Schmidt | Unsplash License | https://unsplash.com/photos/SR68yPh06As
+afternoon-09.avif | 黄龙彩池 (中国四川阿坝) | chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_huanglong_pools_aerial_2011.jpg
+afternoon-10.avif | 塞里雅兰瀑布 (冰岛南部高地) | Jeff Sheldon | Unsplash License | https://unsplash.com/photos/SdSc4sWVMRU
+afternoon-11.avif | 库克山 · 胡克山谷 (新西兰南岛) | Pseudopanax | Public domain | https://commons.wikimedia.org/wiki/File:Hooker_Valley_in_front_of_Mount_Cook_Range.jpg
+afternoon-12.avif | 九寨沟 · 五花海 (中国四川阿坝) | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg
+afternoon-13.avif | 大棱镜温泉 (美国怀俄明 · 黄石) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Grand_Prismatic_Spring_(view_from_the_south).jpg
+afternoon-14.avif | 瓦纳卡湖 (新西兰奥塔哥) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakeWanakaNov272024.jpg
+afternoon-15.avif | 特卡波湖 (新西兰坎特伯雷) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakeTekapoNov242024_05.jpg
+afternoon-16.avif | 火山口湖 (美国俄勒冈州) | John Manard | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Crater_Lake_National_Park_(2023).jpg
+afternoon-17.avif | 瓦卡蒂普湖 (新西兰南岛) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakeWakatipuNov172024_02.jpg
+afternoon-18.avif | 图恩湖 (瑞士伯尔尼州) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Thun_(view_from_the_east).jpg
+afternoon-19.avif | 加尔达湖 (意大利北部) | Guido Adler | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg
+afternoon-20.avif | 法洛里亚山谷 (意大利多洛米蒂) | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_10.jpg
+afternoon-21.avif | 盖朗厄尔峡湾 (挪威默勒鲁姆斯达尔郡) | Andreas Trepte | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Geirangerfjord_.jpg
+afternoon-22.avif | 克尔卡瀑布群 (克罗地亚达尔马提亚) | Rkoster | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Krkawatervallen.jpg
+afternoon-23.avif | 新天鹅堡 (德国巴伐利亚州) | AuHaidhausen | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg
+afternoon-24.avif | 埃特勒塔 (法国诺曼底) | Jörg Braukmann | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vue_d%27%C3%89tretat.jpg
+afternoon-25.avif | 莫赫悬崖 (爱尔兰克莱尔郡) | Bjørn Christian Tørrissen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cliffs-Of-Moher-OBriens-From-South.JPG
+afternoon-26.avif | 杜德尔门 (英国多塞特郡) | Saffron Blaze | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Durdle_Door_Overview.jpg
+afternoon-27.avif | 奎雷英山崖 (英国苏格兰斯凯岛) | Colin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:North_over_the_Quiraing,_Isle_of_Skye.jpg
+afternoon-28.avif | 阿贝尔塔斯曼海岸 (新西兰南岛北部) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:AnchorageBayNZDec022024_02.jpg
+afternoon-29.avif | 莫雷阿岛 (法属波利尼西亚社会群岛) | DANIEL JULIE from Paris, France | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:DSC00042_Polyn%C3%A9sia_Moor%C3%A9a_Island_Motu_Mo%C3%A9a_Lagoon_and_transportation_Boat_(8076082190).jpg
+afternoon-30.avif | 威美亚峡谷 (美国夏威夷考艾岛) | Aaronbernstein | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Waimea_Canyon_mar_2010.jpg
+afternoon-31.avif | 科罗拉达湖 (玻利维亚波托西省) | madras91 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Laguna_Colorada_(15764090609).jpg
+afternoon-32.avif | 死亡谷白泥滩 (纳米比亚纳米布沙漠) | Bjørn Christian Tørrissen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Deadvlei_in_the_morning.JPG
+afternoon-33.avif | 哈雷阿卡拉火山 (美国夏威夷毛伊岛) | Navin75 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Haleakala_crater_(1).jpg
+afternoon-34.avif | 棉花堡 (土耳其代尼兹利省) | Biologg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg
+afternoon-35.avif | 张掖彩色丘陵 (中国甘肃张掖) | H2v5o68z | CC0 | https://commons.wikimedia.org/wiki/File:Zhangye_National_Geopark_5.jpg
+afternoon-36.avif | 布莱斯岩柱群 (美国犹他州) | King of Hearts | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg
+afternoon-37.avif | 伊瓜苏瀑布 (阿根廷与巴西交界) | Dongmin03 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Iguazu_Falls_aerial_view_December_25_2026.jpg
+afternoon-38.avif | 佩尼达岛 (印度尼西亚巴厘岛东南) | Georgi Kovachev | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Broken_Bay,_Nusa_Penida.jpg
+evening-01.avif | 伦迪岛 (英国德文郡) | Leah Tardivel | Unsplash License | https://unsplash.com/photos/v8-AqxWvb6A
+evening-02.avif | 教会山 (冰岛斯奈山半岛) | Anjali Kiggal | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kirkjufell_in_Iceland.jpg
+evening-03.avif | 纪念碑谷 (美国犹他 / 亚利桑那州) | Domenico Convertini | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Monument_Valley,_Utah,_USA_(23611451292).jpg
+evening-04.avif | 圣托里尼 · 伊亚 (希腊爱琴海) | TomasEE | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Oia_sunset_-_panoramio_(2).jpg
+evening-05.avif | 莫雷诺冰川 (阿根廷巴塔哥尼亚) | Fernando | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg
+evening-06.avif | 班登海岸 (美国俄勒冈州) | Jenna Beekhuis | Unsplash License | https://unsplash.com/photos/Bm0Ja6LZWl4
+evening-07.avif | 圣莫尼卡码头 (美国加利福尼亚州) | Tim Mossholder | Unsplash License | https://unsplash.com/photos/P3ek4SMx_kc
+evening-08.avif | 比克斯比溪桥 (美国加利福尼亚州) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg
+evening-09.avif | 干草堆岩 (美国俄勒冈州) | Quy Ky Nhân | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Haystack_Rock_September_2026.jpg
+evening-10.avif | 马丘比丘 (秘鲁库斯科 · 安第斯) | Draceane | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg
+evening-11.avif | 五渔村 (意大利利古里亚) | Bruno Rijsman | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cinque_Terre_(Italy,_October_2020)_-_24_(50543603956).jpg
+evening-12.avif | 圣米歇尔山 (法国诺曼底) | Amaustan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg
+evening-13.avif | 雷尼尔山 (美国华盛顿州) | Caleb Riston | CC0 | https://commons.wikimedia.org/wiki/File:Rainier20200906.jpg
+evening-14.avif | 舒克桑山 (美国华盛顿州) | BiggusDiccus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MyShuksanSunset.jpg
+evening-15.avif | 夕照奥拉基峰 (新西兰南岛) | Pseudopanax@Wikimedia | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Hooker_Valley_towards_Aoraki_Mount_Cook_at_sunset.jpg
+evening-16.avif | 艾琳多南城堡 (英国苏格兰高地) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg
+evening-17.avif | 蒲甘佛塔群 (缅甸曼德勒省) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Bagan,_Myanmar,_Ancient_temples_at_sunset.jpg
+evening-18.avif | 酒杯湾 (澳大利亚塔斯马尼亚) | Jane6592 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wineglass_Bay_view_from_the_Beach.jpg
+evening-19.avif | 乌尤尼盐沼 (玻利维亚波托西省) | Christopher Crouzet | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Reflection_on_the_Salar_de_Uyuni,_bolivia.jpg
+evening-20.avif | 白沙漠 (埃及新河谷省) | L-BBE | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Al_Farafrah,_New_Valley_Governorate,_Egypt_-_panoramio_(21).jpg
+evening-21.avif | 的的喀喀湖 (玻利维亚科帕卡巴纳) | EEJCC | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Copacabana,_Bolivia_at_sunset.jpg
+evening-22.avif | 泰姬陵 (印度阿格拉) | © Yann Forget / Wikimedia Commons · Jim Carter 修图 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg
+evening-23.avif | 哈利法塔 (阿联酋迪拜) | imran shahabuddin | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg
+evening-24.avif | 迪拜码头 (阿联酋迪拜) | Norlando Pobre | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg
+evening-25.avif | 圣母百花大教堂 (意大利佛罗伦萨) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Florence_Cathedral_seen_from_Piazzale_Michelangelo_night_dllu.jpg
+evening-26.avif | 威斯敏斯特桥 (英国伦敦) | Martin Dunst | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Westminster_Bridge_and_Palace_of_Westminster.jpg
+evening-27.avif | 金门大桥 (美国旧金山湾区) | Frank Schulenburg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg
+evening-28.avif | 温哥华港湾 (加拿大不列颠哥伦比亚省) | Quintin Soloviev | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg
+evening-29.avif | 岚山渡月桥 (日本京都) | Basile Morin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Togetsu-ky%C5%8D_bridge_at_golden_hour,_Kyoto,_Japan.jpg
+evening-30.avif | 大阪城 (日本大阪) | Luka Peternel | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Osaka-Castle-twilight-2016-Luka-Peternel.jpg
+evening-31.avif | 仙女座山 (加拿大阿尔伯塔省) | Ethan Sahagun | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Mount_Andromeda_at_dusk,_Jasper_National_Park,_Alberta,_Canada.jpg
+evening-32.avif | 森瓦普塔瀑布 (加拿大阿尔伯塔省) | Guavila | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sunwapta_Falls_sunset.jpg
+evening-33.avif | 帕拉纳尔望远镜阵列 (智利阿塔卡马沙漠) | ESO | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Paranal_Platform_as_Night_Sets_In.jpg
+evening-34.avif | 圣路易斯谷沙丘湿地 (美国科罗拉多州) | NPS/Patrick Myers | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Sandhill_Cranes_Dancing,_Dunes,_and_Mount_Herard_at_Sunset_(16536237127).jpg
+evening-35.avif | 博希尼湖 (斯洛文尼亚西北部) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Bohinj_(view_from_the_south).jpg
+evening-36.avif | 圣斯特凡岛 (黑山布德瓦海岸) | Marcin Konsek | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sveti_Stefan_(06).jpg
+evening-37.avif | 巴纳韦梯田 (菲律宾吕宋岛) | Roundtheworld | Public domain | https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG
+morning-01.avif | 富士山 (日本山梨 / 静冈县) | Alpsdake | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mount_Ashiwada_and_Mount_Fuji.jpg
+morning-02.avif | 多依树梯田 (中国云南元阳) | chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_yuanyang_rice_terrace_duoyishu_sunrise_2012.jpg
+morning-03.avif | 巴特皮尔蒙特森林 (德国下萨克森州) | Sebastian Unrau | Unsplash License | https://unsplash.com/photos/CoD2Q92UaEg
+morning-04.avif | 优胜美地山谷 (美国加利福尼亚州) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tunnel_View,_Yosemite_Valley,_Yosemite_NP_-_Diliff.jpg
+morning-05.avif | 玛琳湖 (加拿大阿尔伯塔) | Sergey Pesterev | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sunrise_at_Maligne_lake.jpg
+morning-06.avif | 卡帕多西亚 (土耳其安纳托利亚) | Arian Zwegers | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg
+morning-07.avif | 贝恩多兰山谷 (英国苏格兰高地) | Michal Klajban | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_small_loch_in_the_saddle_between_Beinn_an_Dothaidh_and_Beinn_Dorain,_Scotland_01.jpg
+morning-08.avif | 劳特布龙嫩山谷 (瑞士伯尔尼高地) | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg
+morning-09.avif | 马特宏峰 · 采尔马特 (瑞士瓦莱州) | Samuel Zeller | Unsplash License | https://unsplash.com/photos/9RqA6tnT0gA
+morning-10.avif | 张家界 · 武陵源 (中国湖南张家界) | chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg
+morning-11.avif | 哈尔施塔特 (奥地利萨尔茨卡默古特) | C.Stadler/Bwag | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG
+morning-12.avif | 法尔扎雷戈山口 (意大利多洛米蒂) | Ales Krivec | Unsplash License | https://unsplash.com/photos/OmelL9tVVno
+morning-13.avif | 黄山 (中国安徽黄山) | Chi King | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg
+morning-14.avif | 布莱德湖 (斯洛文尼亚西北部) | Canadianhockey91 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg
+morning-15.avif | 马瑟森湖 (新西兰南岛西海岸) | Pseudopanax at English Wikipedia | Public domain | https://commons.wikimedia.org/wiki/File:Lake_Matheson_reflection_of_Mount_Tasman_and_Aoraki_Mount_Cook.jpg
+morning-16.avif | 佩托湖 (加拿大阿尔伯塔) | Ethan Sahagun | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Panorama_of_Peyto_Lake,_Banff_National_Park,_Alberta,_Canada.jpg
+morning-17.avif | 胡德山 (美国俄勒冈州) | Kevin Crosby | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Oregon_Mount_Hood_from_Trillium_Lake_2024.jpg
+morning-18.avif | 栗色双峰 (美国科罗拉多州) | John Fowler from Placitas, NM, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Alpenglow_Maroon_Bells,_Maroon_Lake,_Colorado.jpg
+morning-19.avif | 隐湖与雪羊 (美国蒙大拿州) | Robert M. Russell | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mountain_Goat_at_Hidden_Lake.jpg
+morning-20.avif | 明尼万卡湖 (加拿大阿尔伯塔) | DXR | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lake_Minnewanka_and_Mount_Inglismaldie,_south_view_20240821_1.jpg
+morning-21.avif | 龙脊梯田 (中国广西龙胜) | severin.stalder | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:LongshengRiceTerrace.jpg
+morning-22.avif | 峨眉山 (中国四川乐山) | George N | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:%E5%B3%A8%E7%9C%89%E5%B1%B1%E9%A3%8E%E6%99%AF%E5%8C%BA_Mount_Emei_Scenic_Area_07.jpg
+morning-23.avif | 泰山 (中国山东泰安) | AlexHe34 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunrise_viewed_from_Mount_Tai.jpg
+morning-24.avif | 三清山 (中国江西上饶) | Dcpeets | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sanqingshan_sunrise_python.jpg
+morning-25.avif | 巴图尔火山 (印度尼西亚巴厘岛) | WikiSantaClaus | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:View_Of_Mt.Batur_on_April_8th_2026.jpg
+morning-26.avif | 吴哥窟 (柬埔寨暹粒) | Satdeep Gill | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg
+morning-27.avif | 上高地 (日本长野县) | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg
+morning-28.avif | 众神瀑布 (冰岛东北部) | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_Go%C3%B0afoss_aerial_pano_2017.jpg
+morning-29.avif | 萨克森瑞士 (德国萨克森州) | Merops | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lilienstein_Saxon_Switzerland.jpg
+morning-30.avif | 普卡基湖 (新西兰南岛) | Hagai Agmon-Snir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:LakePukakiNov232024_01.jpg
+morning-31.avif | 罗赖马山 (南美圭亚那高原) | Paolo Costa Baldi | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Roraima3_(79).JPG
+morning-32.avif | 戈基奥湖群 (尼泊尔昆布地区) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Gokyo_Ri_summit,_Gokyo_Lake,_Nepal,_Himalayas.jpg
+morning-33.avif | 杭州西湖 (中国浙江杭州) | Takashishin | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:West_Lake,_Hangzhou_2025.jpg
+morning-34.avif | 面包山 (巴西里约热内卢) | Donatas Dabravolskas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sugarloaf_Sunrise_2.jpg
+morning-35.avif | 罗威纳海岸 (印度尼西亚巴厘岛北部) | Michelle Maria | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Dolphins_and_Sunrise_in_Lovina,_Indonesia_Bali_-_panoramio.jpg
+morning-36.avif | 太浩湖 (美国加利福尼亚州与内华达州) | Lara Farhadi | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Tahoe_North_Shore_from_the_East_Shore.jpg
+morning-37.avif | 阿玛达布拉姆峰 (尼泊尔昆布地区) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Himalayas,_Ama_Dablam,_Nepal.jpg
+morning-38.avif | 雷讷峡湾 (挪威罗弗敦群岛) | Lukas Beck | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg
+night-01.avif | 莫埃纳 · 多洛米蒂 (意大利特伦蒂诺) | Benjamin Voros | Unsplash License | https://images.unsplash.com/photo-1519681393784-d120267933ba
+night-02.avif | 特罗姆瑟 (挪威北极圈) | Marcelo Quinan | Unsplash License | https://unsplash.com/photos/R3pUGn5YiTg
+night-03.avif | 莫尔旺 · 萨沃礼拜堂 (法国勃艮第) | Benh LIEU SONG | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Savault_Chapel_Under_Milky_Way_BLS.jpg
+night-04.avif | 米湖 (冰岛东北部) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:039_Northern_lights_over_M%C3%BDvatn_(Iceland)_Photo_by_Giles_Laurent.jpg
+night-05.avif | 托尼格罗夫湖 (美国犹他州) | Greg Rakozy | Unsplash License | https://unsplash.com/photos/0LU4vO5iFpM
+night-06.avif | 罗弗敦群岛 · 弗拉克斯塔 (挪威诺尔兰郡) | Johannes Groll followhansi | CC0 | https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash).jpg
+night-07.avif | 厄希嫩湖 (瑞士伯尔尼高地) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg
+night-08.avif | 蓝石峰 (巴西圣埃斯皮里图州) | EduardoMSNeves | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pedra_Azul_Milky_Way.jpg
+night-09.avif | 阿比斯库国家公园 (瑞典拉普兰) | Pavel.shyshkouski | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aurora_in_Abisko_near_Tornetr%C3%A4sk.jpg
+night-10.avif | 杰古沙龙冰河湖 (冰岛瓦特纳冰川) | Pierre Bouillot | Unsplash License | https://unsplash.com/photos/FRYtAMzphLs
+night-11.avif | 西庸城堡 · 日内瓦湖 (瑞士沃州) | Giles Laurent | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg
+night-12.avif | 阿斯塔峰 (意大利特伦蒂诺) | Vincentiu Solomon | Unsplash License | https://images.unsplash.com/photo-1419242902214-272b3f66ee7a
+night-13.avif | 洞爷湖 (日本北海道) | Photos of Japan | CC0 | https://commons.wikimedia.org/wiki/File:Lake_T%C5%8Dya_at_night.jpg
+night-14.avif | 约书亚树国家公园 (美国加利福尼亚州) | InceptedNoggin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Joshua_Tree_at_night.jpg
+night-15.avif | 外滩 (中国上海) | Ernest Jourdier | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Bund_at_night_Shanghai.jpg
+night-16.avif | 太平山顶 (中国香港) | Benh LIEU SONG (Flickr) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg
+night-17.avif | 滨海湾金沙 (新加坡滨海湾) | Ivan Bandura | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_at_twilight_(6810544192).jpg
+night-18.avif | 金庙 (印度旁遮普邦阿姆利则) | Bijay Chaurasia | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Golden_Temple_night_view_-_IMG_6323-2.jpg
+night-19.avif | 匈牙利国会大厦 (匈牙利布达佩斯) | Aleksander Kracht-Winter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_(Night)_by_AKW.jpg
+night-20.avif | 威尼斯总督宫 (意大利威尼斯) | Matthias Süßen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Doge%27s_Palace_(Venice)_at_night_2023-msu-2023-0I9A6405-.jpg
+night-21.avif | 圣伯多禄大殿 (梵蒂冈) | Eugene Pivovarov | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_(notte).jpg
+night-22.avif | 伦敦塔桥 (英国伦敦) | Fuzzypiggy | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg
+night-23.avif | 查理大桥 (捷克布拉格) | Jorge Royan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Night_view_of_the_Castle_and_Charles_Bridge,_Prague_-_8034.jpg
+night-24.avif | 帕拉纳尔天文台 (智利安托法加斯塔大区) | ESO/Yuri Beletsky | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg
+night-25.avif | 拉西拉天文台 (智利科金博大区) | ESO/José Francisco Salgado | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Milky_Way_Shines_over_Snowy_La_Silla.jpg
+night-26.avif | 奥瓦乔莫天然桥 (美国犹他州) | NPS / Jacob W. Frank | Public domain | https://commons.wikimedia.org/wiki/File:Night_sky_at_Owachomo_Bridge.jpg
+night-27.avif | 悉尼歌剧院 (澳大利亚新南威尔士州) | Boyd159 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_At_Night_2.jpg
+night-28.avif | 旧金山湾大桥 (美国加利福尼亚州) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:San_Francisco_Bay_Bridge_Western_Span_at_night.jpg
+night-29.avif | 曼哈顿大桥 (美国纽约) | Sjg310 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_at_Night.jpg
+night-30.avif | 夜渡金门海峡 (美国加利福尼亚州) | Jawed Karim | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_night.jpg
+night-31.avif | 东京塔 (日本东京港区) | Melv_L - MACASR | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_(1).jpg
+night-32.avif | 函馆山 (日本北海道) | User:Satellizer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Evening_view_of_Hakodate_city_from_Mount_Hakodate.jpg
+night-33.avif | 清水寺 (日本京都东山) | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_autumn_night.jpg
+night-34.avif | 金森红砖仓库 (日本北海道函馆) | 663highland | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan01n.jpg
+night-35.avif | 里亚托桥 (意大利威尼斯) | Livioandronico2013 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rialto_Bridge_at_night2.jpg
+night-36.avif | 迈泰奥拉石林 (希腊色萨利) | Argiriskaramouzas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B5%CF%84%CE%B5%CF%89%CF%81%CE%B1_by_night.jpg
+night-37.avif | 大沙丘星空 (美国科罗拉多州) | NPS/Patrick Myers | Public domain | https://commons.wikimedia.org/wiki/File:Milky_Way_over_dunes_in_Great_Sand_Dunes_National_Park,_Colorado,_United_States.jpg
+online/46.jpg | 婆罗浮屠 (印度尼西亚中爪哇) | Heri nugroho | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pradaksina.jpg
+online/137.jpg | 安纳普尔纳南壁 (尼泊尔喜马拉雅山) | PrajwalMohan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:South_Face_of_Annapurna_I_(Main).jpg
+online/141.jpg | 布达拉宫 (中国西藏拉萨) | Pavel Špindler | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Lhasa_-_Pot%C3%A1la_-_panoramio.jpg
+online/250.jpg | 科托尔湾 (黑山西南部) | User:Ggia | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg
+online/197.jpg | 库克山村 (新西兰南岛) | Pseudopanax@Wikimedia | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:View_over_Mount_Cook_Village_to_The_Footstool_and_Mount_Cook.jpg
+online/235.jpg | 姬路城 (日本兵库县) | Nikos Kitsakis | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg
+online/266.jpg | 奥尔特水上城堡 (奥地利格蒙登) | C.Stadler/Bwag | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gmunden_-_Schloss_Ort_(2).JPG
+online/268.jpg | 阿讷西湖 (法国上萨瓦省) | Carsten Steger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Annecy_(view_from_the_south).jpg
+online/74.jpg | 兰德曼纳劳卡 (冰岛南部高地) | Anjali Kiggal | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Landmannalaugar_Campsite.jpg
+online/124.jpg | 大苏尔海岸 (美国加利福尼亚州) | Diliff | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Central_Californian_Coastline,_Big_Sur_-_May_2013.jpg
+online/157.jpg | 滨海湾花园 (新加坡滨海湾) | Shiny Things. | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg
+online/158.jpg | 新加坡河 (新加坡市中心) | Fabio Achilli | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:A_water_taxi_at_Singapore_River.jpg
+online/186.jpg | 伦敦眼 (英国伦敦南岸) | Khamtran | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG
+online/209.jpg | 悉尼海港大桥 (澳大利亚新南威尔士州) | Servite et contribuere | CC0 | https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg
+online/246.jpg | 布拉诺岛 (意大利威尼斯潟湖) | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Burano_Venice_17.jpg
+online/273.jpg | 爱妮岛海湾 (菲律宾巴拉望岛) | Kalithecat00 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:El_Nido_Bay_December_2018.jpg
+online/52.jpg | 蒲甘暮塔 (缅甸伊洛瓦底江畔) | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Old_Bagan,_Myanmar,_Sunset_over_ancient_12th_century_pagodas_in_Bagan_plains.jpg
+online/156.jpg | 滨海湾暮色 (新加坡市中心) | Chensiyuan. | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Singapore_skyline_at_sunset_viewed_from_Gardens_by_the_Bay_East_-_20120426.jpg
+online/248.jpg | 波托菲诺港 (意大利利古里亚) | Quintin Soloviev | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Portofino,_Italy_2025.jpg
+online/198.jpg | 好牧羊人教堂 (新西兰特卡波湖畔) | russellstreet | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Tekapo_01.jpg
+online/222.jpg | 曼哈顿下城 (美国纽约) | Daniele Pieroni | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Luchtfoto_van_Lower_Manhattan.jpg
+online/234.jpg | 清水寺秋色 (日本京都东山) | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Kiyomizudera_morning.jpg
+online/264.jpg | 圣迈克尔山 (英国康沃尔郡) | Werner Wilmes | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:St_Michael%27s_Mount_View.jpg
+online/280.jpg | 佩霍埃湖 (智利百内国家公园) | Liam Quinn from Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lake_Pehoe_(5501703508).jpg
+online/170.jpg | 国会大厦东立面 (匈牙利布达佩斯) | Jules Verne Times Two / www.julesvernex2.com | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:East_fa%C3%A7ade_of_the_Hungarian_Parliament_Building_(Orsz%C3%A1gh%C3%A1z)_at_night.jpg
+online/183.jpg | 泰晤士河上的塔桥 (英国伦敦) | HyunJae Park | Public domain | https://commons.wikimedia.org/wiki/File:Tower_Bridge_in_London_at_night.jpg
+online/203.jpg | 拉西拉银河 (智利科金博大区) | ESO/J. Pérez | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Morning_Light_Over_La_Silla.jpg
+online/204.jpg | 南天星轨 (智利拉西拉天文台) | ESO/Iztok Bončina | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Starry_La_Silla_Observatory.jpg
+online/206.jpg | 沙漠观星平台 (智利帕拉纳尔山) | ESO/H.H.Heyer | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Paranal_Platform_After_Sunset_(ESO).jpg
+online/214.jpg | 海湾大桥东跨 (美国旧金山湾区) | Dllu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Eastern_Span_of_the_San_Francisco-Oakland_Bay_Bridge_at_night,_seen_from_Yerba_Buena_Island.jpg
+online/228.jpg | 暮色东京塔 (日本东京都港区) | Kazuend | CC0 | https://commons.wikimedia.org/wiki/File:Shiba-koen,_aerial_view_on_Tokyo_Tower_at_dusk_(Unsplash).jpg
+online/252.jpg | 迈泰奥拉星夜 (希腊色萨利) | Dennis David Auger | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Meteora_in_the_early_morning_hours.jpg
 
 Additional attribution requested by the photographers (Wikimedia Commons)
-morning-32.webp — © Vyacheslav Argenberg
-morning-33.webp — Reinhold Möller
-afternoon-27.webp — © User:Colin / Wikimedia Commons
-evening-36.webp — Photo: Marcin Konsek / Wikimedia Commons
-night-23.webp — © Jorge Royan / http://www.royan.com.ar
-night-24.webp — ESO
-night-25.webp — ESO
+morning-32.avif — © Vyacheslav Argenberg
+afternoon-27.avif — © User:Colin / Wikimedia Commons
+evening-36.avif — Photo: Marcin Konsek / Wikimedia Commons
+night-23.avif — © Jorge Royan / http://www.royan.com.ar
+night-24.avif — ESO
+night-25.avif — ESO
+morning-05.avif — © Sergey Pesterev / Wikimedia Commons
+morning-37.avif — © Vyacheslav Argenberg
+evening-15.avif — Pseudopanax@Wikimedia
+evening-17.avif — © Vyacheslav Argenberg
+evening-22.avif — This file is not in the public domain. Therefore you are requested to use the following next to the image if you reuse this file: © Yann Forget / Wikimedia Commons
+evening-27.avif — © Frank Schulenburg
+online/197.jpg — Pseudopanax@Wikimedia
+online/52.jpg — © Vyacheslav Argenberg
+online/170.jpg — Jules Verne Times Two / www.julesvernex2.com
+online/203.jpg — ESO
+online/204.jpg — ESO
+online/206.jpg — ESO

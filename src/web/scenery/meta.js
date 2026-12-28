@@ -1,6 +1,6 @@
 // Offline wallpaper metadata keyed by stable scenery path.
 globalThis.SCENERY_META = {
-  "scenery/afternoon-01.webp": {
+  "scenery/afternoon-01.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "布莱埃斯湖",
@@ -26,7 +26,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.42,
     "blScrim": 0.55
   },
-  "scenery/afternoon-02.webp": {
+  "scenery/afternoon-02.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "马略卡岛",
@@ -52,7 +52,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.3,
     "blScrim": 0.46
   },
-  "scenery/afternoon-03.webp": {
+  "scenery/afternoon-03.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "百内国家公园",
@@ -78,7 +78,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.49,
     "blScrim": 0.38
   },
-  "scenery/afternoon-04.webp": {
+  "scenery/afternoon-04.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "杜米托尔国家公园",
@@ -104,7 +104,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.37,
     "blScrim": 0.62
   },
-  "scenery/afternoon-05.webp": {
+  "scenery/afternoon-05.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "布道岩",
@@ -130,7 +130,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.47,
     "blScrim": 0.62
   },
-  "scenery/afternoon-06.webp": {
+  "scenery/afternoon-06.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "岚山竹林",
@@ -156,7 +156,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.21,
     "blScrim": 0.32
   },
-  "scenery/afternoon-07.webp": {
+  "scenery/afternoon-07.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "采尔马特雪峰",
@@ -182,7 +182,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.42
   },
-  "scenery/afternoon-08.webp": {
+  "scenery/afternoon-08.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "基西拉岛",
@@ -208,33 +208,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.43
   },
-  "scenery/afternoon-09.webp": {
+  "scenery/afternoon-09.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "喀纳斯湖",
-    "region": "中国新疆阿勒泰",
+    "title": "黄龙彩池",
+    "region": "中国四川阿坝",
     "coords": [
-      48.7167,
-      87.0167
+      32.7432,
+      103.833
     ],
     "facts": [
-      "海拔 1,374 m",
-      "冰碛堰塞高山湖",
-      "最佳季 6–10 月"
+      "钙华阶地",
+      "岷山山脉",
+      "高山森林"
     ],
-    "intro": "阿尔泰山脉深处的月牙形高山湖泊泛着乳蓝光泽，西伯利亚落叶松环抱两岸。",
-    "detail": "喀纳斯湖位于新疆北部布尔津县阿尔泰山深处，是中国最深的冰碛堰塞湖，最深处达 188.5 米。湖水因上游冰川岩粉含量及季节光照变化呈现翠绿、乳白与湛蓝等不同色阶，周边为珍贵的西伯利亚泰加林生态系统。",
-    "photographer": "Wang Xiaozhe and Meng Jie Taken in Jul. 2005",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%96%80%E7%BA%B3%E6%96%AF%E6%B9%96",
+    "intro": "林间一层层浅池沿坡铺开，浅蓝和翠绿的水面彼此相接。",
+    "detail": "黄龙沟里的泉水含有溶解的钙质。水流经过缓坡时，碳酸钙逐渐沉积，筑起一道道天然池埂。池底颜色和水深的不同，造就相邻彩池的细微色差。",
+    "photographer": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%BB%84%E9%BE%99%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=48.7167,87.0167&q=%E5%96%80%E7%BA%B3%E6%96%AF%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Kanas.jpg",
-    "topTone": "bright",
-    "trScrim": 0,
-    "blScrim": 0.5
+    "mapUrl": "https://maps.apple.com/?ll=32.7432,103.833&q=%E9%BB%84%E9%BE%99%E5%BD%A9%E6%B1%A0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_huanglong_pools_aerial_2011.jpg",
+    "topTone": "dark",
+    "trScrim": 0.35,
+    "blScrim": 0.54
   },
-  "scenery/afternoon-10.webp": {
+  "scenery/afternoon-10.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "塞里雅兰瀑布",
@@ -260,7 +260,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.58
   },
-  "scenery/afternoon-11.webp": {
+  "scenery/afternoon-11.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "库克山 · 胡克山谷",
@@ -286,7 +286,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.46,
     "blScrim": 0.45
   },
-  "scenery/afternoon-12.webp": {
+  "scenery/afternoon-12.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "九寨沟 · 五花海",
@@ -312,7 +312,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.33,
     "blScrim": 0.44
   },
-  "scenery/afternoon-13.webp": {
+  "scenery/afternoon-13.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "大棱镜温泉",
@@ -338,7 +338,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.55
   },
-  "scenery/afternoon-14.webp": {
+  "scenery/afternoon-14.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "瓦纳卡湖",
@@ -364,7 +364,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.56
   },
-  "scenery/afternoon-15.webp": {
+  "scenery/afternoon-15.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "特卡波湖",
@@ -390,7 +390,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.46,
     "blScrim": 0.54
   },
-  "scenery/afternoon-16.webp": {
+  "scenery/afternoon-16.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "火山口湖",
@@ -416,33 +416,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.53,
     "blScrim": 0.46
   },
-  "scenery/afternoon-17.webp": {
+  "scenery/afternoon-17.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "纳木错",
-    "region": "中国西藏",
+    "title": "瓦卡蒂普湖",
+    "region": "新西兰南岛",
     "coords": [
-      30.7,
-      90.55
+      -45.05,
+      168.5
     ],
     "facts": [
-      "高原咸水湖",
-      "念青唐古拉山",
-      "湖滨草地"
+      "奥塔哥地区",
+      "冰川槽谷",
+      "皇后镇"
     ],
-    "intro": "浅滩尽头是一条笔直的蓝色水线，远山上还留着积雪。",
-    "detail": "纳木错位于念青唐古拉山脉北侧，湖面海拔超过四千七百米。周围的河流和融雪汇入湖盆，湖水没有通向海洋的出口。",
-    "photographer": "Peter Vigier",
-    "license": "CC BY 2.5",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E6%9C%A8%E9%94%99",
+    "intro": "一条船在蓝色湖面划出白线，两岸山坡收拢成狭长水道。",
+    "detail": "瓦卡蒂普湖在南岛群山间连续转弯，俯瞰形似一道闪电。冰川沿着山谷侵蚀出深槽，今天的皇后镇就坐落在其中一处转折的湖湾旁。",
+    "photographer": "Hagai Agmon-Snir",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%8D%A1%E8%92%82%E6%99%AE%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=30.7,90.55&q=%E7%BA%B3%E6%9C%A8%E9%94%99",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namtso-and-holy-rock.jpg",
-    "topTone": "dark",
-    "trScrim": 0.48,
-    "blScrim": 0.62
+    "mapUrl": "https://maps.apple.com/?ll=-45.05,168.5&q=%E7%93%A6%E5%8D%A1%E8%92%82%E6%99%AE%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LakeWakatipuNov172024_02.jpg",
+    "topTone": "bright",
+    "trScrim": 0.56,
+    "blScrim": 0.49
   },
-  "scenery/afternoon-18.webp": {
+  "scenery/afternoon-18.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "图恩湖",
@@ -468,59 +468,59 @@ globalThis.SCENERY_META = {
     "trScrim": 0.43,
     "blScrim": 0.46
   },
-  "scenery/afternoon-19.webp": {
+  "scenery/afternoon-19.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "科莫湖",
-    "region": "意大利伦巴第",
+    "title": "加尔达湖",
+    "region": "意大利北部",
     "coords": [
-      46,
-      9.26667
+      45.63333,
+      10.66667
     ],
     "facts": [
-      "冰川湖",
-      "倒 Y 形湖盆",
-      "环湖山城"
+      "意大利最大湖泊",
+      "马内尔巴岬角",
+      "阿尔卑斯山麓"
     ],
-    "intro": "山坡从岸边陡然升起，几座小镇紧贴着湖畔排列。",
-    "detail": "科莫湖在贝拉焦附近分出两条向南延伸的湖臂，分别通往科莫和莱科。两岸山高坡陡，渡船一直承担着连接湖滨村镇的任务。",
-    "photographer": "Luca Casartelli",
-    "license": "CC BY-SA 2.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%A7%91%E8%8E%AB%E6%B9%96",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=46,9.26667&q=%E7%A7%91%E8%8E%AB%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sentiero_del_Viandante_DSC_6340_(14020554463).jpg",
-    "topTone": "bright",
-    "trScrim": 0.65,
-    "blScrim": 0.5
-  },
-  "scenery/afternoon-20.webp": {
-    "period": "afternoon",
-    "locationVerified": true,
-    "title": "拉瓦雷多三峰",
-    "region": "意大利多洛米蒂山区",
-    "coords": [
-      46.61667,
-      12.3
-    ],
-    "facts": [
-      "白云岩",
-      "三座岩塔",
-      "高山碎石坡"
-    ],
-    "intro": "三座浅色岩塔从碎石坡中升起，岩壁上能看见水平的层纹。",
-    "detail": "这里的岩石起源于远古海洋中的碳酸盐沉积。地壳抬升之后，水和冰沿裂缝不断侵蚀，逐渐分出了形态各异的三座主峰。",
-    "photographer": "Tiia Monto",
+    "intro": "岩岬伸进湖面，一道狭窄水湾把小岛与岸边隔开。",
+    "detail": "加尔达湖北端夹在群山之间，向南逐渐展开成宽阔水面。从马内尔巴一带的石灰岩岬角望去，可以分辨出水下浅滩与深水区的不同颜色。",
+    "photographer": "Guido Adler",
     "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E4%B8%89%E5%B3%B0%E5%B1%B1_%28%E6%84%8F%E5%A4%A7%E5%88%A9%29",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%B0%94%E8%BE%BE%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=46.61667,12.3&q=%E6%8B%89%E7%93%A6%E9%9B%B7%E5%A4%9A%E4%B8%89%E5%B3%B0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Tre_Cime.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=45.63333,10.66667&q=%E5%8A%A0%E5%B0%94%E8%BE%BE%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg",
     "topTone": "bright",
     "trScrim": 0.68,
-    "blScrim": 0.75
+    "blScrim": 0.5
   },
-  "scenery/afternoon-21.webp": {
+  "scenery/afternoon-20.avif": {
+    "period": "afternoon",
+    "locationVerified": true,
+    "title": "法洛里亚山谷",
+    "region": "意大利多洛米蒂",
+    "coords": [
+      46.526,
+      12.172
+    ],
+    "facts": [
+      "科尔蒂纳",
+      "白云岩山峰",
+      "高山草场"
+    ],
+    "intro": "远处的灰白石峰围成半圈，山脚是森林与村舍。",
+    "detail": "法洛里亚位于科尔蒂纳东侧。多洛米蒂一带的岩层保留着古海洋的痕迹，地壳抬升后又受风化和冰川侵蚀，形成耸立在草甸上方的陡峭山墙。",
+    "photographer": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A4%9A%E6%B4%9B%E7%B1%B3%E8%92%82%E5%B1%B1",
+    "wikiLang": "zh",
+    "mapUrl": "https://maps.apple.com/?ll=46.526,12.172&q=%E6%B3%95%E6%B4%9B%E9%87%8C%E4%BA%9A%E5%B1%B1%E8%B0%B7",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faloria_Cortina_d%27Ampezzo_10.jpg",
+    "topTone": "bright",
+    "trScrim": 0.59,
+    "blScrim": 0.51
+  },
+  "scenery/afternoon-21.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "盖朗厄尔峡湾",
@@ -546,7 +546,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.54,
     "blScrim": 0.5
   },
-  "scenery/afternoon-22.webp": {
+  "scenery/afternoon-22.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "克尔卡瀑布群",
@@ -572,7 +572,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.5,
     "blScrim": 0.56
   },
-  "scenery/afternoon-23.webp": {
+  "scenery/afternoon-23.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "新天鹅堡",
@@ -598,7 +598,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.61,
     "blScrim": 0.5
   },
-  "scenery/afternoon-24.webp": {
+  "scenery/afternoon-24.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "埃特勒塔",
@@ -624,7 +624,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.64,
     "blScrim": 0.52
   },
-  "scenery/afternoon-25.webp": {
+  "scenery/afternoon-25.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "莫赫悬崖",
@@ -650,33 +650,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.43,
     "blScrim": 0.48
   },
-  "scenery/afternoon-26.webp": {
+  "scenery/afternoon-26.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "巨人堤道",
-    "region": "英国北爱尔兰",
+    "title": "杜德尔门",
+    "region": "英国多塞特郡",
     "coords": [
-      55.24083,
-      -6.51167
+      50.62114,
+      -2.27699
     ],
     "facts": [
-      "玄武岩",
-      "柱状节理",
-      "潮间带"
+      "侏罗纪海岸",
+      "石灰岩海拱",
+      "砾石滩"
     ],
-    "intro": "岸边一块块深色岩柱紧紧相邻，像从海里升起来的台阶。",
-    "detail": "熔岩冷却时体积收缩，裂缝沿着冷却面向下延伸，最终把岩层分成许多多边形石柱。仔细看，六边形之间也夹着五边形和七边形。",
-    "photographer": "code poet on flickr.",
-    "license": "CC BY-SA 2.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B7%A8%E4%BA%BA%E5%A0%A4%E9%81%93",
+    "intro": "金色崖壁尽头，一道天然石拱跨在清澈的海水上。",
+    "detail": "海浪沿石灰岩中的裂隙反复冲刷，逐渐贯通了伸向海中的岩脊。石拱后方较软的岩层被侵蚀得更快，于是海岸向内退成弧形小湾。",
+    "photographer": "Saffron Blaze",
+    "license": "CC BY-SA 3.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%9D%9C%E5%BE%B7%E7%88%BE%E9%96%80",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=55.24083,-6.51167&q=%E5%B7%A8%E4%BA%BA%E5%A0%A4%E9%81%93",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg",
-    "topTone": "dark",
-    "trScrim": 0.46,
-    "blScrim": 0.57
+    "mapUrl": "https://maps.apple.com/?ll=50.62114,-2.27699&q=%E6%9D%9C%E5%BE%B7%E5%B0%94%E9%97%A8",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Durdle_Door_Overview.jpg",
+    "topTone": "bright",
+    "trScrim": 0.56,
+    "blScrim": 0.73
   },
-  "scenery/afternoon-27.webp": {
+  "scenery/afternoon-27.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "奎雷英山崖",
@@ -702,7 +702,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.64,
     "blScrim": 0.52
   },
-  "scenery/afternoon-28.webp": {
+  "scenery/afternoon-28.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "阿贝尔塔斯曼海岸",
@@ -728,7 +728,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.47,
     "blScrim": 0.47
   },
-  "scenery/afternoon-29.webp": {
+  "scenery/afternoon-29.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "莫雷阿岛",
@@ -754,7 +754,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.43,
     "blScrim": 0.76
   },
-  "scenery/afternoon-30.webp": {
+  "scenery/afternoon-30.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "威美亚峡谷",
@@ -780,7 +780,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.63,
     "blScrim": 0.55
   },
-  "scenery/afternoon-31.webp": {
+  "scenery/afternoon-31.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "科罗拉达湖",
@@ -806,7 +806,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.66
   },
-  "scenery/afternoon-32.webp": {
+  "scenery/afternoon-32.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "死亡谷白泥滩",
@@ -832,33 +832,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.54,
     "blScrim": 0.59
   },
-  "scenery/afternoon-33.webp": {
+  "scenery/afternoon-33.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "瓦迪拉姆",
-    "region": "约旦南部",
+    "title": "哈雷阿卡拉火山",
+    "region": "美国夏威夷毛伊岛",
     "coords": [
-      29.59306,
-      35.42
+      20.70972,
+      -156.25333
     ],
     "facts": [
-      "砂岩山体",
-      "红色沙谷",
-      "沙漠岩壁"
+      "盾状火山",
+      "火山渣锥",
+      "云海"
     ],
-    "intro": "宽阔的红沙地上，几座岩山像孤岛一样彼此分离。",
-    "detail": "瓦迪拉姆的沙谷穿行于砂岩和花岗岩山体之间。风沙磨蚀岩壁，偶尔出现的急流又沿裂隙冲刷，在石面上刻下凹槽和天然拱门。",
-    "photographer": "Daniel Case",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%9C%B0%E5%80%AB",
+    "intro": "红褐色山谷里散布着小火山锥，山口外浮着一层白云。",
+    "detail": "峰顶看似巨大的火山口，实际也留下了河谷侵蚀的痕迹。两侧山谷向源头不断退蚀并逐渐相接，后来的喷发又在谷底堆起一座座小锥丘。",
+    "photographer": "Navin75",
+    "license": "CC BY-SA 2.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%93%88%E9%9B%B7%E9%98%BF%E5%8D%A1%E6%8B%89%E7%81%AB%E5%B1%B1",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=29.59306,35.42&q=%E7%93%A6%E8%BF%AA%E6%8B%89%E5%A7%86",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountain_in_Wadi_Rum,_Jordan.jpg",
-    "topTone": "bright",
-    "trScrim": 0.57,
-    "blScrim": 0.58
+    "mapUrl": "https://maps.apple.com/?ll=20.70972,-156.25333&q=%E5%93%88%E9%9B%B7%E9%98%BF%E5%8D%A1%E6%8B%89%E7%81%AB%E5%B1%B1",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haleakala_crater_(1).jpg",
+    "topTone": "dark",
+    "trScrim": 0.52,
+    "blScrim": 0.54
   },
-  "scenery/afternoon-34.webp": {
+  "scenery/afternoon-34.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "棉花堡",
@@ -884,7 +884,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.43,
     "blScrim": 0.72
   },
-  "scenery/afternoon-35.webp": {
+  "scenery/afternoon-35.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "张掖彩色丘陵",
@@ -910,7 +910,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.57,
     "blScrim": 0.65
   },
-  "scenery/afternoon-36.webp": {
+  "scenery/afternoon-36.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "布莱斯岩柱群",
@@ -936,33 +936,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.52,
     "blScrim": 0.67
   },
-  "scenery/afternoon-37.webp": {
+  "scenery/afternoon-37.avif": {
     "period": "afternoon",
     "locationVerified": true,
-    "title": "尼亚加拉瀑布",
-    "region": "加拿大与美国边境",
+    "title": "伊瓜苏瀑布",
+    "region": "阿根廷与巴西交界",
     "coords": [
-      43.0799,
-      -79.0747
+      -25.68667,
+      -54.44472
     ],
     "facts": [
-      "五大湖水系",
-      "马蹄瀑布",
-      "瀑布水雾"
+      "伊瓜苏河",
+      "玄武岩台地",
+      "亚热带森林"
     ],
-    "intro": "河水沿着宽阔的崖缘折向下方，远端的水雾高出河岸。",
-    "detail": "尼亚加拉河连接伊利湖和安大略湖。河中的岛屿把水流分成几支，分别流向马蹄瀑布、美国瀑布和较窄的新娘面纱瀑布。",
-    "photographer": "Saffron Blaze",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B0%BC%E4%BA%9A%E5%8A%A0%E6%8B%89%E7%80%91%E5%B8%83",
+    "intro": "河流在林间分成多股，越过深色岩台后汇入峡谷。",
+    "detail": "伊瓜苏河在接近巴拉那河之前跌下台地，河中的小岛把水流分隔成许多瀑布。丰水时它们会连成宽阔的水幕，最深的弯折处就是魔鬼咽喉。",
+    "photographer": "Dongmin03",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E7%93%9C%E8%8B%8F%E7%80%91%E5%B8%83",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=43.0799,-79.0747&q=%E5%B0%BC%E4%BA%9A%E5%8A%A0%E6%8B%89%E7%80%91%E5%B8%83",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg",
-    "topTone": "bright",
-    "trScrim": 0.63,
-    "blScrim": 0.53
+    "mapUrl": "https://maps.apple.com/?ll=-25.68667,-54.44472&q=%E4%BC%8A%E7%93%9C%E8%8B%8F%E7%80%91%E5%B8%83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iguazu_Falls_aerial_view_December_25_2026.jpg",
+    "topTone": "dark",
+    "trScrim": 0.38,
+    "blScrim": 0.78
   },
-  "scenery/afternoon-38.webp": {
+  "scenery/afternoon-38.avif": {
     "period": "afternoon",
     "locationVerified": true,
     "title": "佩尼达岛",
@@ -988,7 +988,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.53,
     "blScrim": 0.51
   },
-  "scenery/evening-01.webp": {
+  "scenery/evening-01.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "伦迪岛",
@@ -1014,7 +1014,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.49,
     "blScrim": 0.35
   },
-  "scenery/evening-02.webp": {
+  "scenery/evening-02.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "教会山",
@@ -1040,7 +1040,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.47,
     "blScrim": 0.54
   },
-  "scenery/evening-03.webp": {
+  "scenery/evening-03.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "纪念碑谷",
@@ -1066,7 +1066,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.58
   },
-  "scenery/evening-04.webp": {
+  "scenery/evening-04.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣托里尼 · 伊亚",
@@ -1092,33 +1092,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.38,
     "blScrim": 0.47
   },
-  "scenery/evening-05.webp": {
+  "scenery/evening-05.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "科罗拉多大峡谷",
-    "region": "美国亚利桑那州",
+    "title": "莫雷诺冰川",
+    "region": "阿根廷巴塔哥尼亚",
     "coords": [
-      36.0544,
-      -112.1401
+      -50.5,
+      -73.13333
     ],
     "facts": [
-      "最大深度 1,857 m",
-      "20 亿年地质剖面",
-      "最佳季 4–10 月"
+      "南巴塔哥尼亚冰原",
+      "阿根廷湖",
+      "冰舌"
     ],
-    "intro": "傍晚低斜日光切过层层叠叠的赤红岩壁，深邃峡谷光影纵横交错。",
-    "detail": "科罗拉多大峡谷全长 446 公里、最深逾 1,800 米，由科罗拉多河历经五六百万年不断下切科罗拉多高原形成。裸露的水平岩层完整记录了近 20 亿年的地球地质演化史，黄昏时分岩壁会随光线在赭红、紫罗兰与金色之间流转。",
-    "photographer": "Lennart Sikkema",
-    "license": "CC BY 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%B3%BD%E8%B0%B7",
+    "intro": "一面蓝白相间的冰墙横在湖畔，冰面布满细密的裂隙。",
+    "detail": "莫雷诺冰川由高山积雪补给，冰舌缓慢流向阿根廷湖。抵达湖面后，冰川前缘会断裂崩落。冰舌有时还会抵住对岸半岛，暂时隔开两片湖水。",
+    "photographer": "Fernando",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E4%BD%A9%E9%87%8C%E6%89%98%E8%8E%AB%E9%9B%B7%E8%AB%BE%E5%86%B0%E5%B7%9D",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=36.0544,-112.1401&q=%E7%A7%91%E7%BD%97%E6%8B%89%E5%A4%9A%E5%A4%A7%E5%B3%A1%E8%B0%B7",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg",
-    "topTone": "dark",
-    "trScrim": 0.44,
-    "blScrim": 0.37
+    "mapUrl": "https://maps.apple.com/?ll=-50.5,-73.13333&q=%E8%8E%AB%E9%9B%B7%E8%AF%BA%E5%86%B0%E5%B7%9D",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_2023.jpg",
+    "topTone": "bright",
+    "trScrim": 0.55,
+    "blScrim": 0.63
   },
-  "scenery/evening-06.webp": {
+  "scenery/evening-06.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "班登海岸",
@@ -1144,7 +1144,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.39,
     "blScrim": 0.28
   },
-  "scenery/evening-07.webp": {
+  "scenery/evening-07.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣莫尼卡码头",
@@ -1170,59 +1170,59 @@ globalThis.SCENERY_META = {
     "trScrim": 0.42,
     "blScrim": 0.46
   },
-  "scenery/evening-08.webp": {
+  "scenery/evening-08.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "精致拱门 · 拱门国家公园",
-    "region": "美国犹他州",
+    "title": "比克斯比溪桥",
+    "region": "美国加利福尼亚州",
     "coords": [
-      38.7435,
-      -109.4993
+      36.37139,
+      -121.90194
     ],
     "facts": [
-      "高约 16 m",
-      "天然风蚀砂岩石拱",
-      "最佳季 4–10 月"
+      "大苏尔海岸",
+      "一号公路",
+      "混凝土拱桥"
     ],
-    "intro": "独立耸立在红岩山脊的天然砂岩拱门被夕阳彻底点亮，映衬远方拉萨尔雪山。",
-    "detail": "精致拱门（Delicate Arch）位于犹他州拱门国家公园内，由纳瓦霍砂岩经数百万年风化剥蚀雕琢而成，独立跨度达 10 米、高约 16 米。它是犹他州最具代表性的地标，日落前十几分钟通体会泛出炽热的珊瑚橙光芒。",
-    "photographer": "Palacemusic",
+    "intro": "一道细长桥面跨过峡谷，下面的溪流在海崖间奔向太平洋。",
+    "detail": "比克斯比溪桥于一九三二年通车。主拱从峡谷两侧的岩壁伸出，在中间合拢，让沿海公路能够跨过深切的沟谷，不必再绕向内陆。",
+    "photographer": "Diliff",
     "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%B2%BE%E7%B7%BB%E6%8B%B1%E9%96%80",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%AF%94%E5%85%8B%E6%96%AF%E6%AF%94%E6%BA%AA%E5%A4%A7%E6%A9%8B",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=38.7435,-109.4993&q=%E7%B2%BE%E8%87%B4%E6%8B%B1%E9%97%A8%20%C2%B7%20%E6%8B%B1%E9%97%A8%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg",
-    "topTone": "dark",
-    "trScrim": 0.42,
-    "blScrim": 0.41
+    "mapUrl": "https://maps.apple.com/?ll=36.37139,-121.90194&q=%E6%AF%94%E5%85%8B%E6%96%AF%E6%AF%94%E6%BA%AA%E6%A1%A5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bixby_Creek_Bridge,_California,_USA_-_May_2013.jpg",
+    "topTone": "bright",
+    "trScrim": 0.62,
+    "blScrim": 0.56
   },
-  "scenery/evening-09.webp": {
+  "scenery/evening-09.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "十二使徒岩",
-    "region": "澳大利亚维多利亚州",
+    "title": "干草堆岩",
+    "region": "美国俄勒冈州",
     "coords": [
-      -38.6658,
-      143.1044
+      45.88444,
+      -123.96806
     ],
     "facts": [
-      "大洋路南大洋",
-      "海蚀石灰岩柱",
-      "最佳季 11–4 月"
+      "坎农海滩",
+      "海蚀柱",
+      "潮池"
     ],
-    "intro": "南大洋澎湃白浪拍打着矗立海中的金色石灰岩海蚀柱，傍晚逆光波光粼粼。",
-    "detail": "十二使徒岩位于澳大利亚大洋路坎贝尔港国家公园海岸，由南大洋狂风巨浪历时两千万年不断侵蚀松软石灰岩悬崖，由海蚀洞坍塌演变为孤立岩柱。岩柱仍在持续被海浪重塑，黄昏海面常泛出银金交织的层次。",
-    "photographer": "Michael J Fromholtz",
+    "intro": "一座孤立的岩峰从浅滩上升起，旁边立着较小的尖岩。",
+    "detail": "干草堆岩是古老熔岩留下的海蚀地貌。退潮时岩脚的潮池逐渐露出，能看到海葵和海星。春夏两季，这里也是海鸟筑巢的地方。",
+    "photographer": "Quy Ky Nhân",
     "license": "CC BY-SA 4.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%8D%81%E4%BA%8C%E9%96%80%E5%BE%92%E7%9F%B3",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=-38.6658,143.1044&q=%E5%8D%81%E4%BA%8C%E4%BD%BF%E5%BE%92%E5%B2%A9",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Twelve_Apostles_2011.jpg",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Haystack_Rock",
+    "wikiLang": "en",
+    "mapUrl": "https://maps.apple.com/?ll=45.88444,-123.96806&q=%E5%B9%B2%E8%8D%89%E5%A0%86%E5%B2%A9",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haystack_Rock_September_2026.jpg",
     "topTone": "dark",
-    "trScrim": 0.26,
-    "blScrim": 0.52
+    "trScrim": 0.49,
+    "blScrim": 0.66
   },
-  "scenery/evening-10.webp": {
+  "scenery/evening-10.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "马丘比丘",
@@ -1248,7 +1248,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.37,
     "blScrim": 0.42
   },
-  "scenery/evening-11.webp": {
+  "scenery/evening-11.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "五渔村",
@@ -1274,7 +1274,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.27,
     "blScrim": 0.6
   },
-  "scenery/evening-12.webp": {
+  "scenery/evening-12.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣米歇尔山",
@@ -1300,7 +1300,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.5
   },
-  "scenery/evening-13.webp": {
+  "scenery/evening-13.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "雷尼尔山",
@@ -1326,7 +1326,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.68,
     "blScrim": 0.47
   },
-  "scenery/evening-14.webp": {
+  "scenery/evening-14.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "舒克桑山",
@@ -1352,33 +1352,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.42
   },
-  "scenery/evening-15.webp": {
+  "scenery/evening-15.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "贡嘎山",
-    "region": "中国四川甘孜",
+    "title": "夕照奥拉基峰",
+    "region": "新西兰南岛",
     "coords": [
-      29.59583,
-      101.87917
+      -43.595,
+      170.14194
     ],
     "facts": [
-      "横断山脉",
-      "大雪山",
-      "日照金山"
+      "新西兰最高峰",
+      "胡克谷",
+      "山顶余晖"
     ],
-    "intro": "一道橙色亮边落在雪峰上，谷地里的山林却已经暗下来。",
-    "detail": "贡嘎山是四川最高峰，东侧与大渡河谷之间的高差十分显著。日落前低处先进入阴影，高处的积雪仍能反射阳光，形成日照金山。",
-    "photographer": "xin.tang",
-    "license": "CC BY-SA 4.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E5%98%8E%E5%B1%B1",
+    "intro": "山谷已经沉入阴影，奥拉基峰的冰雪仍被余晖染成金色。",
+    "detail": "奥拉基峰又称库克山，位于南阿尔卑斯山脉。胡克谷呈开阔的槽形，是冰川长期侵蚀留下的地貌。日落时谷底先暗下去，峰顶却仍能接到阳光。",
+    "photographer": "Pseudopanax@Wikimedia",
+    "license": "CC BY 3.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A5%A7%E6%8B%89%E5%9F%BA/%E5%BA%AB%E5%85%8B%E5%B1%B1",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=29.59583,101.87917&q=%E8%B4%A1%E5%98%8E%E5%B1%B1",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%98%8E.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=-43.595,170.14194&q=%E5%A4%95%E7%85%A7%E5%A5%A5%E6%8B%89%E5%9F%BA%E5%B3%B0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hooker_Valley_towards_Aoraki_Mount_Cook_at_sunset.jpg",
     "topTone": "dark",
-    "trScrim": 0.47,
+    "trScrim": 0.51,
     "blScrim": 0.4
   },
-  "scenery/evening-16.webp": {
+  "scenery/evening-16.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "艾琳多南城堡",
@@ -1388,75 +1388,75 @@ globalThis.SCENERY_META = {
       -5.51611
     ],
     "facts": [
-      "海湾交汇",
-      "石拱桥",
-      "城堡倒影"
+      "三湖交汇",
+      "潮汐岛",
+      "石拱桥"
     ],
-    "intro": "夕阳从城堡背后透出来，几座低矮的桥拱在水里围成圆圈。",
-    "detail": "城堡建在三条海湾相接的小岛上，一座石桥把它与岸边连起来。今天看到的主要建筑是二十世纪初在旧址上重建的。",
-    "photographer": "Syxaxis Photography",
-    "license": "CC BY-SA 4.0",
+    "intro": "低斜的光照亮石墙，几孔石桥把湖心小岛连回岸边。",
+    "detail": "城堡所在的小岛靠近三条海湾相接的地方。早期堡垒曾守卫这片水域，十八世纪遭到破坏。今天的建筑和通往岛上的石桥主要来自二十世纪初的重建。",
+    "photographer": "Diliff",
+    "license": "CC BY-SA 3.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E8%89%BE%E7%90%B3%E5%A4%9A%E5%8D%97",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=57.27403,-5.51611&q=%E8%89%BE%E7%90%B3%E5%A4%9A%E5%8D%97%E5%9F%8E%E5%A0%A1",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_at_Dusk.jpg",
-    "topTone": "dark",
-    "trScrim": 0.41,
-    "blScrim": 0.62
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg",
+    "topTone": "bright",
+    "trScrim": 0.56,
+    "blScrim": 0.56
   },
-  "scenery/evening-17.webp": {
+  "scenery/evening-17.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "乌鲁鲁",
-    "region": "澳大利亚北领地",
+    "title": "蒲甘佛塔群",
+    "region": "缅甸曼德勒省",
     "coords": [
-      -25.345,
-      131.03611
+      21.1725,
+      94.86
     ],
     "facts": [
-      "砂岩巨岩",
-      "红土平原",
-      "阿南古文化"
+      "伊洛瓦底江",
+      "砖砌佛塔",
+      "历史古城"
     ],
-    "intro": "平坦的荒原上，一整面红色岩壁迎着低斜的光。",
-    "detail": "乌鲁鲁是阿南古人的重要文化地点。岩石内部偏灰，表层含铁矿物氧化后呈红褐色，日落前后岩面会从橘红逐渐转向暗紫。",
-    "photographer": "Ek2030372672",
-    "license": "CC BY-SA 4.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%83%8F%E9%AD%AF%E9%AD%AF",
+    "intro": "低平的树冠之间，一座座红砖佛塔被夕阳照亮。",
+    "detail": "蒲甘古城散布在伊洛瓦底江东岸的平原上。十一至十三世纪间，这里陆续建起大量佛塔和寺院。远看相似的塔尖，近看却有不同的钟形塔身和层叠台基。",
+    "photographer": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E8%92%B2%E7%94%98",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=-25.345,131.03611&q=%E4%B9%8C%E9%B2%81%E9%B2%81",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ULURU.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=21.1725,94.86&q=%E8%92%B2%E7%94%98%E4%BD%9B%E5%A1%94%E7%BE%A4",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagan,_Myanmar,_Ancient_temples_at_sunset.jpg",
+    "topTone": "bright",
+    "trScrim": 0.69,
+    "blScrim": 0.49
+  },
+  "scenery/evening-18.avif": {
+    "period": "evening",
+    "locationVerified": true,
+    "title": "酒杯湾",
+    "region": "澳大利亚塔斯马尼亚",
+    "coords": [
+      -42.169,
+      148.303
+    ],
+    "facts": [
+      "菲欣纳国家公园",
+      "白沙海滩",
+      "花岗岩山地"
+    ],
+    "intro": "海浪在平缓的白沙滩上留下一道细长弧线。",
+    "detail": "酒杯湾在塔斯马尼亚东海岸的菲欣纳半岛上。海湾两端伸出的岩岬挡住一部分外海涌浪，之间的白沙滩弯成一段近乎对称的圆弧。",
+    "photographer": "Jane6592",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Freycinet_National_Park",
+    "wikiLang": "en",
+    "mapUrl": "https://maps.apple.com/?ll=-42.169,148.303&q=%E9%85%92%E6%9D%AF%E6%B9%BE",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wineglass_Bay_view_from_the_Beach.jpg",
     "topTone": "dark",
     "trScrim": 0.45,
-    "blScrim": 0.61
+    "blScrim": 0.52
   },
-  "scenery/evening-18.webp": {
-    "period": "evening",
-    "locationVerified": true,
-    "title": "纳帕利海岸",
-    "region": "美国夏威夷考艾岛",
-    "coords": [
-      22.17552,
-      -159.64362
-    ],
-    "facts": [
-      "卡拉劳谷",
-      "海蚀崖",
-      "山脊光影"
-    ],
-    "intro": "山脊从高处一路伸向海面，阳光只照亮了褶皱的一侧。",
-    "detail": "考艾岛西北岸的火山岩经雨水和海浪长期切割，形成一列陡峭海崖。照片俯瞰卡拉劳谷，狭长的支谷从两侧汇向太平洋。",
-    "photographer": "Dcrjsr",
-    "license": "CC BY 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E5%B8%95%E5%88%A9%E6%B5%B7%E5%B2%B8%E5%B7%9E%E7%AB%8B%E5%85%AC%E5%9B%AD",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=22.17552,-159.64362&q=%E7%BA%B3%E5%B8%95%E5%88%A9%E6%B5%B7%E5%B2%B8",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NaPali_overlook_Kalalau_Valley.jpg",
-    "topTone": "dark",
-    "trScrim": 0.5,
-    "blScrim": 0.46
-  },
-  "scenery/evening-19.webp": {
+  "scenery/evening-19.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "乌尤尼盐沼",
@@ -1482,7 +1482,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.72,
     "blScrim": 0.73
   },
-  "scenery/evening-20.webp": {
+  "scenery/evening-20.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "白沙漠",
@@ -1508,59 +1508,59 @@ globalThis.SCENERY_META = {
     "trScrim": 0.51,
     "blScrim": 0.65
   },
-  "scenery/evening-21.webp": {
+  "scenery/evening-21.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "恶地国家公园",
-    "region": "美国南达科他州",
+    "title": "的的喀喀湖",
+    "region": "玻利维亚科帕卡巴纳",
     "coords": [
-      43.75,
-      -102.5
+      -16.166,
+      -69.087
     ],
     "facts": [
-      "沉积岩层",
-      "尖塔地貌",
-      "混合草原"
+      "安第斯高原",
+      "海拔约 3,812 m",
+      "高原湖港"
     ],
-    "intro": "低角度的阳光照亮灰白岩峰，草原在峰脚铺成一条细带。",
-    "detail": "这里的岩层保存着古代河流和洪泛平原的沉积物。暴雨沿陡坡开出密集沟槽，远处看似整齐的岩墙，走近会分成许多尖塔。",
-    "photographer": "DimiTalen",
-    "license": "CC0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%81%B6%E5%9C%B0%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD",
+    "intro": "从山坡望去，密集的房屋沿着湖湾排开，远方水天相接。",
+    "detail": "的的喀喀湖横跨玻利维亚和秘鲁边境。画面中的科帕卡巴纳位于湖岸半岛，码头是前往太阳岛的出发点。环绕港湾的山坡能俯瞰小城和湖上的航线。",
+    "photographer": "EEJCC",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%9A%84%E7%9A%84%E5%96%80%E5%96%80%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=43.75,-102.5&q=%E6%81%B6%E5%9C%B0%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_badland_formations_during_golden_hour_from_Cedar_Pass_Campground,_Badlands_National_Park,_2009.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=-16.166,-69.087&q=%E7%9A%84%E7%9A%84%E5%96%80%E5%96%80%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copacabana,_Bolivia_at_sunset.jpg",
     "topTone": "bright",
     "trScrim": 0.55,
-    "blScrim": 0.56
+    "blScrim": 0.5
   },
-  "scenery/evening-22.webp": {
+  "scenery/evening-22.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "故宫",
-    "region": "中国北京",
+    "title": "泰姬陵",
+    "region": "印度阿格拉",
     "coords": [
-      39.91583,
-      116.39083
+      27.175,
+      78.0419
     ],
     "facts": [
-      "景山南望",
-      "宫殿中轴线",
-      "重檐屋顶"
+      "亚穆纳河",
+      "白色大理石",
+      "莫卧儿建筑"
     ],
-    "intro": "从景山望向南方，层层屋脊沿着一条笔直的轴线伸向晚霞。",
-    "detail": "故宫是明清两代的皇宫。站在北面的景山上，能从屋顶的大小和院落的间距看出布局，靠近视野中央的是沿中轴线排列的主要殿宇。",
-    "photographer": "Pixelflake",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%95%85%E5%AE%AB",
+    "intro": "水渠从花园正中通向陵墓，四座高塔守在平台四角。",
+    "detail": "十七世纪，沙贾汗为纪念妻子穆姆塔兹建造这座陵墓。花园由相交的水渠划分成四部分。白色大理石表面还嵌着由不同颜色的石料拼成的花枝。",
+    "photographer": "© Yann Forget / Wikimedia Commons · Jim Carter 修图",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%A7%AC%E9%99%B5",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=39.91583,116.39083&q=%E6%95%85%E5%AE%AB",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg",
-    "topTone": "bright",
-    "trScrim": 0.55,
-    "blScrim": 0.51
+    "mapUrl": "https://maps.apple.com/?ll=27.175,78.0419&q=%E6%B3%B0%E5%A7%AC%E9%99%B5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "topTone": "dark",
+    "trScrim": 0.51,
+    "blScrim": 0.6
   },
-  "scenery/evening-23.webp": {
+  "scenery/evening-23.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "哈利法塔",
@@ -1586,7 +1586,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.3,
     "blScrim": 0.39
   },
-  "scenery/evening-24.webp": {
+  "scenery/evening-24.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "迪拜码头",
@@ -1612,7 +1612,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.66,
     "blScrim": 0.54
   },
-  "scenery/evening-25.webp": {
+  "scenery/evening-25.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣母百花大教堂",
@@ -1638,7 +1638,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.4,
     "blScrim": 0.44
   },
-  "scenery/evening-26.webp": {
+  "scenery/evening-26.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "威斯敏斯特桥",
@@ -1664,7 +1664,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.56,
     "blScrim": 0.44
   },
-  "scenery/evening-27.webp": {
+  "scenery/evening-27.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "金门大桥",
@@ -1674,49 +1674,49 @@ globalThis.SCENERY_META = {
       -122.47861
     ],
     "facts": [
+      "金门海峡",
       "悬索桥",
-      "海峡平流雾",
-      "国际橙"
+      "国际橘色"
     ],
-    "intro": "桥塔从薄雾中露出来，橙红色的主缆越过白茫茫的海峡。",
-    "detail": "金门海峡把旧金山湾和太平洋连在一起。湿润空气经过寒冷的近岸海水时会凝结成雾，海风再把整片雾带推向桥下。",
-    "photographer": "Brocken Inaglory",
-    "license": "CC BY-SA 3.0",
+    "intro": "橘红色桥塔越过海峡，弧形主缆从两端垂向桥面。",
+    "detail": "金门海峡连接旧金山湾与太平洋。大桥于一九三七年通车，桥塔支撑的两条主缆通过竖直吊索托住桥面。国际橘色使桥身在海雾里也容易辨认。",
+    "photographer": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%97%A8%E5%A4%A7%E6%A1%A5",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=37.81972,-122.47861&q=%E9%87%91%E9%97%A8%E5%A4%A7%E6%A1%A5",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_sunset_1.jpg",
-    "topTone": "bright",
-    "trScrim": 0.65,
-    "blScrim": 0.71
-  },
-  "scenery/evening-28.webp": {
-    "period": "evening",
-    "locationVerified": true,
-    "title": "西雅图中心",
-    "region": "美国华盛顿州",
-    "coords": [
-      47.6225,
-      -122.3525
-    ],
-    "facts": [
-      "太空针塔",
-      "普吉特海湾",
-      "蓝调时刻"
-    ],
-    "intro": "城市刚亮起灯，太空针塔的圆盘轮廓悬在远山前。",
-    "detail": "西雅图中心是为一九六二年世界博览会建设的园区。太空针塔的观景层由向内收拢的支柱托起，从远处看，塔顶像一只悬空的碟子。",
-    "photographer": "Jeffery Hayes",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E9%9B%85%E5%9B%BE%E4%B8%AD%E5%BF%83",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=47.6225,-122.3525&q=%E8%A5%BF%E9%9B%85%E5%9B%BE%E4%B8%AD%E5%BF%83",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Center_as_night_falls.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
     "topTone": "bright",
     "trScrim": 0.58,
-    "blScrim": 0.49
+    "blScrim": 0.58
   },
-  "scenery/evening-29.webp": {
+  "scenery/evening-28.avif": {
+    "period": "evening",
+    "locationVerified": true,
+    "title": "温哥华港湾",
+    "region": "加拿大不列颠哥伦比亚省",
+    "coords": [
+      49.26083,
+      -123.11389
+    ],
+    "facts": [
+      "布勒内湾",
+      "北岸山脉",
+      "太平洋港口"
+    ],
+    "intro": "高楼沿半岛伸向水面，港湾背后是连成一线的北岸群山。",
+    "detail": "温哥华市中心大部分坐落在一座半岛上，北面临布勒内湾，南面是福溪。港口、住宅与滨水步道沿着弯曲的岸线交替出现，隔水就是山林。",
+    "photographer": "Quintin Soloviev",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%BA%AB%E5%93%A5%E8%8F%AF",
+    "wikiLang": "zh",
+    "mapUrl": "https://maps.apple.com/?ll=49.26083,-123.11389&q=%E6%B8%A9%E5%93%A5%E5%8D%8E%E6%B8%AF%E6%B9%BE",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg",
+    "topTone": "dark",
+    "trScrim": 0.5,
+    "blScrim": 0.52
+  },
+  "scenery/evening-29.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "岚山渡月桥",
@@ -1742,7 +1742,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.47,
     "blScrim": 0.55
   },
-  "scenery/evening-30.webp": {
+  "scenery/evening-30.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "大阪城",
@@ -1768,7 +1768,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.45
   },
-  "scenery/evening-31.webp": {
+  "scenery/evening-31.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "仙女座山",
@@ -1794,7 +1794,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.45
   },
-  "scenery/evening-32.webp": {
+  "scenery/evening-32.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "森瓦普塔瀑布",
@@ -1820,33 +1820,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.35,
     "blScrim": 0.48
   },
-  "scenery/evening-33.webp": {
+  "scenery/evening-33.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "帕拉纳尔望远镜阵列",
     "region": "智利阿塔卡马沙漠",
     "coords": [
-      -24.6275,
-      -70.4042
+      -24.62722,
+      -70.40417
     ],
     "facts": [
-      "甚大望远镜",
-      "高山台址",
-      "太平洋日落"
+      "欧洲南方天文台",
+      "四台主望远镜",
+      "高山观测站"
     ],
-    "intro": "日光沿观测平台退去，四座方形望远镜楼朝着远方的海面。",
-    "detail": "欧洲南方天文台在帕拉纳尔山顶建造了四台主望远镜，每台主镜直径八点二米。夜幕降临后，天文学家可以把多台望远镜接收到的光合在一起分析。",
-    "photographer": "ESO/G. Hüdepohl (atacamaphoto.com)",
+    "intro": "暮色降临荒漠山顶，整齐排列的银色圆顶开始亮起。",
+    "detail": "帕拉纳尔山顶的甚大望远镜有四台主望远镜，每台主镜的直径为八点二米。借助干涉仪，多台设备还可以联合观测，分辨天空中相距很近的目标。",
+    "photographer": "ESO",
     "license": "CC BY 4.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%94%9A%E5%A4%A7%E6%9C%9B%E8%BF%9C%E9%95%9C",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B8%95%E6%8B%89%E7%BA%B3%E5%B0%94%E5%A4%A9%E6%96%87%E5%8F%B0",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=-24.6275,-70.4042&q=%E5%B8%95%E6%8B%89%E7%BA%B3%E5%B0%94%E6%9C%9B%E8%BF%9C%E9%95%9C%E9%98%B5%E5%88%97",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paranal_and_the_Pacific_at_sunset_(dsc4088,_retouched,_cropped).jpg",
+    "mapUrl": "https://maps.apple.com/?ll=-24.62722,-70.40417&q=%E5%B8%95%E6%8B%89%E7%BA%B3%E5%B0%94%E6%9C%9B%E8%BF%9C%E9%95%9C%E9%98%B5%E5%88%97",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paranal_Platform_as_Night_Sets_In.jpg",
     "topTone": "dark",
-    "trScrim": 0.44,
-    "blScrim": 0.48
+    "trScrim": 0.38,
+    "blScrim": 0.49
   },
-  "scenery/evening-34.webp": {
+  "scenery/evening-34.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣路易斯谷沙丘湿地",
@@ -1872,33 +1872,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.46,
     "blScrim": 0.52
   },
-  "scenery/evening-35.webp": {
+  "scenery/evening-35.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "米苏里纳湖",
-    "region": "意大利威尼托",
+    "title": "博希尼湖",
+    "region": "斯洛文尼亚西北部",
     "coords": [
-      46.58194,
-      12.25389
+      46.28231,
+      13.85822
     ],
     "facts": [
-      "白云岩山峰",
-      "高山湖泊",
-      "湖畔木屋"
+      "特里格拉夫国家公园",
+      "冰川谷地",
+      "朱利安阿尔卑斯山"
     ],
-    "intro": "山峰只剩下淡淡的轮廓，岸边的屋子在湖面留下一道亮色。",
-    "detail": "米苏里纳湖坐落在多洛米蒂山区，湖面海拔约一千七百五十米。湖畔能望见多组白云岩山峰，山体之间的缺口让不同岸段先后进入阴影。",
-    "photographer": "Giampaolo.Trapasso / ThomasKloiber",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%B1%B3%E8%8B%8F%E9%87%8C%E7%BA%B3%E6%B9%96",
+    "intro": "从空中望去，湖水在林地和山脚之间展开成一道深蓝。",
+    "detail": "博希尼湖藏在朱利安阿尔卑斯山的冰川谷地。西侧的萨维察河为湖泊补水，湖水则从东端流出。两岸陡峭的山坡让湖面显得格外狭长。",
+    "photographer": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%8D%9A%E5%B8%8C%E5%B0%BC%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=46.58194,12.25389&q=%E7%B1%B3%E8%8B%8F%E9%87%8C%E7%BA%B3%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lago_di_misurina.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=46.28231,13.85822&q=%E5%8D%9A%E5%B8%8C%E5%B0%BC%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Bohinj_(view_from_the_south).jpg",
     "topTone": "bright",
-    "trScrim": 0.57,
-    "blScrim": 0.47
+    "trScrim": 0.56,
+    "blScrim": 0.56
   },
-  "scenery/evening-36.webp": {
+  "scenery/evening-36.avif": {
     "period": "evening",
     "locationVerified": true,
     "title": "圣斯特凡岛",
@@ -1924,33 +1924,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.5,
     "blScrim": 0.6
   },
-  "scenery/evening-37.webp": {
+  "scenery/evening-37.avif": {
     "period": "evening",
     "locationVerified": true,
-    "title": "遇龙河",
-    "region": "中国广西阳朔",
+    "title": "巴纳韦梯田",
+    "region": "菲律宾吕宋岛",
     "coords": [
-      24.7725,
-      110.507
+      16.9,
+      121.05
     ],
     "facts": [
-      "喀斯特峰林",
-      "竹筏",
-      "水面倒影"
+      "伊富高省",
+      "山地稻作",
+      "引水渠"
     ],
-    "intro": "山峰的倒影几乎铺满整条河，岸边几只竹筏停在暖色的水面上。",
-    "detail": "遇龙河是漓江的支流，蜿蜒穿过阳朔的石灰岩峰林。沿途低矮的堰坝把河道分成一段段缓水区，水面平静时能同时映出两岸的山形。",
-    "photographer": "Qeqertaq",
-    "license": "CC BY 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%81%87%E9%BE%99%E6%B2%B3",
+    "intro": "绿色梯田沿坡盘绕，弧形田埂在山腰一层层叠起。",
+    "detail": "伊富高人在吕宋岛北部山地筑起石墙和土埂，将陡坡变成可蓄水的田块。山林中的水经沟渠流入梯田，灌溉与维护都要沿着山势逐层进行。",
+    "photographer": "Roundtheworld",
+    "license": "Public domain",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E6%8B%BF%E5%A8%81%E6%A2%AF%E7%94%B0",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=24.7725,110.507&q=%E9%81%87%E9%BE%99%E6%B2%B3",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yulong.JPG",
+    "mapUrl": "https://maps.apple.com/?ll=16.9,121.05&q=%E5%B7%B4%E7%BA%B3%E9%9F%A6%E6%A2%AF%E7%94%B0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG",
     "topTone": "dark",
-    "trScrim": 0.38,
-    "blScrim": 0.61
+    "trScrim": 0.44,
+    "blScrim": 0.58
   },
-  "scenery/morning-01.webp": {
+  "scenery/morning-01.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "富士山",
@@ -1961,48 +1961,48 @@ globalThis.SCENERY_META = {
     ],
     "facts": [
       "海拔 3,776 m",
-      "复式活火山",
-      "最佳季 11–2 月"
+      "火山锥",
+      "富士五湖"
     ],
-    "intro": "日本最高峰覆雪锥体静立晴空之下，清晨冷空气把山脊线条衬得格外清冽。",
-    "detail": "富士山海拔 3,776 米，是日本最具代表性的休眠层状火山，横跨山梨与静冈两县。冬春清晨水汽稀薄，常能望见完整的对称雪冠与箱根大涌谷一带起伏的山岭。2013 年作为「富士山—信仰的对象与艺术的源泉」入选世界文化遗产。",
-    "photographer": "Suicasmo",
+    "intro": "隔着连绵的足和田山脊，雪顶富士山从云层背后露出。",
+    "detail": "富士山横跨山梨和静冈两县，是日本最高峰。山麓曾经流动的熔岩改变了河道，北侧留下五座湖泊。从不同湖岸望去，近处山脊会遮住火山锥的不同部分。",
+    "photographer": "Alpsdake",
     "license": "CC BY-SA 4.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%AF%8C%E5%A3%AB%E5%B1%B1",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=35.3606,138.7274&q=%E5%AF%8C%E5%A3%AB%E5%B1%B1",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
-    "topTone": "dark",
-    "trScrim": 0.49,
-    "blScrim": 0.5
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Ashiwada_and_Mount_Fuji.jpg",
+    "topTone": "bright",
+    "trScrim": 0.63,
+    "blScrim": 0.55
   },
-  "scenery/morning-02.webp": {
+  "scenery/morning-02.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "桂林漓江",
-    "region": "中国广西桂林",
+    "title": "多依树梯田",
+    "region": "中国云南元阳",
     "coords": [
-      24.6301,
-      110.64
+      23.078,
+      102.776
     ],
     "facts": [
-      "喀斯特峰林",
-      "珠江水系",
-      "最佳季 4–10 月"
+      "哀牢山南段",
+      "哈尼梯田",
+      "山地灌溉"
     ],
-    "intro": "青翠喀斯特奇峰倒映在清澈江面，竹筏与游船缓缓穿行于山水长卷之间。",
-    "detail": "漓江发源于桂林猫儿山，经桂林市区流向阳朔，全长约 164 公里，以「山青、水秀、洞奇、石美」著称。桂林至阳朔 83 公里精华段汇集九马画山、黄布倒影等经典塔状峰林地貌，是全球规模最大、发育最典型的亚热带岩溶景观之一。",
-    "photographer": "xiquinhosilva",
-    "license": "CC BY 2.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%BC%93%E6%B1%9F",
+    "intro": "晨光越过山口，山坡上一层层水田像被点亮的镜子。",
+    "detail": "多依树一带的水田沿等高线修筑。高处的森林涵养水源，溪水经沟渠流入村寨和梯田。灌水季节，田埂弯曲的轮廓在天光映照下尤其清楚。",
+    "photographer": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%85%83%E9%98%B3%E5%8E%BF",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=24.6301,110.6400&q=%E6%A1%82%E6%9E%97%E6%BC%93%E6%B1%9F",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:87318-Li-River.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=23.078,102.776&q=%E5%A4%9A%E4%BE%9D%E6%A0%91%E6%A2%AF%E7%94%B0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_yuanyang_rice_terrace_duoyishu_sunrise_2012.jpg",
     "topTone": "dark",
-    "trScrim": 0.4,
-    "blScrim": 0.4
+    "trScrim": 0.45,
+    "blScrim": 0.47
   },
-  "scenery/morning-03.webp": {
+  "scenery/morning-03.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "巴特皮尔蒙特森林",
@@ -2028,7 +2028,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.46
   },
-  "scenery/morning-04.webp": {
+  "scenery/morning-04.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "优胜美地山谷",
@@ -2054,33 +2054,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.43
   },
-  "scenery/morning-05.webp": {
+  "scenery/morning-05.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "梦莲湖",
-    "region": "加拿大阿尔伯塔 · 班夫",
+    "title": "玛琳湖",
+    "region": "加拿大阿尔伯塔",
     "coords": [
-      51.3217,
-      -116.186
+      52.66444,
+      -117.53361
     ],
     "facts": [
-      "海拔 1,885 m",
-      "冰川堰塞湖",
-      "最佳季 6–9 月"
+      "贾斯珀国家公园",
+      "落基山脉",
+      "冰川湖"
     ],
-    "intro": "十峰谷环抱下的冰川湖泊澄澈如碧玉，晨光点亮锯齿状雪峰与静谧针叶林。",
-    "detail": "梦莲湖位于加拿大班夫国家公园十峰谷中，由冰川融水汇聚而成，湖水中悬浮的极细冰川岩粉在阳光折射下呈现浓郁的绿松石蓝。因景观极具代表性，曾长期印制在加拿大旧版 20 加元纸币背面。",
-    "photographer": "Gorgo",
-    "license": "Public domain",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%A2%A6%E8%8E%B2%E6%B9%96",
+    "intro": "薄雪盖住山脊与林梢，静水又把白色山峰向下延伸。",
+    "detail": "玛琳湖藏在贾斯珀国家公园的山谷里。冰川曾沿着山谷推进并拓宽谷底，退去后留下狭长的湖面。岸边针叶林与高处裸露的岩层泾渭分明。",
+    "photographer": "Sergey Pesterev",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%A6%AC%E6%9E%97%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=51.3217,-116.1860&q=%E6%A2%A6%E8%8E%B2%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
-    "topTone": "dark",
-    "trScrim": 0.47,
-    "blScrim": 0.34
+    "mapUrl": "https://maps.apple.com/?ll=52.66444,-117.53361&q=%E7%8E%9B%E7%90%B3%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Maligne_lake.jpg",
+    "topTone": "bright",
+    "trScrim": 0.63,
+    "blScrim": 0.7
   },
-  "scenery/morning-06.webp": {
+  "scenery/morning-06.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "卡帕多西亚",
@@ -2106,7 +2106,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.38,
     "blScrim": 0.53
   },
-  "scenery/morning-07.webp": {
+  "scenery/morning-07.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "贝恩多兰山谷",
@@ -2132,7 +2132,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.43
   },
-  "scenery/morning-08.webp": {
+  "scenery/morning-08.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "劳特布龙嫩山谷",
@@ -2158,7 +2158,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.33
   },
-  "scenery/morning-09.webp": {
+  "scenery/morning-09.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "马特宏峰 · 采尔马特",
@@ -2184,7 +2184,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.45,
     "blScrim": 0.48
   },
-  "scenery/morning-10.webp": {
+  "scenery/morning-10.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "张家界 · 武陵源",
@@ -2210,7 +2210,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.36
   },
-  "scenery/morning-11.webp": {
+  "scenery/morning-11.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "哈尔施塔特",
@@ -2236,7 +2236,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.33,
     "blScrim": 0.49
   },
-  "scenery/morning-12.webp": {
+  "scenery/morning-12.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "法尔扎雷戈山口",
@@ -2262,7 +2262,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.48,
     "blScrim": 0.44
   },
-  "scenery/morning-13.webp": {
+  "scenery/morning-13.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "黄山",
@@ -2288,7 +2288,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0,
     "blScrim": 0.4
   },
-  "scenery/morning-14.webp": {
+  "scenery/morning-14.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "布莱德湖",
@@ -2300,21 +2300,21 @@ globalThis.SCENERY_META = {
     "facts": [
       "冰川湖",
       "湖心岛",
-      "钟楼剪影"
+      "朱利安阿尔卑斯山"
     ],
-    "intro": "晨霞从山脊后铺开，湖心岛的钟楼在水里又露出一个尖顶。",
-    "detail": "冰川消退后，布莱德盆地积水成湖。岛上的圣母升天教堂有一条通向岸边的石阶，传统木船会把访客送到阶梯下方。",
-    "photographer": "Kemalcan",
-    "license": "CC BY-SA 4.0",
+    "intro": "从山坡俯瞰，绿色森林围住碧蓝湖水和一座小岛。",
+    "detail": "冰川在布莱德盆地留下湖泊，湖心小岛上的教堂是湖面最醒目的地标。北岸悬崖还立着一座城堡，隔水可以望见阿尔卑斯山的层层山脊。",
+    "photographer": "Canadianhockey91",
+    "license": "CC BY-SA 3.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B8%83%E8%8E%B1%E5%BE%B7%E6%B9%96",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=46.36444,14.09472&q=%E5%B8%83%E8%8E%B1%E5%BE%B7%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Lake_Bled.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg",
     "topTone": "bright",
-    "trScrim": 0.6,
-    "blScrim": 0.52
+    "trScrim": 0.65,
+    "blScrim": 0.54
   },
-  "scenery/morning-15.webp": {
+  "scenery/morning-15.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "马瑟森湖",
@@ -2340,33 +2340,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.59
   },
-  "scenery/morning-16.webp": {
+  "scenery/morning-16.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "翡翠湖",
-    "region": "加拿大不列颠哥伦比亚省",
+    "title": "佩托湖",
+    "region": "加拿大阿尔伯塔",
     "coords": [
-      51.444,
-      -116.531
+      51.72694,
+      -116.52194
     ],
     "facts": [
-      "幽鹤国家公园",
-      "冰川岩粉",
-      "松林木屋"
+      "班夫国家公园",
+      "冰原大道",
+      "冰川岩粉"
     ],
-    "intro": "浓密针叶林前的小木屋，正好落在一片浅绿湖水的尽头。",
-    "detail": "翡翠湖坐落在加拿大落基山脉。冰川磨碎的岩石随融水进入湖中，悬浮的细颗粒散射阳光，让靠岸的水也泛出青绿色。",
-    "photographer": "Smith609",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://en.wikipedia.org/wiki/Emerald_Lake_%28British_Columbia%29",
-    "wikiLang": "en",
-    "mapUrl": "https://maps.apple.com/?ll=51.444,-116.531&q=%E7%BF%A1%E7%BF%A0%E6%B9%96",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emerald_lake.jpg",
-    "topTone": "dark",
-    "trScrim": 0.28,
-    "blScrim": 0.57
+    "intro": "雪线下方，青绿色湖水在两面山坡之间折出一弯。",
+    "detail": "佩托湖的颜色与冰川活动有关。冰流磨碎岩石，融水再把细小的岩粉带进湖里，悬浮颗粒使湖水呈现明亮的蓝绿色。沿冰原大道可以从高处望见湖湾。",
+    "photographer": "Ethan Sahagun",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%B2%9B%E6%89%98%E6%B9%96",
+    "wikiLang": "zh",
+    "mapUrl": "https://maps.apple.com/?ll=51.72694,-116.52194&q=%E4%BD%A9%E6%89%98%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Peyto_Lake,_Banff_National_Park,_Alberta,_Canada.jpg",
+    "topTone": "bright",
+    "trScrim": 0.61,
+    "blScrim": 0.54
   },
-  "scenery/morning-17.webp": {
+  "scenery/morning-17.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "胡德山",
@@ -2392,7 +2392,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.43,
     "blScrim": 0.5
   },
-  "scenery/morning-18.webp": {
+  "scenery/morning-18.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "栗色双峰",
@@ -2418,59 +2418,59 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.45
   },
-  "scenery/morning-19.webp": {
+  "scenery/morning-19.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "迪纳利峰",
-    "region": "美国阿拉斯加州",
+    "title": "隐湖与雪羊",
+    "region": "美国蒙大拿州",
     "coords": [
-      63.06917,
-      -151.00639
+      48.677,
+      -113.74
     ],
     "facts": [
-      "北美最高峰",
-      "阿拉斯加山脉",
-      "奇迹湖"
+      "冰川国家公园",
+      "洛根山口",
+      "高山草甸"
     ],
-    "intro": "横跨天际的雪山在湖里连成一线，近岸只剩一条细细的林带。",
-    "detail": "迪纳利峰从低缓的苔原上拔起，山顶海拔约六千一百九十米。照片摄于奇迹湖一带，从这里可以隔着辽阔的低地望向山体北侧。",
-    "photographer": "Denali National Park and Preserve",
-    "license": "Public domain",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%BA%A6%E9%87%91%E5%88%A9%E5%B1%B1",
+    "intro": "雪羊立在草甸边缘，远处山谷还留着几片没有融完的雪。",
+    "detail": "从洛根山口通往隐湖的步道越过林线，穿行在高山草甸和裸岩之间。雪羊的蹄缘坚硬，蹄心有柔软的肉垫，能在陡峭的碎石坡上站稳。",
+    "photographer": "Robert M. Russell",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%86%B0%E6%B2%B3%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92_%28%E7%BE%8E%E5%9C%8B%29",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=63.06917,-151.00639&q=%E8%BF%AA%E7%BA%B3%E5%88%A9%E5%B3%B0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wonder_Lake_and_Denali.jpg",
-    "topTone": "dark",
-    "trScrim": 0.54,
-    "blScrim": 0.51
+    "mapUrl": "https://maps.apple.com/?ll=48.677,-113.74&q=%E9%9A%90%E6%B9%96%E4%B8%8E%E9%9B%AA%E7%BE%8A",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountain_Goat_at_Hidden_Lake.jpg",
+    "topTone": "bright",
+    "trScrim": 0.55,
+    "blScrim": 0.52
   },
-  "scenery/morning-20.webp": {
+  "scenery/morning-20.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "锡安峡谷",
-    "region": "美国犹他州",
+    "title": "明尼万卡湖",
+    "region": "加拿大阿尔伯塔",
     "coords": [
-      37.21,
-      -112.98
+      51.25806,
+      -115.37306
     ],
     "facts": [
-      "纳瓦霍砂岩",
-      "维尔京河",
-      "山腰晨雾"
+      "班夫国家公园",
+      "落基山谷",
+      "湖岸森林"
     ],
-    "intro": "白雾横在岩壁中段，最先照亮的是云层上方的浅色山尖。",
-    "detail": "维尔京河长期切割科罗拉多高原，在锡安国家公园留下陡峭的峡谷。照片中的塔状山峰由砂岩构成，岩壁的颜色随日照角度而变。",
-    "photographer": "NPS/Sierra Coon",
-    "license": "CC BY 2.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%8C%AB%E5%AE%89%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=37.21,-112.98&q=%E9%94%A1%E5%AE%89%E5%B3%A1%E8%B0%B7",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morning_Fog_on_the_Towers_of_the_Virgin.jpg",
-    "topTone": "dark",
-    "trScrim": 0.52,
-    "blScrim": 0.44
+    "intro": "层叠的石壁一直伸到湖边，水面映着横过山腰的云。",
+    "detail": "明尼万卡湖在班夫镇东北，湖岸沿着山谷向东弯折。二十世纪这里几次筑坝抬高水位，早年的湖畔小镇遗迹如今沉在水下。",
+    "photographer": "DXR",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://en.wikipedia.org/wiki/Lake_Minnewanka",
+    "wikiLang": "en",
+    "mapUrl": "https://maps.apple.com/?ll=51.25806,-115.37306&q=%E6%98%8E%E5%B0%BC%E4%B8%87%E5%8D%A1%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Minnewanka_and_Mount_Inglismaldie,_south_view_20240821_1.jpg",
+    "topTone": "bright",
+    "trScrim": 0.61,
+    "blScrim": 0.68
   },
-  "scenery/morning-21.webp": {
+  "scenery/morning-21.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "龙脊梯田",
@@ -2496,7 +2496,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.36,
     "blScrim": 0.5
   },
-  "scenery/morning-22.webp": {
+  "scenery/morning-22.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "峨眉山",
@@ -2522,7 +2522,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.66,
     "blScrim": 0.62
   },
-  "scenery/morning-23.webp": {
+  "scenery/morning-23.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "泰山",
@@ -2548,7 +2548,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.61,
     "blScrim": 0.39
   },
-  "scenery/morning-24.webp": {
+  "scenery/morning-24.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "三清山",
@@ -2574,33 +2574,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.46,
     "blScrim": 0.45
   },
-  "scenery/morning-25.webp": {
+  "scenery/morning-25.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "布罗莫火山",
-    "region": "印度尼西亚东爪哇",
+    "title": "巴图尔火山",
+    "region": "印度尼西亚巴厘岛",
     "coords": [
-      -7.94167,
-      112.95
+      -8.23889,
+      115.3775
     ],
     "facts": [
-      "腾格尔火山口",
-      "火山沙海",
-      "清晨蒸气"
+      "破火山口",
+      "火山湖",
+      "金塔马尼高地"
     ],
-    "intro": "晨雾铺满低地，一缕白色蒸气从灰黑色的火山口升起。",
-    "detail": "布罗莫位于更大的腾格尔破火山口内，四周是火山灰铺成的沙海。视野里并排出现的几个锥体，记录着不同阶段的喷发。",
-    "photographer": "Thomas Hirsch (= user Ravn)",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B8%83%E7%BE%85%E8%8E%AB%E7%81%AB%E5%B1%B1",
+    "intro": "低云贴着火山锥缓缓移动，山脚的树林在雾里渐渐隐去。",
+    "detail": "巴图尔火山坐落在更古老的破火山口内。今天看到的山锥是后来的喷发逐渐堆积起来的，东侧的巴图尔湖则占据了洼地的一部分。",
+    "photographer": "WikiSantaClaus",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E6%9D%9C%E7%88%BE%E7%81%AB%E5%B1%B1",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=-7.94167,112.95&q=%E5%B8%83%E7%BD%97%E8%8E%AB%E7%81%AB%E5%B1%B1",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Bromo_at_sunrise,_showing_its_volcanoes_and_Mount_Semeru_(background).jpg",
+    "mapUrl": "https://maps.apple.com/?ll=-8.23889,115.3775&q=%E5%B7%B4%E5%9B%BE%E5%B0%94%E7%81%AB%E5%B1%B1",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_Of_Mt.Batur_on_April_8th_2026.jpg",
     "topTone": "bright",
-    "trScrim": 0.65,
-    "blScrim": 0.64
+    "trScrim": 0.67,
+    "blScrim": 0.44
   },
-  "scenery/morning-26.webp": {
+  "scenery/morning-26.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "吴哥窟",
@@ -2611,74 +2611,74 @@ globalThis.SCENERY_META = {
     ],
     "facts": [
       "高棉建筑",
-      "莲蕾形塔",
-      "护城河"
+      "护城河",
+      "砂岩浮雕"
     ],
-    "intro": "几座莲蕾形石塔在棕榈树之间升起，水面映出长长的回廊。",
-    "detail": "吴哥窟始建于十二世纪，建筑沿中轴线层层升高。由西侧接近寺庙时，视角的变化会让原本重叠的塔尖逐一分开。",
-    "photographer": "Bjørn Christian Tørrissen",
+    "intro": "五座塔楼从长廊上方升起，倒影落在平静的水池里。",
+    "detail": "吴哥窟建于十二世纪，长堤穿过宽阔的护城河通往西门。中央塔群周围分布着层层抬高的回廊，石壁上的浮雕记述了史诗和当时的宫廷生活。",
+    "photographer": "Satdeep Gill",
     "license": "CC BY-SA 4.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%90%B4%E5%93%A5%E7%AA%9F",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=13.4125,103.86667&q=%E5%90%B4%E5%93%A5%E7%AA%9F",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_with_its_reflection_(cropped).jpg",
     "topTone": "bright",
-    "trScrim": 0.63,
-    "blScrim": 0.59
+    "trScrim": 0.6,
+    "blScrim": 0.6
   },
-  "scenery/morning-27.webp": {
+  "scenery/morning-27.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "白川乡",
-    "region": "日本岐阜县",
+    "title": "上高地",
+    "region": "日本长野县",
     "coords": [
-      36.2578,
-      136.9065
+      36.24697,
+      137.63333
     ],
     "facts": [
-      "荻町聚落",
-      "合掌造",
-      "稻田"
+      "梓川",
+      "穗高连峰",
+      "山间盆地"
     ],
-    "intro": "稻田之间散落着一排排尖屋顶，陡坡几乎从屋脊落到地面。",
-    "detail": "庄川流域冬季积雪深厚。荻町的合掌造民居采用陡斜茅草屋顶，便于积雪滑落，高大的阁楼曾用来养蚕。",
-    "photographer": "663highland",
-    "license": "CC BY 2.5",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%99%BD%E5%B7%9D%E6%9D%91",
-    "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=36.2578,136.9065&q=%E7%99%BD%E5%B7%9D%E4%B9%A1",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg",
-    "topTone": "dark",
-    "trScrim": 0.37,
-    "blScrim": 0.59
-  },
-  "scenery/morning-28.webp": {
-    "period": "morning",
-    "locationVerified": true,
-    "title": "斯科加瀑布",
-    "region": "冰岛南岸",
-    "coords": [
-      63.53211,
-      -19.51114
-    ],
-    "facts": [
-      "古海崖",
-      "斯科加河",
-      "水雾"
-    ],
-    "intro": "宽阔的白色水帘从绿坡之间垂下，在黑色河床上升起薄雾。",
-    "detail": "这道瀑布沿冰岛南部昔日的海岸峭壁落下，落差约六十米。河水冲击潭底形成细密水滴，阳光照到水雾时常能看到彩虹。",
-    "photographer": "Alpár Bakó",
+    "intro": "一条清浅的河穿过金色树林，尽头露出白色山峰。",
+    "detail": "上高地位于日本北阿尔卑斯山脉的谷地。梓川在这里铺出一片宽阔的砾石河床。沿河从大正池走向河童桥，两侧山峰会慢慢改变相对位置。",
+    "photographer": "lumoplank",
     "license": "CC0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%8F%B2%E5%8F%AF%E5%8A%A0%E7%80%91%E5%B8%83",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E9%AB%98%E5%9C%B0",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=63.53211,-19.51114&q=%E6%96%AF%E7%A7%91%E5%8A%A0%E7%80%91%E5%B8%83",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skogafoss_At_Night_(167821181).jpeg",
+    "mapUrl": "https://maps.apple.com/?ll=36.24697,137.63333&q=%E4%B8%8A%E9%AB%98%E5%9C%B0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kamikochi_-_Kamikochi6538.jpg",
     "topTone": "dark",
-    "trScrim": 0.34,
-    "blScrim": 0.55
+    "trScrim": 0.42,
+    "blScrim": 0.57
   },
-  "scenery/morning-29.webp": {
+  "scenery/morning-28.avif": {
+    "period": "morning",
+    "locationVerified": true,
+    "title": "众神瀑布",
+    "region": "冰岛东北部",
+    "coords": [
+      65.68,
+      -17.54
+    ],
+    "facts": [
+      "冰川河流",
+      "马蹄形崖壁",
+      "玄武岩河床"
+    ],
+    "intro": "白色水幕绕着弧形断崖展开，在深色岩壁间卷起水雾。",
+    "detail": "冰川融水汇入斯乔尔万达弗廖特河，在这里越过一道弯曲的岩坎。崖顶几块突出的岩石把水流分开，从岸边可以同时望见几股并排的瀑布。",
+    "photographer": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%9C%BE%E7%A5%9E%E7%80%91%E5%B8%83",
+    "wikiLang": "zh",
+    "mapUrl": "https://maps.apple.com/?ll=65.68,-17.54&q=%E4%BC%97%E7%A5%9E%E7%80%91%E5%B8%83",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1_Go%C3%B0afoss_aerial_pano_2017.jpg",
+    "topTone": "dark",
+    "trScrim": 0.49,
+    "blScrim": 0.57
+  },
+  "scenery/morning-29.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "萨克森瑞士",
@@ -2704,33 +2704,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.49,
     "blScrim": 0.48
   },
-  "scenery/morning-30.webp": {
+  "scenery/morning-30.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "米尔福德峡湾",
-    "region": "新西兰南岛西南部",
+    "title": "普卡基湖",
+    "region": "新西兰南岛",
     "coords": [
-      -44.64806,
-      167.90556
+      -44.11667,
+      170.16667
     ],
     "facts": [
-      "峡湾国家公园",
-      "米特峰",
-      "冰川谷"
+      "麦肯齐盆地",
+      "冰川融水",
+      "南阿尔卑斯山"
     ],
-    "intro": "深色山壁之间露出一道亮光，米特峰和倒影在水面相接。",
-    "detail": "冰川曾沿这里的山谷缓慢移动，把谷底磨到海平面以下。冰川退去后海水进入谷地，形成今天两岸陡峭的狭长峡湾。",
-    "photographer": "Maros M r a z (Maros)",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%B1%B3%E7%88%BE%E7%A6%8F%E5%BE%B7%E5%B3%BD%E7%81%A3",
+    "intro": "公路沿湖岸转弯，蓝色水面一直铺向远处的雪岭。",
+    "detail": "普卡基湖由冰川塑造，北端接纳塔斯曼河带来的融水。水中的微细岩粉散射日光，形成鲜明的蓝色。天气晴朗时，从南岸可以望见奥拉基峰。",
+    "photographer": "Hagai Agmon-Snir",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E6%99%AE%E5%8D%A1%E5%9F%BA%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=-44.64806,167.90556&q=%E7%B1%B3%E5%B0%94%E7%A6%8F%E5%BE%B7%E5%B3%A1%E6%B9%BE",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milford_Sound_(New_Zealand).JPG",
-    "topTone": "bright",
-    "trScrim": 0.59,
-    "blScrim": 0.53
+    "mapUrl": "https://maps.apple.com/?ll=-44.11667,170.16667&q=%E6%99%AE%E5%8D%A1%E5%9F%BA%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LakePukakiNov232024_01.jpg",
+    "topTone": "dark",
+    "trScrim": 0.51,
+    "blScrim": 0.57
   },
-  "scenery/morning-31.webp": {
+  "scenery/morning-31.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "罗赖马山",
@@ -2756,7 +2756,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.64,
     "blScrim": 0.56
   },
-  "scenery/morning-32.webp": {
+  "scenery/morning-32.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "戈基奥湖群",
@@ -2782,33 +2782,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.51,
     "blScrim": 0.59
   },
-  "scenery/morning-33.webp": {
+  "scenery/morning-33.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "八达岭长城",
-    "region": "中国北京延庆",
+    "title": "杭州西湖",
+    "region": "中国浙江杭州",
     "coords": [
-      40.35417,
-      116.00694
+      30.24694,
+      120.14417
     ],
     "facts": [
-      "明长城",
-      "山脊敌楼",
-      "关隘"
+      "三潭印月",
+      "湖中三岛",
+      "文化景观"
     ],
-    "intro": "城墙贴着山脊起伏，转过几道弯后又在远处的林间出现。",
-    "detail": "八达岭扼守居庸关以北的山路。修筑者利用山脊的高度布置城墙和敌楼，陡坡处改用密集台阶，平缓处则留出较宽的通道。",
-    "photographer": "Reinhold Möller (Ermell)",
-    "license": "CC BY-SA 4.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%85%AB%E8%BE%BE%E5%B2%AD",
+    "intro": "湖面上露出一座小石塔，远处是树木掩映的堤岸。",
+    "detail": "西湖的堤、岛和桥分隔出大小不同的水面。三潭印月附近的三座石塔呈三角形分布，塔身留有圆孔。月夜点起灯火，水中便多了几轮小小的月亮。",
+    "photographer": "Takashishin",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B9%96",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=40.35417,116.00694&q=%E5%85%AB%E8%BE%BE%E5%B2%AD%E9%95%BF%E5%9F%8E",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peking_Grosse_Mauer-20071019-RM-115708.jpg",
-    "topTone": "dark",
-    "trScrim": 0.44,
-    "blScrim": 0.49
+    "mapUrl": "https://maps.apple.com/?ll=30.24694,120.14417&q=%E6%9D%AD%E5%B7%9E%E8%A5%BF%E6%B9%96",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Lake,_Hangzhou_2025.jpg",
+    "topTone": "bright",
+    "trScrim": 0.6,
+    "blScrim": 0.68
   },
-  "scenery/morning-34.webp": {
+  "scenery/morning-34.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "面包山",
@@ -2834,7 +2834,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.54,
     "blScrim": 0.43
   },
-  "scenery/morning-35.webp": {
+  "scenery/morning-35.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "罗威纳海岸",
@@ -2860,7 +2860,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.5,
     "blScrim": 0.57
   },
-  "scenery/morning-36.webp": {
+  "scenery/morning-36.avif": {
     "period": "morning",
     "locationVerified": true,
     "title": "太浩湖",
@@ -2886,59 +2886,59 @@ globalThis.SCENERY_META = {
     "trScrim": 0.5,
     "blScrim": 0.49
   },
-  "scenery/morning-37.webp": {
+  "scenery/morning-37.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "珠穆朗玛峰",
-    "region": "中国西藏与尼泊尔交界",
+    "title": "阿玛达布拉姆峰",
+    "region": "尼泊尔昆布地区",
     "coords": [
-      27.98833,
-      86.92528
+      27.86111,
+      86.86111
     ],
     "facts": [
       "喜马拉雅山",
-      "世界最高峰",
-      "雪峰群"
+      "海拔 6,812 m",
+      "悬冰川"
     ],
-    "intro": "前排雪峰之上，珠穆朗玛峰深色的三角形峰顶格外清晰。",
-    "detail": "照片从尼泊尔的戈基奥峰方向拍摄。珠穆朗玛峰海拔八千八百四十八点八六米，峰顶强风常把积雪卷起，岩面因此会露出深色。",
-    "photographer": "Rdevany",
-    "license": "CC BY-SA 3.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%8F%A0%E7%A9%86%E6%9C%97%E7%91%AA%E5%B3%B0",
+    "intro": "两道雪脊从主峰向外展开，云影落在下方深长的山谷里。",
+    "detail": "从昆布谷地向上看，阿玛达布拉姆峰的两条长山脊像张开的双臂。山腰悬挂的冰川形似当地人佩戴的护身盒，也是山名来历的一部分。",
+    "photographer": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%98%BF%E7%91%AA%E9%81%94%E5%B8%83%E6%8B%89%E5%A7%86%E5%B3%B0",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=27.98833,86.92528&q=%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg",
-    "topTone": "dark",
-    "trScrim": 0.46,
-    "blScrim": 0.63
+    "mapUrl": "https://maps.apple.com/?ll=27.86111,86.86111&q=%E9%98%BF%E7%8E%9B%E8%BE%BE%E5%B8%83%E6%8B%89%E5%A7%86%E5%B3%B0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himalayas,_Ama_Dablam,_Nepal.jpg",
+    "topTone": "bright",
+    "trScrim": 0.64,
+    "blScrim": 0.46
   },
-  "scenery/morning-38.webp": {
+  "scenery/morning-38.avif": {
     "period": "morning",
     "locationVerified": true,
-    "title": "哈姆诺伊渔村",
+    "title": "雷讷峡湾",
     "region": "挪威罗弗敦群岛",
     "coords": [
-      67.9458,
-      13.133
+      67.933,
+      13.078
     ],
     "facts": [
       "北极圈内",
-      "红色渔屋",
-      "避风港"
+      "雷讷布林根山",
+      "渔村群岛"
     ],
-    "intro": "红色木屋紧挨着港湾，水面倒映着背后陡峭的岩峰。",
-    "detail": "哈姆诺伊位于罗弗敦群岛西部。当地渔民过去在冬季鳕鱼汛期住进临水的木屋，一排排架在岸边的屋子至今仍是港口醒目的标志。",
-    "photographer": "Bjørn Christian Tørrissen",
-    "license": "CC BY-SA 4.0",
-    "wikiUrl": "https://en.wikipedia.org/wiki/Hamn%C3%B8ya",
-    "wikiLang": "en",
-    "mapUrl": "https://maps.apple.com/?ll=67.9458,13.133&q=%E5%93%88%E5%A7%86%E8%AF%BA%E4%BC%8A%E6%B8%94%E6%9D%91",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hamnoey2016.jpg",
+    "intro": "从山脊俯瞰，海水把陡峭群峰分成一座座小岛。",
+    "detail": "雷讷坐落在罗弗敦群岛西南部，几座村庄由跨海桥梁相连。冰川曾切开山体，海水后来淹没谷底，留下今天曲折的水道和陡直的山壁。",
+    "photographer": "Lukas Beck",
+    "license": "CC BY 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%BD%97%E5%BC%97%E6%95%A6%E7%BE%A4%E5%B2%9B",
+    "wikiLang": "zh",
+    "mapUrl": "https://maps.apple.com/?ll=67.933,13.078&q=%E9%9B%B7%E8%AE%B7%E5%B3%A1%E6%B9%BE",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg",
     "topTone": "dark",
-    "trScrim": 0.48,
-    "blScrim": 0.49
+    "trScrim": 0.45,
+    "blScrim": 0.45
   },
-  "scenery/night-01.webp": {
+  "scenery/night-01.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "莫埃纳 · 多洛米蒂",
@@ -2964,7 +2964,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.34
   },
-  "scenery/night-02.webp": {
+  "scenery/night-02.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "特罗姆瑟",
@@ -2990,7 +2990,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.32,
     "blScrim": 0.3
   },
-  "scenery/night-03.webp": {
+  "scenery/night-03.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "莫尔旺 · 萨沃礼拜堂",
@@ -3016,7 +3016,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.3,
     "blScrim": 0.3
   },
-  "scenery/night-04.webp": {
+  "scenery/night-04.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "米湖",
@@ -3042,7 +3042,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.25,
     "blScrim": 0.33
   },
-  "scenery/night-05.webp": {
+  "scenery/night-05.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "托尼格罗夫湖",
@@ -3068,7 +3068,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.41
   },
-  "scenery/night-06.webp": {
+  "scenery/night-06.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "罗弗敦群岛 · 弗拉克斯塔",
@@ -3094,7 +3094,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.34
   },
-  "scenery/night-07.webp": {
+  "scenery/night-07.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "厄希嫩湖",
@@ -3120,7 +3120,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.28,
     "blScrim": 0.28
   },
-  "scenery/night-08.webp": {
+  "scenery/night-08.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "蓝石峰",
@@ -3146,7 +3146,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.32
   },
-  "scenery/night-09.webp": {
+  "scenery/night-09.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "阿比斯库国家公园",
@@ -3172,7 +3172,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.33
   },
-  "scenery/night-10.webp": {
+  "scenery/night-10.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "杰古沙龙冰河湖",
@@ -3198,7 +3198,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.33,
     "blScrim": 0.33
   },
-  "scenery/night-11.webp": {
+  "scenery/night-11.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "西庸城堡 · 日内瓦湖",
@@ -3224,7 +3224,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.42,
     "blScrim": 0.31
   },
-  "scenery/night-12.webp": {
+  "scenery/night-12.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "阿斯塔峰",
@@ -3250,7 +3250,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.18,
     "blScrim": 0.45
   },
-  "scenery/night-13.webp": {
+  "scenery/night-13.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "洞爷湖",
@@ -3276,7 +3276,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.39,
     "blScrim": 0.41
   },
-  "scenery/night-14.webp": {
+  "scenery/night-14.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "约书亚树国家公园",
@@ -3302,7 +3302,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.28,
     "blScrim": 0.49
   },
-  "scenery/night-15.webp": {
+  "scenery/night-15.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "外滩",
@@ -3313,22 +3313,22 @@ globalThis.SCENERY_META = {
     ],
     "facts": [
       "黄浦江西岸",
-      "钟楼",
-      "历史建筑群"
+      "滨江历史建筑",
+      "夜间轮廓灯"
     ],
-    "intro": "暖光沿石柱和穹顶向上延伸，钟楼的轮廓从黑色夜空中显出来。",
-    "detail": "外滩沿黄浦江的弯道展开。旧汇丰银行大楼的穹顶和海关大楼的钟塔相邻，一圆一方，是从滨江步道辨认这段建筑群的好标记。",
-    "photographer": "Mr. Tickle",
-    "license": "CC BY-SA 3.0",
+    "intro": "暖黄色灯光勾勒出钟楼和穹顶，倒影被江水轻轻拉长。",
+    "detail": "外滩沿黄浦江西岸延伸。许多近代银行、商行和海关建筑在这里比邻而立，立面各不相同。从对岸看，沿江灯光把石柱、檐口和屋顶连成一线。",
+    "photographer": "Ernest Jourdier",
+    "license": "CC BY 4.0",
     "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A4%96%E6%BB%A9",
     "wikiLang": "zh",
     "mapUrl": "https://maps.apple.com/?ll=31.23803,121.48614&q=%E5%A4%96%E6%BB%A9",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bund_at_night.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bund_at_night_Shanghai.jpg",
     "topTone": "dark",
-    "trScrim": 0.24,
-    "blScrim": 0.55
+    "trScrim": 0.21,
+    "blScrim": 0.42
   },
-  "scenery/night-16.webp": {
+  "scenery/night-16.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "太平山顶",
@@ -3354,7 +3354,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.49,
     "blScrim": 0.46
   },
-  "scenery/night-17.webp": {
+  "scenery/night-17.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "滨海湾金沙",
@@ -3380,7 +3380,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.46
   },
-  "scenery/night-18.webp": {
+  "scenery/night-18.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "金庙",
@@ -3406,7 +3406,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.2,
     "blScrim": 0.49
   },
-  "scenery/night-19.webp": {
+  "scenery/night-19.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "匈牙利国会大厦",
@@ -3432,33 +3432,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.23,
     "blScrim": 0.4
   },
-  "scenery/night-20.webp": {
+  "scenery/night-20.avif": {
     "period": "night",
     "locationVerified": true,
-    "title": "塞切尼链桥",
-    "region": "匈牙利布达佩斯",
+    "title": "威尼斯总督宫",
+    "region": "意大利威尼斯",
     "coords": [
-      47.49889,
-      19.04361
+      45.4338,
+      12.3404
     ],
     "facts": [
-      "多瑙河",
-      "石砌桥塔",
-      "悬索桥"
+      "圣马可广场",
+      "哥特式拱廊",
+      "潟湖之城"
     ],
-    "intro": "灯光沿着两道弧形吊链向下延伸，在河面铺开一条金色的路。",
-    "detail": "链桥于一八四九年通行，是布达与佩斯之间第一座永久性跨河桥梁。两座石塔承托铁链，垂直吊杆再把桥面的重量传递给铁链。",
-    "photographer": "Wilfredo Rodríguez (Wilfredor)",
-    "license": "CC0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A1%9E%E5%88%87%E5%B0%BC%E9%8F%88%E6%A9%8B",
+    "intro": "蓝色天幕下，总督宫的两层拱廊被暖光逐一照亮。",
+    "detail": "这座宫殿曾是威尼斯共和国的政治中心。它把厚重的花纹石墙置于细密的拱廊上方，远看仿佛上重下轻。面向潟湖的一侧紧邻旧时迎接船只的码头。",
+    "photographer": "Matthias Süßen",
+    "license": "CC BY-SA 4.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A8%81%E5%B0%BC%E6%96%AF",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=47.49889,19.04361&q=%E5%A1%9E%E5%88%87%E5%B0%BC%E9%93%BE%E6%A1%A5",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=45.4338,12.3404&q=%E5%A8%81%E5%B0%BC%E6%96%AF%E6%80%BB%E7%9D%A3%E5%AE%AB",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doge%27s_Palace_(Venice)_at_night_2023-msu-2023-0I9A6405-.jpg",
     "topTone": "dark",
-    "trScrim": 0.26,
-    "blScrim": 0.43
+    "trScrim": 0.35,
+    "blScrim": 0.68
   },
-  "scenery/night-21.webp": {
+  "scenery/night-21.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "圣伯多禄大殿",
@@ -3484,7 +3484,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.22,
     "blScrim": 0.56
   },
-  "scenery/night-22.webp": {
+  "scenery/night-22.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "伦敦塔桥",
@@ -3510,7 +3510,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.39,
     "blScrim": 0.53
   },
-  "scenery/night-23.webp": {
+  "scenery/night-23.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "查理大桥",
@@ -3536,7 +3536,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.41,
     "blScrim": 0.47
   },
-  "scenery/night-24.webp": {
+  "scenery/night-24.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "帕拉纳尔天文台",
@@ -3562,7 +3562,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.29,
     "blScrim": 0.45
   },
-  "scenery/night-25.webp": {
+  "scenery/night-25.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "拉西拉天文台",
@@ -3588,7 +3588,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.29,
     "blScrim": 0.54
   },
-  "scenery/night-26.webp": {
+  "scenery/night-26.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "奥瓦乔莫天然桥",
@@ -3614,7 +3614,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.25,
     "blScrim": 0.4
   },
-  "scenery/night-27.webp": {
+  "scenery/night-27.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "悉尼歌剧院",
@@ -3640,7 +3640,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.23,
     "blScrim": 0.48
   },
-  "scenery/night-28.webp": {
+  "scenery/night-28.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "旧金山湾大桥",
@@ -3666,7 +3666,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.28,
     "blScrim": 0.5
   },
-  "scenery/night-29.webp": {
+  "scenery/night-29.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "曼哈顿大桥",
@@ -3692,33 +3692,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.35,
     "blScrim": 0.49
   },
-  "scenery/night-30.webp": {
+  "scenery/night-30.avif": {
     "period": "night",
     "locationVerified": true,
-    "title": "温哥华科学馆",
-    "region": "加拿大不列颠哥伦比亚省",
+    "title": "夜渡金门海峡",
+    "region": "美国加利福尼亚州",
     "coords": [
-      49.27325,
-      -123.10377
+      37.81972,
+      -122.47861
     ],
     "facts": [
-      "福溪",
-      "球形穹顶",
-      "滨水步道"
+      "金门大桥",
+      "车灯轨迹",
+      "海湾夜色"
     ],
-    "intro": "沿着栈道望过去，亮起灯的球形建筑在水边格外醒目。",
-    "detail": "科学馆位于福溪东端，标志性的球形穹顶为一九八六年世界博览会而建。三角形构件拼成轻巧的网壳，点状灯光把它的结构显示出来。",
-    "photographer": "Kenny Louie from Vancouver, Canada",
-    "license": "CC BY 2.0",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E7%A7%91%E5%AD%A6%E4%B8%96%E7%95%8C_%28%E5%8D%9A%E7%89%A9%E9%A6%86%29",
+    "intro": "跨海的灯光在暗处连成一线，对岸城市在雾中发亮。",
+    "detail": "从马林县一侧望向旧金山，金门大桥横在城市灯火之前。白天显眼的橘红色钢架隐入夜色，桥面照明和往来车灯反而把海峡的宽度勾勒出来。",
+    "photographer": "Jawed Karim",
+    "license": "CC BY-SA 3.0",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%97%A8%E5%A4%A7%E6%A1%A5",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=49.27325,-123.10377&q=%E6%B8%A9%E5%93%A5%E5%8D%8E%E7%A7%91%E5%AD%A6%E9%A6%86",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vancouver_and_Science_World_blue_hour_dusk_2008.jpg",
+    "mapUrl": "https://maps.apple.com/?ll=37.81972,-122.47861&q=%E5%A4%9C%E6%B8%A1%E9%87%91%E9%97%A8%E6%B5%B7%E5%B3%A1",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_night.jpg",
     "topTone": "dark",
-    "trScrim": 0.38,
-    "blScrim": 0.46
+    "trScrim": 0.3,
+    "blScrim": 0.39
   },
-  "scenery/night-31.webp": {
+  "scenery/night-31.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "东京塔",
@@ -3744,7 +3744,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.23,
     "blScrim": 0.47
   },
-  "scenery/night-32.webp": {
+  "scenery/night-32.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "函馆山",
@@ -3770,7 +3770,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.34,
     "blScrim": 0.48
   },
-  "scenery/night-33.webp": {
+  "scenery/night-33.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "清水寺",
@@ -3796,33 +3796,33 @@ globalThis.SCENERY_META = {
     "trScrim": 0.23,
     "blScrim": 0.49
   },
-  "scenery/night-34.webp": {
+  "scenery/night-34.avif": {
     "period": "night",
     "locationVerified": true,
-    "title": "姬路城",
-    "region": "日本兵库县",
+    "title": "金森红砖仓库",
+    "region": "日本北海道函馆",
     "coords": [
-      34.83944,
-      134.69389
+      41.766,
+      140.716
     ],
     "facts": [
-      "白鹭城",
-      "连立式天守",
-      "蓝色点灯"
+      "函馆港",
+      "明治时期商港",
+      "砖砌仓库群"
     ],
-    "intro": "蓝色灯光落在白墙上，层层屋檐在夜空前显出清晰的折线。",
-    "detail": "姬路城因白色灰泥外墙又称白鹭城。这张照片记录了二〇〇八年世界糖尿病日的蓝色点灯，平日的白墙和深色瓦面因此有了不同的色彩。",
-    "photographer": "Corpse Reviver",
-    "license": "Public domain",
-    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%A7%AC%E8%B7%AF%E5%9F%8E",
+    "intro": "红砖仓库沿港湾一字排开，暮色中远山升起薄雾。",
+    "detail": "函馆开港后，海湾边出现了存放进出口货物的仓库。金森仓库群经历火灾和重建，今天许多库房改作商店与展厅，坡屋顶和临水的装卸通道仍然可见。",
+    "photographer": "663highland",
+    "license": "CC BY 2.5",
+    "wikiUrl": "https://zh.wikipedia.org/wiki/%E5%87%BD%E9%A4%A8%E5%B1%B1",
     "wikiLang": "zh",
-    "mapUrl": "https://maps.apple.com/?ll=34.83944,134.69389&q=%E5%A7%AC%E8%B7%AF%E5%9F%8E",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Himeji_Castle_at_night_09.jpg",
-    "topTone": "dark",
-    "trScrim": 0.23,
-    "blScrim": 0.44
+    "mapUrl": "https://maps.apple.com/?ll=41.766,140.716&q=%E9%87%91%E6%A3%AE%E7%BA%A2%E7%A0%96%E4%BB%93%E5%BA%93",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan01n.jpg",
+    "topTone": "bright",
+    "trScrim": 0.68,
+    "blScrim": 0.48
   },
-  "scenery/night-35.webp": {
+  "scenery/night-35.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "里亚托桥",
@@ -3848,7 +3848,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.25,
     "blScrim": 0.41
   },
-  "scenery/night-36.webp": {
+  "scenery/night-36.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "迈泰奥拉石林",
@@ -3874,7 +3874,7 @@ globalThis.SCENERY_META = {
     "trScrim": 0.3,
     "blScrim": 0.42
   },
-  "scenery/night-37.webp": {
+  "scenery/night-37.avif": {
     "period": "night",
     "locationVerified": true,
     "title": "大沙丘星空",

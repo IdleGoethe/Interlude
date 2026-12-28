@@ -235,6 +235,13 @@ namespace Interlude
                 if (Program.Now >= limit) throw new Exception("Secondary wallpaper did not load: " + expected);
                 await Task.Delay(50);
             }
+            const string caption = @"(() => {
+                const img = document.querySelector('main').previousElementSibling;
+                const m = SCENERY_META[img.getAttribute('src')], text = document.getElementById('plaque').innerText;
+                return img.naturalWidth === 3840 && img.naturalHeight === 2160 &&
+                    [m.title,m.region,...m.facts,m.detail,m.intro,m.photographer,m.license].every(field => text.includes(field));
+            })()";
+            if (await core.ExecuteScriptAsync(caption) != "true") throw new Exception("Secondary 4K photo or caption missing");
         }
     }
 }
