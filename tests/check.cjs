@@ -4,7 +4,153 @@ const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
 const scenarios=[]
 function scenario(name,run){scenarios.push({name,run})}
-scenario('四个时段共 150 张离线 1080p 风景，每轮不重复且换轮不连播',async({inspect})=>{
+scenario('百内国家公园副屏有完整介绍、坐标、看点和摄影署名，等待时不遮挡提示',async({page,inspect})=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.addInitScript(()=>{
+    window.chrome ??= {}
+    window.chrome.webview=new EventTarget()
+    window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
+  })
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
+  await inspect(()=>sync({photo:'scenery/afternoon-03.avif',counter:'04:12'}))
+  await page.waitForSelector('#plaque:not([hidden])')
+  const {text,meta}=await inspect(()=>({text:document.getElementById('plaque').innerText,meta:SCENERY_META['scenery/afternoon-03.avif']}))
+  for (const part of [meta.title,meta.region,meta.intro,meta.detail,...meta.facts,'50.94°S','73.41°W',meta.photographer,meta.license]) assert.ok(text.includes(part),part)
+  await inspect(()=>sync({photo:'scenery/afternoon-03.avif',counter:'休息结束 · 点击空白处或按任意键返回'}))
+  for (const [width,height] of [[1280,720],[720,1280],[800,600]]) {
+    await page.setViewportSize({width,height})
+    assert.ok(await inspect(()=>{
+      const card=document.getElementById('plaque'),box=card.getBoundingClientRect()
+      return box.top>document.querySelector('main').getBoundingClientRect().bottom && box.bottom<=innerHeight && card.scrollWidth<=card.clientWidth
+    }))
+  }
+})
+scenario('副屏横竖屏逐张排版，在线照片只发送一次，倒计时刷新不丢详情',async({page,inspect})=>{
+  await page.addInitScript(()=>{
+    window.chrome ??= {};window.chrome.webview=new EventTarget()
+    window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
+  })
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await inspect(()=>{
+    const canvas=document.createElement('canvas');canvas.width=3840;canvas.height=2160
+    window.remote='online/90919293.jpg'
+    window.caption={title:'随机风景',region:'山谷',coords:'26.50°N, 30.00°W',facts:['峡谷','河谷','长河'],intro:'河水沿山谷向下流淌。',detail:'本轮新返回的风景介绍。',credit:'摄影 · 山川'}
+    sync({photo:remote,counter:'04:10',caption,jpeg:canvas.toDataURL('image/jpeg').split(',')[1]})
+  })
+  await page.waitForSelector('img')
+  assert.ok(await inspect(()=>{
+    const image=document.querySelector('img');sync({photo:remote,counter:'04:09'})
+    return image.naturalWidth===3840 && document.querySelector('img')===image && document.getElementById('detail').textContent===window.caption.detail
+  }))
+  for (const [width,height] of [[800,600],[720,1280],[1440,900]]) {
+    await page.setViewportSize({width,height})
+    const bad=await inspect(()=>Object.values(SCENERY_META).filter(m=>{
+      applyMeta(m)
+      const box=plaque.getBoundingClientRect()
+      return box.top<timer.getBoundingClientRect().bottom || box.bottom>innerHeight || box.right>innerWidth || plaque.scrollWidth>plaque.clientWidth ||
+        ![m.title,m.region,m.intro,m.detail,...m.facts,m.photographer,m.license].every(field=>plaque.innerText.includes(field))
+    }).map(m=>m.title))
+    assert.deepEqual(bad,[],`${width}×${height}: ${bad.join(',')}`)
+  }
+})
+// MediaWiki responses are generated per round. The fixture serves no image
+// until the client has discovered its page, joined its filename and checked rights.
+async function mockScenery(page) {
+  await page.addInitScript(()=>{
+    window.calls=[];window.scenes=[];window.roundNumber=0;window.mode='ok'
+    window.webkit={messageHandlers:{interlude:{postMessage:data=>{if (data.command==='scenery') scenes.push(data)}}}}
+    window.realFetch=window.fetch
+    Math.random=()=>0
+    const results=pages=>Response.json({query:{pages}})
+    const file=id=>`New_${id}.jpg`
+    const article=id=>({pageid:id,title:`新发现${id}湖`,pageimage:file(id),coordinates:[{lat:26.5,lon:-30}],original:{width:5300,height:3400}})
+    const source=id=>({ns:6,title:'File:'+file(id).replaceAll('_',' '),imagerepository:'shared',imageinfo:[{
+      thumburl:`https://${mode==='host'?'thumb.wikimedia.org.other.test':'thumb.wikimedia.org'}/wikipedia/commons/thumb/a/a9/${file(id)}/3840px-${file(id)}?discard=1`,
+      mime:'image/jpeg',thumbwidth:3840,thumbheight:2370,extmetadata:{Artist:{value:'<a>风光摄影师</a>'},LicenseShortName:{value:mode==='rights'?'not allowed':'CC BY-SA 4.0'}}
+    }]})
+    window.fetch=async(url,opts)=>{
+      const u=new URL(url),args=u.searchParams
+      calls.push({host:u.hostname,sort:args.get('gsrsort'),topic:args.get('gsrsearch'),path:u.pathname,signal:opts.signal,
+        flags:[opts.credentials,opts.referrerPolicy,opts.cache,opts.redirect]})
+      if (mode==='offline') throw Error('offline')
+      if (mode==='pending') return new Promise((resolve,reject)=>opts.signal.addEventListener('abort',()=>reject(Error('aborted'))))
+      if (u.hostname==='zh.wikipedia.org') {
+        if (args.has('generator')) {
+          const id=90000000+(++window.roundNumber)*100
+          return results([article(90000101),article(id+1),article(id+2),{...article(id+3),title:'火车站'}])
+        }
+        const ids=args.get('titles').split('|').filter(t=>t.startsWith('新')).map(t=>Number(t.match(/\d+/)[0]))
+        return results(ids.flatMap(id=>[{...article(id),categories:[{title:'Category:林地湖泊'}],extract:'湖泊位于山地和森林之间，沿岸林木茂密。'+`第${id}个湖泊，湖水由附近山坡汇入，湖岸分布着针叶林，沿着湖边的小径可以看到对岸的山峰和开阔的谷地。`},source(id)]).reverse())
+      }
+      if (u.hostname!=='upload.wikimedia.org' || u.search) throw Error('unexpected URL')
+      if (mode==='size') return new Response(new Uint8Array(4194305),{headers:{'Content-Type':'image/jpeg'}})
+      if (mode==='html') return new Response('<html>')
+      const canvas=document.createElement('canvas');canvas.width=mode==='small'?1280:3840;canvas.height=mode==='small'?720:2160
+      return new Response(await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg')))
+    }
+  })
+  await page.reload()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.evaluate(()=>{prefs.sound=false})
+}
+scenario('每轮向线上随机检索；能显示构建时未知的照片，双屏保持对应图文并避开最近地点',async({page,inspect,seek})=>{
+  await page.setViewportSize({width:1440,height:900});await mockScenery(page)
+  await inspect(async()=>{start('eye');const ready=prepareWallpapers(2);act('swap');prepareWallpapers(2);await ready})
+  await seek(250);await page.waitForFunction(()=>scenes.length===1)
+  assert.deepEqual(await inspect(()=>{
+    const {photos,captions,downloads}=scenes[0]
+    openScenerySheet();window.firstUrl=session.photo.src
+    return [calls.length,calls[0].sort,calls.every(c=>c.flags.join()==='omit,no-referrer,no-store,error'),
+      firstUrl.startsWith('blob:'),session.photo.naturalWidth,byId('sheetDetail').textContent.includes('90000101'),
+      captions[1].detail.includes('90000102'),!!downloads[photos[1]],new Set(photos).size,
+      !!prefs.landscapeHistory.morning,JSON.stringify(prefs).includes('blob:'),prefs.recentPhotos.length]
+  }),[4,'random',true,true,3840,true,true,true,150,false,false,2])
+  await seek(301)
+  assert.ok(await inspect(()=>session.scene==='waiting' && session.photo.src===firstUrl))
+  assert.ok(await inspect(async()=>{
+    finish('done');start('eye');await prepareWallpapers(1)
+    const fresh=session.scenery.ready[0]?.meta.title==='新发现90000201湖';finish('skip')
+    try {await realFetch.call(window,firstUrl);return false} catch {return fresh}
+  }))
+})
+scenario('关闭联网后重开仍生效；弱网立即用本地 4K，跳过和中断取消检索',async({page,inspect,click,seek})=>{
+  await mockScenery(page)
+  await click('settings');await click('tabTempo');await page.uncheck('#onlinePhotos');await click('save');await page.reload()
+  assert.deepEqual(await inspect(()=>{prefs.sound=false;start('eye');prepareWallpapers(1);finish('skip');return [prefs.onlinePhotos,calls.length]}),[false,0])
+  await inspect(()=>{prefs.onlinePhotos=true;mode='pending';start('eye');prepareWallpapers(12)})
+  await seek(30);await page.waitForSelector('img.landscape')
+  assert.deepEqual(await inspect(()=>[calls.length,calls.every(x=>x.signal.aborted),session.photo.naturalWidth,session.photo.naturalHeight]),[1,true,3840,2160])
+  assert.ok(await inspect(()=>{
+    finish('skip');start('eye');prepareWallpapers(1);finish('skip');start('eye');prepareWallpapers(1);setActivity('camera')
+    return !session && calls.length===3 && calls.every(x=>x.signal.aborted)
+  }))
+})
+scenario('拒绝非图源域名、未知许可、过大或不够 4K 的响应；超时、断网都不会替换本地图',async({page,inspect})=>{
+  await mockScenery(page)
+  const result=await inspect(async()=>{
+    const rejected=[]
+    for (const value of ['host','rights','html','small','size','offline','pending']) {
+      mode=value;calls.length=0;start('eye')
+      const original=window.setTimeout
+      if (value==='pending') window.setTimeout=(fn,ms)=>original(fn,ms===15000?0:ms)
+      await prepareWallpapers(1);window.setTimeout=original
+      if (!session.scenery.ready.length) rejected.push(value)
+      if (['host','rights'].includes(value) && !calls.every(c=>c.host==='zh.wikipedia.org')) throw Error('untrusted download')
+      if (calls.length>8) throw Error('unbounded requests')
+      finish('skip')
+    }
+    return rejected
+  })
+  assert.deepEqual(result,['host','rights','html','small','size','offline','pending'])
+})
+scenario('实时看点中的标记只作纯文本，不作为页面内容执行',async({inspect})=>{
+  assert.ok(await inspect(()=>{
+    const box=document.createElement('div'),text='<img src=x onerror="alert(1)">'
+    showFacts(box,[text]);return box.innerText===text && box.querySelector('img')===null
+  }))
+})
+scenario('四个时段共 150 张离线 4K 风景，每轮不重复且换轮不连播',async({inspect})=>{
   const result=await inspect(async()=>{
     const files=[]
     for (const [period,count] of Object.entries(landscapeCounts)) {
@@ -14,7 +160,7 @@ scenario('四个时段共 150 张离线 1080p 风景，每轮不重复且换轮�
         const photo=new Image()
         photo.src=file
         await photo.decode()
-        if (photo.naturalWidth!==1920 || photo.naturalHeight!==1080) throw Error(file)
+        if (photo.naturalWidth!==3840 || photo.naturalHeight!==2160) throw Error(file)
         files.push(file)
       }
     }
@@ -60,17 +206,17 @@ scenario('离线风景跨时段自动切换，换图保留计时，图片缺失�
   await inspect(()=>{prefs.sound=false;start('eye')})
   assert.equal(await page.locator('.landscape').count(),0)
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   const initial=await inspect(()=>[session.start,session.limit,today().length])
   await click('scenery')
-  await page.waitForSelector('img[src="scenery/morning-02.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-02.avif"]')
   assert.deepEqual(await inspect(()=>[session.start,session.limit,today().length]),initial)
   await click('skip');await page.reload();await click('eye');await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-03.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-03.avif"]')
   const before=await inspect(()=>{Date.prototype.getHours=()=>12;return session.start})
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   assert.equal(await inspect(()=>session.start),before)
-  await click('skip');await inspect(()=>{nextLandscape=()=>'scenery/missing.webp'})
+  await click('skip');await inspect(()=>{nextLandscape=()=>'scenery/missing.avif'})
   await click('eye');await seek(30)
   await page.waitForFunction(()=>session.photo?.complete && !session.photo.naturalWidth)
   assert.equal(await page.locator('.rest .valley').isVisible(),true)
@@ -124,25 +270,25 @@ scenario('Windows 副屏等比铺满，更新倒计时不重新加载图片，�
     window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
   })
   await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
-  await inspect(()=>sync({photo:'scenery/night-03.webp',counter:'间奏 · 04:00'}))
-  await page.waitForSelector('img[src="scenery/night-03.webp"]')
+  await inspect(()=>sync({photo:'scenery/night-03.avif',counter:'间奏 · 04:00'}))
+  await page.waitForSelector('img[src="scenery/night-03.avif"]')
   assert.deepEqual(await inspect(()=>{
     const image=document.querySelector('img')
     window.original=image
     return [image.width,image.height,getComputedStyle(image).objectFit]
   }),[720,1280,'cover'])
-  await inspect(()=>sync({photo:'scenery/night-03.webp',counter:'已暂停'}))
+  await inspect(()=>sync({photo:'scenery/night-03.avif',counter:'已暂停'}))
   assert.equal(await page.locator('main').textContent(),'已暂停')
   assert.equal(await inspect(()=>original===document.querySelector('img')),true)
-  const failure=page.waitForEvent('requestfailed',request=>request.url().endsWith('/night-99.webp'))
-  await inspect(()=>sync({photo:'scenery/night-99.webp',counter:'间奏 · 03:59'}))
+  const failure=page.waitForEvent('requestfailed',request=>request.url().endsWith('/night-99.avif'))
+  await inspect(()=>sync({photo:'scenery/night-99.avif',counter:'间奏 · 03:59'}))
   await failure
   assert.equal(await inspect(()=>original.isConnected),true)
   await inspect(()=>{
-    sync({photo:'scenery/night-06.webp',counter:'间奏 · 03:58'})
-    sync({photo:'scenery/night-07.webp',counter:'间奏 · 03:58'})
+    sync({photo:'scenery/night-06.avif',counter:'间奏 · 03:58'})
+    sync({photo:'scenery/night-07.avif',counter:'间奏 · 03:58'})
   })
-  await page.waitForSelector('img[src="scenery/night-07.webp"]')
+  await page.waitForSelector('img[src="scenery/night-07.avif"]')
   assert.equal(await page.locator('img').count(),1)
 })
 scenario('右下角小窗默认关闭，设置可取消并保存，临时切换不改下一轮',async({page,inspect,click,seek})=>{
@@ -201,7 +347,7 @@ scenario('Windows 等待页点击地图时，预约保留且手动目标是地�
     window.events=[];window.chrome ??= {};window.chrome.webview={postMessage:m=>events.push(m)}
   })
   await page.reload()
-  await inspect(()=>{nextLandscape=()=>'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{nextLandscape=()=>'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
   await page.waitForSelector('#sceneryPlaque:not([hidden])')
   await click('sceneryDetail')
@@ -1131,13 +1277,13 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   await page.setViewportSize({width:1440,height:900})
   await page.emulateMedia({reducedMotion:'reduce'})
   await inspect(()=>{
-    window.seq=['scenery/afternoon-01.webp','scenery/afternoon-08.webp','scenery/morning-01.webp']
-    nextLandscape=()=>window.seq.shift() || 'scenery/night-12.webp'
+    window.seq=['scenery/afternoon-01.avif','scenery/afternoon-08.avif','scenery/morning-01.avif']
+    nextLandscape=()=>window.seq.shift() || 'scenery/night-12.avif'
     prefs.sound=false
     start('eye')
   })
   await seek(30)
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   const verifiedState=await inspect(()=>{
     const headerBox=app.querySelector('header').getBoundingClientRect()
     const clockBox=byId('restClock').getBoundingClientRect()
@@ -1190,7 +1336,7 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
 
   // ArrowRight while detail sheet is open live-syncs sheet to next verified landmark (Kythira)
   await page.keyboard.press('ArrowRight')
-  await page.waitForSelector('img[src="scenery/afternoon-08.webp"]')
+  await page.waitForSelector('img[src="scenery/afternoon-08.avif"]')
   assert.deepEqual(await inspect(()=>[byId('sceneryTitle').textContent,byId('sheetTitle').textContent,app.dataset.topTone]),['基西拉岛','基西拉岛','bright'])
 
   // Pressing Esc closes the detail sheet FIRST without exiting rest!
@@ -1199,7 +1345,7 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
 
   // Button click switches to morning-01 (now verified Mount Fuji!)
   await click('scenery')
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   assert.deepEqual(await inspect(()=>[
     byId('sceneryTitle').textContent,
     byId('sceneryRegionText').textContent,
@@ -1231,9 +1377,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
     }}}}
   })
   await page.reload()
-  await inspect(()=>{window.seq=['scenery/morning-01.webp','scenery/afternoon-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.seq=['scenery/morning-01.avif','scenery/afternoon-01.avif'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   const nativeTopRight=await inspect(()=>{
     const h=app.querySelector('header').getBoundingClientRect()
     const m=byId('windowMode').getBoundingClientRect()
@@ -1306,9 +1452,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   assert.equal(flushed.extCalls[0].exitRest,false)
 
   // Verify meeting interruption during rest does NOT pop queued browser tabs over the meeting
-  await inspect(()=>{window.extCalls.length=0;window.unlockCalls.length=0;window.seq=['scenery/morning-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.extCalls.length=0;window.unlockCalls.length=0;window.seq=['scenery/morning-01.avif'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.avif';prefs.sound=false;start('eye')})
   await seek(30)
-  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await page.waitForSelector('img[src="scenery/morning-01.avif"]')
   await click('sceneryDetail')
   await click('openSceneryWiki')
   await inspect(()=>setActivity('meeting'))
@@ -1316,9 +1462,9 @@ scenario('全部 150 张壁纸按稳定键离线提供真实地点、详情与�
   await inspect(()=>setActivity(''))
 
   // Verify waiting (post-break) screen keeps plaque & detail sheet interactive, ignores mouse move, and opens immediately when clicked
-  await inspect(()=>{window.extCalls.length=0;window.inspectCalls.length=0;window.seq=['scenery/night-02.webp'];nextLandscape=()=>window.seq.shift()||'scenery/night-02.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.extCalls.length=0;window.inspectCalls.length=0;window.seq=['scenery/night-02.avif'];nextLandscape=()=>window.seq.shift()||'scenery/night-02.avif';prefs.sound=false;start('eye')})
   await seek(301)
-  await page.waitForSelector('img[src="scenery/night-02.webp"]')
+  await page.waitForSelector('img[src="scenery/night-02.avif"]')
   await page.mouse.move(700,450)
   const waitingReady=await inspect(()=>{
     const explore=app.querySelector('.rest-explore').getBoundingClientRect()
@@ -1347,13 +1493,13 @@ scenario('macOS 已约 8 个页面时，等待页新点的原图不占预约名�
   await page.reload()
   await inspect(()=>{
     const photos=['morning-01','morning-02','morning-03']
-    nextLandscape=()=>'scenery/'+photos.shift()+'.webp'
+    nextLandscape=()=>'scenery/'+photos.shift()+'.avif'
     prefs.sound=false;start('eye')
   })
   await seek(30)
   for (let i=1;i<=3;i++){
     if (i!==1) await click('scenery')
-    await page.waitForSelector(`#sceneryPlaque[data-photo="scenery/morning-0${i}.webp"]`)
+    await page.waitForSelector(`#sceneryPlaque[data-photo="scenery/morning-0${i}.avif"]`)
     await click('sceneryDetail')
     await click('openSceneryWiki')
     await click('openSceneryMap')
@@ -1428,16 +1574,16 @@ scenario('Windows 副屏 backdrop.html 切图同步壁纸地名简介与明暗�
     window.sync=data=>chrome.webview.dispatchEvent(new MessageEvent('message',{data}))
   })
   await page.goto(pathToFileURL(path.resolve(__dirname,'../src/web/backdrop.html')).href)
-  await inspect(()=>sync({photo:'scenery/afternoon-01.webp',counter:'04:12'}))
-  await page.waitForSelector('img[src="scenery/afternoon-01.webp"]')
+  await inspect(()=>sync({photo:'scenery/afternoon-01.avif',counter:'04:12'}))
+  await page.waitForSelector('img[src="scenery/afternoon-01.avif"]')
   assert.deepEqual(await inspect(()=>[
     document.getElementById('place').textContent,
     document.getElementById('region').textContent,
     document.getElementById('intro').textContent.length>10,
     document.body.dataset.topTone
   ]),['布莱埃斯湖','意大利南蒂罗尔',true,'dark'])
-  await inspect(()=>sync({photo:'scenery/afternoon-08.webp',counter:'04:10'}))
-  await page.waitForSelector('img[src="scenery/afternoon-08.webp"]')
+  await inspect(()=>sync({photo:'scenery/afternoon-08.avif',counter:'04:10'}))
+  await page.waitForSelector('img[src="scenery/afternoon-08.avif"]')
   assert.deepEqual(await inspect(()=>[document.getElementById('place').textContent,document.body.dataset.topTone]),['基西拉岛','bright'])
 })
 scenario('预告支持 +1/+5/+15 多档延后、自定义推迟、立即休息与跳过本轮',async({inspect})=>{

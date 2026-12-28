@@ -72,9 +72,11 @@ const choices={notice:[5,10,15,30],speed:[60,75,100],shrugCount:repetitions,spre
 prefs.speed=100
 prefs.guided=true
 prefs.compact=false
+prefs.onlinePhotos=true
+prefs.recentPhotos=[]
 const landscapeCounts={morning:38,afternoon:38,evening:37,night:37}
 const landscapeGroups=Object.fromEntries(Object.entries(landscapeCounts).map(([period,count])=>[
-  period,Array.from({length:count},(_,index)=>`scenery/${period}-${String(index+1).padStart(2,'0')}.webp`)
+  period,Array.from({length:count},(_,index)=>`scenery/${period}-${String(index+1).padStart(2,'0')}.avif`)
 ]))
 prefs.landscapeHistory={}
 const durationFor=kind=>kind==='foot'?lessons.foot.duration*100/prefs.speed:lessons[kind].duration
@@ -124,6 +126,8 @@ function restorePrefs() {
   if (typeof stored.log==='boolean') prefs.log=stored.log
   if (typeof stored.guided==='boolean') prefs.guided=stored.guided
   if (typeof stored.compact==='boolean') prefs.compact=stored.compact
+  if (typeof stored.onlinePhotos==='boolean') prefs.onlinePhotos=stored.onlinePhotos
+  if (Array.isArray(stored.recentPhotos)) prefs.recentPhotos=stored.recentPhotos.filter(key=>typeof key==='string' && /^online\/[0-9]{1,12}\.jpg$/.test(key)).slice(-48)
   for (const [period,count] of Object.entries(landscapeCounts)) {
     const history=stored.landscapeHistory?.[period]
     if (Array.isArray(history) && history.length<=count && new Set(history).size===history.length &&
@@ -709,7 +713,8 @@ function settings() {
   const packOptions=soundPacks.map(p=>`<option value="${p}" ${prefs.soundPack===p?'selected':''}>${soundPackLabels[p]}</option>`).join('')
   dialog('间奏设置',`<nav class="tabs"><button data-act="tabClock" aria-pressed="true">计时</button><button data-act="tabLessons" aria-pressed="false">训练</button><button data-act="tabTempo" aria-pressed="false">节奏</button><button data-act="tabHours" aria-pressed="false">工作时段</button></nav>
     <div id="tabTempo" class="sheet" hidden>
-      <div class="group">${picker('speed','勾脚速度','%')}<label class="row">远眺时跟随呼吸节奏<input type="checkbox" id="guided" ${prefs.guided?'checked':''}></label></div>
+      <div class="group">${picker('speed','勾脚速度','%')}<label class="row">远眺时跟随呼吸节奏<input type="checkbox" id="guided" ${prefs.guided?'checked':''}></label>
+        ${bridge?`<label class="row" title="从中文维基百科和 Wikimedia Commons 实时取图，返回桌面即释放。离线可看 150 张 4K 风景。">联网获取 4K 风景<span class="dim">用完即清</span><input id="onlinePhotos" type="checkbox" ${prefs.onlinePhotos?'checked':''}></label>`:''}</div>
       <div class="group">
         <label class="row">防误触退出（双击 Esc）<input type="checkbox" id="exitGuard" ${prefs.exitGuard?'checked':''}></label>
         ${macHost?`<label class="row"><span class="line">全局快捷键<span class="dim">⌃⌥I / B / P</span></span><input type="checkbox" id="globalHotkeys" ${prefs.globalHotkeys?'checked':''}></label>
@@ -809,6 +814,7 @@ function applySettings() {
   if (soundPacks.includes(byId('soundPack').value)) prefs.soundPack=byId('soundPack').value
   if (bridge) {
     prefs.compact=byId('compact').checked
+    prefs.onlinePhotos=byId('onlinePhotos').checked
     if (byId('globalHotkeys')) prefs.globalHotkeys=byId('globalHotkeys').checked
     if (byId('hideInScreenCapture')) prefs.hideInScreenCapture=byId('hideInScreenCapture').checked
   }
@@ -1447,7 +1453,7 @@ function start(kind,switching=false,limitOverride=null,adHoc=false) {
   if (prefs.sound) audioReady()
   const compact=!!bridge && (session?.compact??prefs.compact)
   const secondSnooze=breakSnoozeSecond()
-  session={kind,compact,adHoc:isAdHoc,start:performance.now(),limit,completed:false,paused:null,phase:null,scene:null,last:-1,music:soundtrack(kind),previous,escArmUntil:0,escTimer:0,deferredLinks:[]}
+  session={kind,compact,scenery:session?.scenery,adHoc:isAdHoc,start:performance.now(),limit,completed:false,paused:null,phase:null,scene:null,last:-1,music:soundtrack(kind),previous,escArmUntil:0,escTimer:0,deferredLinks:[]}
   document.body.className=`locked ${kind}`
   if (!switching && !reducedMotion.matches) {
     document.body.classList.add('entering')
@@ -1489,14 +1495,29 @@ function landscapePeriod(hour=new Date().getHours()) {
   if (hour<12) return 'morning'
   return hour<17?'afternoon':'evening'
 }
-function nextLandscape(period) {
+// The hosts call this only on a real lock (never during --verify). One batch per
+// break: no network wait or late replacement once the first wallpaper is chosen.
+function prepareWallpapers(screenCount) {
+  if (!session || session.photo || session.scenery || !prefs.onlinePhotos || !bridge) return
+  const period=landscapePeriod()
+  const batch=session.scenery={period,controller:new AbortController(),ready:[]}
+  return onlineScenery.prepare(batch,Math.min(3,session.compact?1:screenCount),prefs.recentPhotos)
+}
+function discardWallpapers() {
+  const batch=session?.scenery
+  if (!batch) return
+  batch.controller.abort()
+  if (batch.ready[0]?.url) URL.revokeObjectURL(batch.ready[0].url)
+  batch.ready=[]
+}
+function nextLandscape(period,record=true) {
   const count=landscapeCounts[period]
   const history=prefs.landscapeHistory[period] || []
   const complete=history.length===count
   const excluded=complete?history.slice(-1):history
   const available=Array.from({length:count},(_,index)=>index+1).filter(number=>!excluded.includes(number))
   const selected=available[Math.floor(Math.random()*available.length)]
-  prefs.landscapeHistory[period]=complete?[selected]:[...history,selected]
+  if (record) prefs.landscapeHistory[period]=complete?[selected]:[...history,selected]
   return landscapeGroups[period][selected-1]
 }
 function displayLandscapes(period,primary) {
@@ -1522,7 +1543,7 @@ function formatCoords(coords) {
   return `${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'}, ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}`
 }
 function sceneryMeta(source) {
-  const item=globalThis.SCENERY_META?.[source]
+  const item=globalThis.SCENERY_META?.[source] || session?.scenery?.ready.find(photo=>photo?.key===source)?.meta
   if (item) return item
   const period=source?.match(/^scenery\/(morning|afternoon|evening|night)-/)?.[1] || landscapePeriod()
   return {period,locationVerified:false,title:periodLabels[period] || '自然风景',region:'',coords:null,facts:[],intro:'',detail:'',photographer:'',license:'',wikiUrl:'',mapUrl:'',sourceUrl:'',topTone:'dark',trScrim:.44,blScrim:.54}
@@ -1555,6 +1576,13 @@ function syncDeferredUI() {
     if (prompt) prompt.textContent=count?`点击空白处或按任意键返回 · 将自动打开已预约的 ${count} 个页面`:'点击空白处或按任意键返回'
   }
 }
+function showFacts(element,facts) {
+  element.replaceChildren(...facts.map(text=>{
+    const tag=document.createElement('span')
+    tag.textContent=text
+    return tag
+  }))
+}
 function syncScenerySheet(source) {
   const sheet=byId('scenerySheet')
   if (!sheet) return
@@ -1566,11 +1594,12 @@ function syncScenerySheet(source) {
   const facts=[...(meta.facts || [])]
   const coordText=formatCoords(meta.coords)
   if (coordText) facts.push(coordText)
-  byId('sheetFacts').innerHTML=facts.map(f=>`<span>${f}</span>`).join('')
-  byId('sheetDetail').textContent=meta.detail || meta.intro || ''
+  showFacts(byId('sheetFacts'),facts)
+  byId('sheetDetail').textContent=meta.key?meta.intro+meta.detail:meta.detail || meta.intro || ''
   const creditParts=[]
   if (meta.photographer) creditParts.push(`摄影 · ${meta.photographer}`)
   if (meta.license) creditParts.push(meta.license)
+  if (meta.key) creditParts.push('文字 · 中文维基百科 CC BY-SA 4.0')
   byId('sheetCredit').textContent=creditParts.join(' · ')
   const wikiBtn=byId('sheetWikiBtn')
   const mapBtn=byId('sheetMapBtn')
@@ -1665,10 +1694,10 @@ function applySceneryPlaque(source) {
   const factsEl=byId('sceneryFacts')
   if (factsEl) {
     const facts=meta.facts || []
-    factsEl.innerHTML=facts.map(f=>`<span>${f}</span>`).join('')
+    showFacts(factsEl,facts)
     factsEl.hidden=!facts.length
   }
-  byId('sceneryIntro').textContent=meta.intro || ''
+  byId('sceneryIntro').textContent=meta.intro || (meta.key?meta.detail.slice(0,38)+(meta.detail.length>38?'…':''):'')
   byId('sceneryCredit').textContent=meta.photographer?`摄影 · ${meta.photographer}`:''
   plaque.hidden=false
   syncScenerySheet(source)
@@ -1680,7 +1709,12 @@ function applySceneryPlaque(source) {
 }
 function changeLandscape(period=landscapePeriod()) {
   session.landscapePeriod=period
-  const source=nextLandscape(period)
+  const batch=session.scenery
+  if (session.photo || batch?.period!==period) discardWallpapers()
+  batch?.controller.abort()
+  const prepared=batch?.ready || []
+  const local=nextLandscape(period,!prepared[0])
+  const source=prepared[0]?.key || local
   const photo=new Image()
   photo.alt=''
   photo.className='landscape'
@@ -1698,18 +1732,30 @@ function changeLandscape(period=landscapePeriod()) {
       } else app.prepend(photo)
       applySceneryPlaque(source)
       if (bridge) {
-        const photos=displayLandscapes(period,source)
+        const photos=displayLandscapes(period,local)
+        const downloads={}
+        prepared.forEach(({key,jpeg},index)=>{
+          photos[index]=key
+          if (jpeg) downloads[key]=jpeg
+        })
         const captions=photos.map(path=>{
           const m=sceneryMeta(path)
-          return {title:m.title,region:m.region || periodLabels[m.period] || '',intro:m.intro,topTone:m.topTone,trScrim:m.trScrim,blScrim:m.blScrim}
+          return {title:m.title,region:m.region || periodLabels[m.period] || '',intro:m.intro,detail:m.detail,coords:formatCoords(m.coords),facts:m.facts,
+            credit:[m.photographer && `摄影 · ${m.photographer}`,m.license,m.key && '文字 · 维基百科 CC BY-SA 4.0'].filter(Boolean).join(' · '),topTone:m.topTone,trScrim:m.trScrim,blScrim:m.blScrim}
         })
-        send('scenery',{photos,captions})
+        send('scenery',{photos,captions,downloads})
+        // Native hosts retain secondary bytes for display reconnects until unlock.
+        prepared.forEach(item=>{delete item.jpeg})
+        if (prepared.length) {
+          prefs.recentPhotos=[...prefs.recentPhotos,...prepared.filter(Boolean).map(item=>item.key)].slice(-48)
+          save()
+        }
       }
     }
     if (typeof photo.decode==='function') photo.decode().then(commit,commit)
     else commit()
   }
-  photo.src=source
+  photo.src=prepared[0]?.url || source
   save()
 }
 function prepareScene(scene) {
@@ -1938,6 +1984,7 @@ function finish(result,delayMinutes=prefs.snooze) {
   clearTimeout(enterClassTimer)
   enterClassTimer=0
   session?.returnInput?.abort()
+  discardWallpapers()
   cancelAnimationFrame(frame)
   silence()
   session=null

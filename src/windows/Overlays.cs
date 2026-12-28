@@ -49,30 +49,48 @@ namespace Interlude
 
     internal sealed class Curtain : Overlay
     {
-        private readonly Label countdown;
+        private readonly TableLayoutPanel training;
+        private readonly Label restLabel, countdown;
         private WebView2 backdrop;
-        private string photo;
+        private string photo, pendingJpeg;
+        private object pendingCaption;
         private bool ready;
         internal Curtain(Rectangle bounds, Action dismiss)
         {
             Bounds = bounds;
-            countdown = new Label { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 26), TextAlign = ContentAlignment.MiddleCenter, Text = "间奏 · 休息中" };
-            Controls.Add(countdown);
+            training = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Margin = Padding.Empty };
+            training.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            training.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            training.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            training.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            training.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+            restLabel = new Label { AutoSize = true, Anchor = AnchorStyles.None, Font = new Font("Segoe UI", 14), ForeColor = Color.FromArgb(178, 182, 190), Text = "间奏 · 休息中" };
+            countdown = new Label { AutoSize = true, Anchor = AnchorStyles.None, Font = new Font("Segoe UI Light", 48), TextAlign = ContentAlignment.MiddleCenter };
+            training.Controls.Add(restLabel, 0, 1);
+            training.Controls.Add(countdown, 0, 2);
+            Controls.Add(training);
             KeyDown += (sender, args) => { if (args.KeyCode == Keys.Escape) dismiss(); };
             FormClosing += (sender, args) => { if (args.CloseReason == CloseReason.UserClosing) { args.Cancel = true; dismiss(); } };
         }
 
         internal void Display(string text)
         {
-            countdown.Text = text;
+            const string prefix = "间奏 · ";
+            restLabel.Visible = !text.StartsWith("休息结束", StringComparison.Ordinal);
+            countdown.Text = text == restLabel.Text ? "" : text.StartsWith(prefix, StringComparison.Ordinal) ? text.Substring(prefix.Length) : text;
             RefreshPhoto();
         }
 
         private void RefreshPhoto()
         {
             if (!ready || IsDisposed) return;
-            var message = new JavaScriptSerializer().Serialize(new { photo, counter = countdown.Text });
-            try { backdrop.CoreWebView2.PostWebMessageAsJson(message); }
+            try
+            {
+                var json = new JavaScriptSerializer { MaxJsonLength = 6 * 1024 * 1024 };
+                backdrop.CoreWebView2.PostWebMessageAsJson(json.Serialize(new { photo, counter = countdown.Text, jpeg = pendingJpeg, caption = pendingCaption }));
+                pendingCaption = null;
+                pendingJpeg = null; // Never retransmit image data on timer ticks.
+            }
             catch (Exception error) when (error is InvalidOperationException || error is System.Runtime.InteropServices.COMException)
             {
                 ShowCountdown();
@@ -82,12 +100,14 @@ namespace Interlude
         private void ShowCountdown()
         {
             ready = false;
-            if (!IsDisposed) countdown.BringToFront();
+            if (!IsDisposed) training.BringToFront();
         }
 
-        internal async void ShowPhoto(string path, CoreWebView2Environment environment)
+        internal async void ShowPhoto(string path, CoreWebView2Environment environment, string jpeg = null, object caption = null)
         {
             photo = path;
+            pendingJpeg = jpeg;
+            pendingCaption = caption;
             if (backdrop != null) { RefreshPhoto(); return; }
             const string entry = "https://" + Desktop.Host + "/backdrop.html";
             backdrop = new WebView2 { Dock = DockStyle.Fill, TabStop = false, Enabled = false, DefaultBackgroundColor = BackColor };

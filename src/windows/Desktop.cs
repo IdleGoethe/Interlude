@@ -30,7 +30,10 @@ namespace Interlude
         private readonly Banner banner = new Banner();
         private readonly List<Curtain> curtains = new List<Curtain>();
         private string[] landscapes = Array.Empty<string>();
-        private readonly JavaScriptSerializer json = new JavaScriptSerializer();
+        private Dictionary<string, string> downloadedPhotos;
+        private object[] landscapeCaptions;
+        // Up to two secondary 4 MiB JPEGs, base64 encoded once per break.
+        private readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 12 * 1024 * 1024 };
         private readonly Updates updates;
         private readonly bool background;
         private Activity activity = new Activity();
@@ -66,6 +69,8 @@ namespace Interlude
             public bool paused { get; set; }
             public bool compact { get; set; }
             public string[] photos { get; set; }
+            public object[] captions { get; set; }
+            public Dictionary<string, string> downloads { get; set; }
             public string text { get; set; }
             public string icon { get; set; }
             public string url { get; set; }
@@ -269,6 +274,7 @@ namespace Interlude
                     display = Screen.FromPoint(Cursor.Position).DeviceName;
                     counter = "间奏 · 休息中";
                     LayoutScreens();
+                    if (!Program.Verify) Script("prepareWallpapers(" + Screen.AllScreens.Length + ")");
                     break;
                 case "windowMode":
                     if (!locked || compact == data.compact) break;
@@ -278,6 +284,8 @@ namespace Interlude
                 case "scenery":
                     if (!locked || data.photos == null) break;
                     landscapes = data.photos;
+                    downloadedPhotos = data.downloads;
+                    landscapeCaptions = data.captions;
                     ShowLandscapes();
                     break;
                 case "awaitInput":
@@ -364,7 +372,12 @@ namespace Interlude
         private void ShowLandscapes()
         {
             for (int index = 0; index < curtains.Count && index + 1 < landscapes.Length; index++)
-                curtains[index].ShowPhoto(landscapes[index + 1], web.CoreWebView2.Environment);
+            {
+                string path = landscapes[index + 1], jpeg = null;
+                downloadedPhotos?.TryGetValue(path, out jpeg);
+                object caption = jpeg != null && landscapeCaptions?.Length > index + 1 ? landscapeCaptions[index + 1] : null;
+                curtains[index].ShowPhoto(path, web.CoreWebView2.Environment, jpeg, caption);
+            }
         }
 
         private void ClearScreens()
@@ -383,6 +396,8 @@ namespace Interlude
             inspectingScenery = false;
             resumedAt = null;
             landscapes = Array.Empty<string>();
+            downloadedPhotos = null;
+            landscapeCaptions = null;
             ClearScreens();
             Hide();
             SetPanelBounds();
