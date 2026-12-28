@@ -164,6 +164,25 @@ scenario('Windows 只展示可用的免打扰和节奏设置，休息结束时�
   await click('openSceneryMap')
   assert.deepEqual(await inspect(()=>[!session,events.filter(event=>event.command==='openExternal').map(event=>new URL(event.url).hostname)]),[true,['maps.apple.com']])
 })
+scenario('Windows 等待页点击地图时，预约保留且手动目标是地图',async({page,inspect,click,seek})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.addInitScript(()=>{
+    window.events=[];window.chrome ??= {};window.chrome.webview={postMessage:m=>events.push(m)}
+  })
+  await page.reload()
+  await inspect(()=>{nextLandscape=()=>'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await seek(30)
+  await page.waitForSelector('#sceneryPlaque:not([hidden])')
+  await click('sceneryDetail')
+  await click('openSceneryWiki')
+  assert.equal(await inspect(()=>events.some(m=>m.command==='openExternal')),false)
+  await seek(301)
+  await click('openSceneryMap')
+  const calls=await inspect(()=>events.filter(m=>m.command==='openExternal'))
+  assert.equal(calls.length,1)
+  assert.equal(new URL(calls[0].url).hostname,'maps.apple.com')
+  assert.deepEqual(calls[0].urls.map(u=>new URL(u).hostname),['zh.wikipedia.org'])
+})
 scenario('Windows 小窗五种动作、自由休息和暂停控件不重叠，会议时自动收起',async({page,inspect,click,seek})=>{
   await page.addInitScript(()=>{
     window.events=[];window.chrome ??= {};window.chrome.webview={postMessage:message=>events.push(message)}
@@ -1172,14 +1191,16 @@ scenario('全部 50 张壁纸按稳定键离线提供真实地点、详情与跳
   await page.setViewportSize({width:1440,height:900})
   await page.addInitScript(()=>{
     window.extCalls=[]
+    window.unlockCalls=[]
     window.inspectCalls=[]
     window.webkit={messageHandlers:{interlude:{postMessage:m=>{
       if(m.command==='openExternal')window.extCalls.push(m)
+      if(m.command==='unlock')window.unlockCalls.push(m)
       if(m.command==='waitingInspect')window.inspectCalls.push(m.open)
     }}}}
   })
   await page.reload()
-  await inspect(()=>{window.seq=['scenery/morning-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await inspect(()=>{window.seq=['scenery/morning-01.webp','scenery/afternoon-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
   await seek(30)
   await page.waitForSelector('img[src="scenery/morning-01.webp"]')
   const nativeTopRight=await inspect(()=>{
@@ -1207,15 +1228,63 @@ scenario('全部 50 张壁纸按稳定键离线提供真实地点、详情与跳
   })
   assert.equal(nativeNarrow,true)
   await page.setViewportSize({width:1440,height:900})
+
+  // During active rest, clicking Wiki/Maps queues for post-rest open without exiting rest!
   await click('sceneryDetail')
   await click('openSceneryWiki')
-  const ext=await inspect(()=>window.extCalls)
-  assert.equal(ext.length,1)
-  assert.match(ext[0].url,/^https:\/\/zh\.wikipedia\.org\/wiki\//)
-  assert.equal(ext[0].exitRest,true)
-  assert.equal(await inspect(()=>!session),true)
+  const queuedOne=await inspect(()=>({
+    scene:session?.scene,
+    extCount:window.extCalls.length,
+    queued:session?.deferredLinks?.length,
+    wikiQueued:byId('sheetWikiBtn').classList.contains('is-queued'),
+    wikiText:byId('sheetWikiBtn').textContent,
+    note:byId('sheetQueueNote').textContent,
+    exploreText:app.querySelector('.rest-explore').textContent
+  }))
+  assert.equal(queuedOne.scene,'rest')
+  assert.equal(queuedOne.extCount,0)
+  assert.equal(queuedOne.queued,1)
+  assert.equal(queuedOne.wikiQueued,true)
+  assert.match(queuedOne.wikiText,/休完后打开/)
+  assert.match(queuedOne.note,/已预约 1 个页面/)
+  assert.match(queuedOne.exploreText,/已约 1/)
 
-  // Verify waiting (post-break) screen keeps plaque & detail sheet interactive and ignores passive mouse move
+  // Clicking again cancels the queued link cleanly
+  await click('openSceneryWiki')
+  assert.deepEqual(await inspect(()=>[session?.scene,session?.deferredLinks?.length,byId('sheetWikiBtn').classList.contains('is-queued')]),['rest',0,false])
+
+  // Queue both Wiki & Apple Maps, transition to waiting -> prompt notes queued count -> click blank opens both!
+  await click('openSceneryWiki')
+  await click('openSceneryMap')
+  assert.equal(await inspect(()=>session?.deferredLinks?.length),2)
+  await click('closeScenerySheet')
+  await seek(301)
+  assert.match(await page.locator('#scene p').innerText(),/将自动打开已预约的 2 个页面/)
+  await page.mouse.click(720,200)
+  const flushed=await inspect(()=>({
+    ended:!session,
+    extCalls:window.extCalls,
+    openingExternal:window.unlockCalls.at(-1)?.openingExternal
+  }))
+  assert.equal(flushed.ended,true)
+  assert.equal(flushed.openingExternal,true)
+  assert.equal(flushed.extCalls.length,1)
+  assert.equal(flushed.extCalls[0].urls.length,2)
+  assert.match(flushed.extCalls[0].urls[0],/^https:\/\/zh\.wikipedia\.org\/wiki\//)
+  assert.match(flushed.extCalls[0].urls[1],/^https:\/\/maps\.apple\.com\//)
+  assert.equal(flushed.extCalls[0].exitRest,false)
+
+  // Verify meeting interruption during rest does NOT pop queued browser tabs over the meeting
+  await inspect(()=>{window.extCalls.length=0;window.unlockCalls.length=0;window.seq=['scenery/morning-01.webp'];nextLandscape=()=>window.seq.shift()||'scenery/morning-01.webp';prefs.sound=false;start('eye')})
+  await seek(30)
+  await page.waitForSelector('img[src="scenery/morning-01.webp"]')
+  await click('sceneryDetail')
+  await click('openSceneryWiki')
+  await inspect(()=>setActivity('meeting'))
+  assert.deepEqual(await inspect(()=>[!session,window.extCalls.length]),[true,0])
+  await inspect(()=>setActivity(''))
+
+  // Verify waiting (post-break) screen keeps plaque & detail sheet interactive, ignores mouse move, and opens immediately when clicked
   await inspect(()=>{window.extCalls.length=0;window.inspectCalls.length=0;window.seq=['scenery/night-02.webp'];nextLandscape=()=>window.seq.shift()||'scenery/night-02.webp';prefs.sound=false;start('eye')})
   await seek(301)
   await page.waitForSelector('img[src="scenery/night-02.webp"]')
@@ -1237,6 +1306,38 @@ scenario('全部 50 张壁纸按稳定键离线提供真实地点、详情与跳
   await click('sceneryDetail')
   await click('openSceneryWiki')
   assert.deepEqual(await inspect(()=>[!session,window.extCalls.length,/^https:\/\/zh\.wikipedia\.org\/wiki\//.test(window.extCalls[0]?.url || '')]),[true,1,true])
+})
+scenario('macOS 已约 8 个页面时，等待页新点的原图不占预约名额',async({page,inspect,click,seek})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.addInitScript(()=>{
+    window.events=[];window.nativeExitTransition=true
+    window.webkit={messageHandlers:{interlude:{postMessage:m=>events.push(m)}}}
+  })
+  await page.reload()
+  await inspect(()=>{
+    const photos=['morning-01','morning-02','morning-03']
+    nextLandscape=()=>'scenery/'+photos.shift()+'.webp'
+    prefs.sound=false;start('eye')
+  })
+  await seek(30)
+  for (let i=1;i<=3;i++){
+    if (i!==1) await click('scenery')
+    await page.waitForSelector(`#sceneryPlaque[data-photo="scenery/morning-0${i}.webp"]`)
+    await click('sceneryDetail')
+    await click('openSceneryWiki')
+    await click('openSceneryMap')
+    await click('openScenerySource')
+    if (i!==3) await click('closeScenerySheet')
+  }
+  const before=await inspect(()=>({queued:session.deferredLinks,target:sceneryMeta(byId('scenerySheet').dataset.photo).sourceUrl}))
+  assert.equal(new Set(before.queued).size,8)
+  assert.ok(!before.queued.includes(before.target))
+  await seek(301)
+  await click('openScenerySource')
+  const calls=await inspect(()=>events.filter(m=>m.command==='openExternal'))
+  assert.equal(calls.length,1)
+  assert.equal(calls[0].url,before.target)
+  assert.deepEqual(calls[0].urls,before.queued)
 })
 scenario('V8 快提醒液态玻璃、水滴与站立真实形态变化、设置行悬停同步与减弱动态',async({page,inspect,click})=>{
   await page.setViewportSize({width:960,height:640})

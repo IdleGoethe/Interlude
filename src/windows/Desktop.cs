@@ -39,6 +39,9 @@ namespace Interlude
         private long lastPulse, nextProbe, nextWake, nextUpdate;
         private uint? waitingSince, resumedAt;
         private bool inspectingScenery;
+        // The native overlay can close before WebView2 sends the final link batch.
+        private bool canOpenScenery;
+        private Action<string> openSceneryLink = Program.Open;
         private IntPtr displayNotification;
         private bool displayOff;
         private bool Sleeping => suspended || sessionLocked || displayOff;
@@ -66,6 +69,8 @@ namespace Interlude
             public string text { get; set; }
             public string icon { get; set; }
             public string url { get; set; }
+            public string[] urls { get; set; }
+            public bool openingExternal { get; set; }
             public bool open { get; set; }
             public int minutes { get; set; }
             public int volume { get; set; }
@@ -218,11 +223,27 @@ namespace Interlude
             }
         }
 
+        private static List<string> SceneryLinks(string[] queued, string selected)
+        {
+            var links = new List<string>();
+            foreach (var address in queued ?? Array.Empty<string>())
+            {
+                var link = SceneryLink(address);
+                if (link == null || links.Contains(link.AbsoluteUri)) continue;
+                links.Add(link.AbsoluteUri);
+                if (links.Count == 8) break;
+            }
+            var direct = SceneryLink(selected);
+            if (direct != null && !links.Contains(direct.AbsoluteUri)) links.Add(direct.AbsoluteUri);
+            return links;
+        }
+
         private void Receive(MessageData data)
         {
             switch (data.command)
             {
                 case "schedule":
+                    if (!locked) canOpenScenery = false;
                     bool first = plan == null;
                     plan = data;
                     if (!data.detectMeetings) { activity = new Activity(); meeting = ""; }
@@ -240,6 +261,7 @@ namespace Interlude
                     if (locked) break;
                     restorePanel = Visible;
                     locked = true;
+                    canOpenScenery = true;
                     compact = data.compact;
                     paused = false;
                     lastPulse = Program.Now;
@@ -270,11 +292,12 @@ namespace Interlude
                     if (!data.open) waitingSince = unchecked((uint)Environment.TickCount);
                     break;
                 case "openExternal":
-                    if (!locked || Sleeping || Program.Verify) break;
-                    var link = SceneryLink(data.url);
-                    if (link == null) break;
+                    if (!canOpenScenery || Sleeping || mirrored || reason != "") break;
+                    canOpenScenery = false;
+                    var links = SceneryLinks(data.urls, locked ? data.url : null);
+                    if (links.Count == 0) break;
                     Uncover(false);
-                    Program.Open(link.AbsoluteUri);
+                    foreach (var address in links) openSceneryLink(address);
                     break;
                 case "tick":
                     if (!locked || waitingSince.HasValue) break;
@@ -283,7 +306,10 @@ namespace Interlude
                     counter = paused ? "已暂停" : string.Format("间奏 · {0:00}:{1:00}", data.left / 60, data.left % 60);
                     foreach (var cover in curtains) cover.Display(counter);
                     break;
-                case "unlock": Uncover(restorePanel); break;
+                case "unlock":
+                    canOpenScenery &= data.openingExternal;
+                    Uncover(restorePanel && !canOpenScenery);
+                    break;
                 case "closePanel": HidePanel(); break;
                 case "quit": Quit(); break;
                 case "reminder":

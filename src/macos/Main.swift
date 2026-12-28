@@ -361,9 +361,23 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     static func allowedExternalURL(_ raw: String) -> URL? {
         guard let url = URL(string: raw),
               url.scheme?.lowercased() == "https",
+              url.user == nil, url.password == nil, url.port == nil || url.port == 443,
               let host = url.host?.lowercased() else { return nil }
         let allowed = ["zh.wikipedia.org", "en.wikipedia.org", "maps.apple.com", "unsplash.com", "images.unsplash.com", "commons.wikimedia.org"]
         return allowed.contains(host) ? url : nil
+    }
+
+    private static func sceneryLinks(queued: [String], selected: String?) -> [URL] {
+        var links: [URL] = []
+        for raw in queued {
+            guard let url = allowedExternalURL(raw), !links.contains(url) else { continue }
+            links.append(url)
+            if links.count == 8 { break }
+        }
+        if let selected, let url = allowedExternalURL(selected), !links.contains(url) {
+            links.append(url)
+        }
+        return links
     }
 
     @objc private func openRelease() {
@@ -1314,7 +1328,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         layoutCurtains(on: NSScreen.screens)
     }
 
-    private func uncover(animated: Bool = true) {
+    private func uncover(animated: Bool = true, openingExternal: Bool = false) {
         guard locked else { return }
         locked = false
         waitingSince = nil
@@ -1334,8 +1348,8 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         for window in departing {
             window.ignoresMouseEvents = true
         }
-        let shouldRestoreMain = restoreWindow && (!wasCompact || NSApp.isActive)
-        if !verifying && pauseReason == .none && !shouldRestoreMain {
+        let shouldRestoreMain = !openingExternal && restoreWindow && (!wasCompact || NSApp.isActive)
+        if !openingExternal && !verifying && pauseReason == .none && !shouldRestoreMain {
             if NSApp.isActive && priorApp?.processIdentifier != ProcessInfo.processInfo.processIdentifier {
                 priorApp?.activate(options: [])
             }
@@ -1457,12 +1471,17 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             }
         case "openExternal":
             guard message.webView?.url?.standardizedFileURL == entry.standardizedFileURL,
-                  let raw = data["url"] as? String,
-                  let url = Self.allowedExternalURL(raw) else { return }
+                  !sleeping, !mirroring, pauseReason == .none else { return }
+            let exitRest = data["exitRest"] as? Bool ?? true
+            let urls = Self.sceneryLinks(queued: data["urls"] as? [String] ?? [],
+                                         selected: exitRest ? data["url"] as? String : nil)
+            guard !urls.isEmpty else { return }
             if !verifying {
-                NSWorkspace.shared.open(url)
-                if locked && (data["exitRest"] as? Bool ?? true) {
-                    uncover(animated: true)
+                if locked && exitRest {
+                    uncover(animated: true, openingExternal: true)
+                }
+                for url in urls {
+                    NSWorkspace.shared.open(url)
                 }
             }
         case "checkUpdates", "setAutomaticChecks", "openRelease":
@@ -1503,7 +1522,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             }
         case "unlock":
             if locked {
-                uncover(animated: data["animated"] as? Bool ?? true)
+                uncover(animated: data["animated"] as? Bool ?? true, openingExternal: data["openingExternal"] as? Bool ?? false)
             } else if exitingCurtains.isEmpty {
                 player.evaluateJavaScript("if(typeof finalizeUnlock==='function')finalizeUnlock()")
             }
@@ -2178,6 +2197,15 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         precondition(Self.allowedExternalURL("file:///etc/passwd") == nil)
         precondition(Self.allowedExternalURL("javascript:alert(1)") == nil)
         precondition(Self.allowedExternalURL("https://evil.example.com/phish") == nil)
+        precondition(Self.allowedExternalURL("https://user@maps.apple.com/") == nil)
+        precondition(Self.allowedExternalURL("https://maps.apple.com:8080/") == nil)
+        let queue = (1...8).map { "https://maps.apple.com/?q=\($0)" }
+        let selected = "https://unsplash.com/photos/X0OoHrPvgXE"
+        let batch = Self.sceneryLinks(queued: ["file:///local", queue[0]] + queue + ["https://maps.apple.com/?q=9"], selected: selected)
+        precondition(batch.map(\.absoluteString) == queue + [selected])
+        precondition(Self.sceneryLinks(queued: queue, selected: queue[0]).count == 8)
+        precondition(Self.sceneryLinks(queued: queue, selected: "https://invalid.example/").count == 8)
+        print("PASS: eight queued scenery links plus a distinct selection, allowlist and deduplication")
 
         // #7 Carbon global hotkeys register + unregister cleanly without crash/permission prompt
         let registered = hotkeys.registerAll()

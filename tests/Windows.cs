@@ -18,6 +18,12 @@ namespace Interlude
                 SceneryLink("https://maps.apple.com@invalid.example/") != null ||
                 SceneryLink("http://maps.apple.com/") != null || SceneryLink("file:///local") != null)
                 throw new Exception("Scenery link validation");
+            var queued = Enumerable.Range(1, 8).Select(i => "https://maps.apple.com/?q=" + i).ToArray();
+            const string selected = "https://unsplash.com/photos/X0OoHrPvgXE";
+            var batch = new[] { "file:///local", queued[0] }.Concat(queued).Concat(new[] { "https://maps.apple.com/?q=9" }).ToArray();
+            if (!SceneryLinks(batch, selected).SequenceEqual(queued.Concat(new[] { selected })) ||
+                !SceneryLinks(batch, queued[0]).SequenceEqual(queued) || !SceneryLinks(batch, "http://maps.apple.com/").SequenceEqual(queued))
+                throw new Exception("Scenery link limit, validation or deduplication");
             const long now = 1000000;
             using (var response = new HttpResponseMessage(HttpStatusCode.Forbidden))
             {
@@ -80,6 +86,10 @@ namespace Interlude
         private async Task VerifyDesktop()
         {
             VerifyLogic();
+            var opened = new List<string>();
+            openSceneryLink = opened.Add;
+            bool OpenedWikiAndMap() => opened.Count == 2 && new Uri(opened[0]).Host.EndsWith(".wikipedia.org") &&
+                new Uri(opened[1]).Host == "maps.apple.com";
             await Until(() => plan != null, "WebView2 schedule");
             if (plan.deadline <= Program.Now || plan.notice == 0) throw new Exception("Initial timer");
             BuildMenu();
@@ -131,6 +141,8 @@ namespace Interlude
                 screen.ShowPhoto(landscapes[1], core.Environment);
                 await UntilPhoto(view.CoreWebView2, landscapes[1]);
             }
+            await core.ExecuteScriptAsync("openScenerySheet();act('openSceneryWiki');act('openSceneryMap');closeScenerySheet();true");
+            if (opened.Count != 0 || !locked) throw new Exception("Scenery interrupted rest");
             await core.ExecuteScriptAsync("session.start-=300000;render();true");
             await Until(() => waitingSince.HasValue, "wait for input");
             await core.ExecuteScriptAsync("openScenerySheet();true");
@@ -164,6 +176,33 @@ namespace Interlude
             CheckBreak(Program.Now, unchecked(resumed + 3000), 100);
             await Until(() => !locked && plan != previousPlan && plan.deadline > Program.Now, "focus after new input");
             if (waitingSince.HasValue || landscapes.Length != 0) throw new Exception("Stale wallpaper");
+            await Until(OpenedWikiAndMap, "native return with two deferred links");
+            foreach (var action in new[] {
+                "act('skip')",
+                "session.start-=300000;render();returnFromRest()",
+                "session.start-=300000;render();act('openSceneryMap')",
+                "projecting(true)"
+            })
+            {
+                opened.Clear();
+                await core.ExecuteScriptAsync("act('eye');session.start-=30000;render();true");
+                await Until(() => locked && landscapes.Length > 0, "deferred scenery");
+                await core.ExecuteScriptAsync("act('sceneryDetail');act('openSceneryWiki');act('openSceneryMap');true");
+                previousPlan = plan;
+                await core.ExecuteScriptAsync(action + ";true");
+                await Until(() => !locked && plan != previousPlan, action);
+                if (action == "projecting(true)")
+                {
+                    if (opened.Count != 0) throw new Exception("Scenery opened while presenting");
+                    await core.ExecuteScriptAsync("projecting(false);true");
+                }
+                else
+                {
+                    await Until(OpenedWikiAndMap, "open once: " + action);
+                    Receive(new MessageData { command = "openExternal", urls = opened.ToArray() });
+                    if (!OpenedWikiAndMap()) throw new Exception("Replayed a completed scenery batch");
+                }
+            }
             HidePanel();
             await core.ExecuteScriptAsync("scheduleFocus(8000);home();notify();true");
             await Until(() => plan.deadline - Program.Now < 9000, "hidden timer");
@@ -183,7 +222,7 @@ namespace Interlude
             await Task.Run(() => Activity.Observe());
             Activity.IdleMilliseconds();
             Activity.Mirroring();
-            File.WriteAllText(Program.Report, "PASS: Interlude " + Program.Version + " WebView2, tray reopen, reminder, cover, pause, free rest, display sleep, lock and unlock input, hidden notice, scheduled break, return to tray, snooze, activity and release checks");
+            File.WriteAllText(Program.Report, "PASS: Interlude " + Program.Version + " WebView2, tray reopen, reminder, cover, pause, free rest, deferred scenery links, display sleep, lock and unlock input, hidden notice, scheduled break, return to tray, snooze, activity and release checks");
             Quit();
         }
 
