@@ -123,6 +123,7 @@ enum ReminderGlyphKind: String {
 /// subtle top glass reflection, and optional whisper-quiet bottom progress trace).
 @MainActor
 final class ReminderGlassSurface: NSVisualEffectView {
+    var highContrast = false
     private let tintLayer = CALayer()
     private let sheenLayer = CAGradientLayer()
     private let rimGradientLayer = CAGradientLayer()
@@ -252,7 +253,15 @@ final class ReminderGlassSurface: NSVisualEffectView {
         let dark = isDarkMode
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        if dark {
+        if highContrast && !confirmed {
+            material = .hudWindow
+            tintLayer.backgroundColor = NSColor(white: highlighted ? 0.19 : 0.07, alpha: 1).cgColor
+            sheenLayer.colors = nil
+            rimGradientLayer.colors = nil
+            outerLayer.strokeColor = NSColor(white: 0.72, alpha: 1).cgColor
+            progressTrackLayer.backgroundColor = NSColor.white.withAlphaComponent(0.18).cgColor
+            progressFillLayer.backgroundColor = NSColor.white.cgColor
+        } else if dark {
             material = .hudWindow
             if confirmed {
                 // Crisp high-contrast luminous polarity inversion on confirm (neutral alabaster glass)

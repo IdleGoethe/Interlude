@@ -46,6 +46,7 @@ const clock = seconds => `${pad(Math.floor(seconds/60))}:${pad(Math.floor(second
 const day = () => new Date().toDateString()
 const prefs = {minutes:25,breakMinutes:5,shrugCount:3,spreadCount:3,sound:true,order:Object.keys(lessons),cursor:0,records:[]}
 prefs.reminders=[{text:'喝口水吧',minutes:40,enabled:true,due:Date.now()+40*60000}]
+prefs.reminderHighContrast=false
 prefs.reminderSound=true
 prefs.reminderVolume=50
 prefs.detectMeetings=true
@@ -110,6 +111,7 @@ function restorePrefs() {
   if (Number.isInteger(stored.breakMinutes) && stored.breakMinutes>=1 && stored.breakMinutes<=60) prefs.breakMinutes=stored.breakMinutes
   if (Number.isInteger(stored.snooze) && stored.snooze>=1 && stored.snooze<=60) prefs.snooze=stored.snooze
   if (typeof stored.sound==='boolean') prefs.sound=stored.sound
+  prefs.reminderHighContrast=stored.reminderHighContrast===true
   if (typeof stored.reminderSound==='boolean') prefs.reminderSound=stored.reminderSound
   if (reminderVolumes.includes(stored.reminderVolume)) prefs.reminderVolume=stored.reminderVolume
   if (typeof stored.detectMeetings==='boolean') prefs.detectMeetings=stored.detectMeetings
@@ -369,8 +371,10 @@ function showReminder(text,minutes,preview=false,explicitIcon) {
   const iconKind=resolveReminderIcon(text,explicitIcon)
   const enabled=preview?byId('reminderSound').checked:prefs.reminderSound
   const volume=enabled?(preview?Number(byId('reminderVolume').value):prefs.reminderVolume):0
-  if (bridge) return send('reminder',{text,minutes,preview,volume,icon:iconKind,soundPack:prefs.soundPack})
+  const highContrast=preview?byId('reminderHighContrast').checked:prefs.reminderHighContrast
+  if (bridge) return send('reminder',{text,minutes,preview,volume,highContrast,icon:iconKind,soundPack:prefs.soundPack})
   const banner=byId('reminderBanner')
+  banner.classList.toggle('highContrast',highContrast)
   if (modal.open) modal.append(banner)
   banner.querySelector('strong').textContent=text
   banner.querySelector('small').textContent=`${preview?'预览 · ':''}每 ${minutes} 分钟`
@@ -611,6 +615,7 @@ function doNotDisturb() {
 }
 function reminders() {
   dialog('自定义提醒',`<p class="hint reminderIntro">免打扰、镜像投屏和工作时段外暂停提醒。</p>
+    <label class="row reminderAudio">高对比度提醒（深色底）<input id="reminderHighContrast" type="checkbox" ${prefs.reminderHighContrast?'checked':''}></label>
     <div class="row reminderAudio"><label class="line">提醒音效<input id="reminderSound" type="checkbox" ${prefs.reminderSound?'checked':''}></label>
     <label class="line">音量${choiceField('reminderVolume','提醒音量','%',reminderVolumes)}</label></div>
     <div class="reminderList"><div id="reminderRows"></div><button class="addReminder" data-act="addReminder">${icon('plus')}添加提醒</button><div class="reminderPresets" id="reminderPresets"></div></div>
@@ -692,6 +697,7 @@ function saveReminders() {
     items.push(item)
   }
   prefs.reminders=items
+  prefs.reminderHighContrast=byId('reminderHighContrast').checked
   prefs.reminderSound=byId('reminderSound').checked
   prefs.reminderVolume=Number(byId('reminderVolume').value)
   save();modal.close();home();notify()

@@ -743,8 +743,12 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     }
 
     private func updateReminderInk(dark explicitDark: Bool? = nil) {
-        let dark = explicitDark ?? (reminderHost.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua)
-        if dark {
+        let highContrast = reminderPill.highContrast
+        let dark = highContrast || (explicitDark ?? (reminderHost.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua))
+        if highContrast {
+            reminderTitle.textColor = .white
+            reminderDetail.textColor = NSColor(white: 0.88, alpha: 1)
+        } else if dark {
             reminderTitle.textColor = NSColor(srgbRed: 250/255, green: 249/255, blue: 246/255, alpha: 0.96)
             reminderDetail.textColor = NSColor(srgbRed: 250/255, green: 249/255, blue: 246/255, alpha: 0.62)
         } else {
@@ -754,7 +758,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         reminderPill.updateAppearanceColors(highlighted: reminderHovered, dark: dark)
         reminderIconWell.update(dark: dark, highlighted: reminderHovered)
         reminderDismiss.updateInk(dark: dark)
-        reminderPulse.forcedDark = explicitDark
+        reminderPulse.forcedDark = highContrast ? true : explicitDark
         reminderPulse.needsDisplay = true
     }
 
@@ -913,6 +917,8 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         reminderDismissing = false
         reminderHovered = false
         reminder.ignoresMouseEvents = false
+        reminderPill.highContrast = data["highContrast"] as? Bool == true
+        reminderDismiss.glass.highContrast = reminderPill.highContrast
         reminderDismiss.resetState()
         GlassMotion.resetTransform(on: reminderPill)
         GlassMotion.resetTransform(on: reminderHost)
@@ -1724,8 +1730,14 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 reminderHost.appearance = nil
                 updateReminderInk()
             }
+            showReminder(["text": "喝口水吧", "minutes": 40, "preview": true, "volume": 0, "highContrast": true])
+            precondition(reminderPill.highContrast && reminderDismiss.glass.highContrast && reminderTitle.textColor == .white)
+            if let dir = ProcessInfo.processInfo.environment["INTERLUDE_VERIFY_DIR"] {
+                capture("\(dir)/native-water-contrast.png", at: 0.95)
+            }
             let singleLine = reminderTitle.frame.height
             showReminder(["text": String(repeating: "喝水", count: 12), "minutes": 720, "preview": true, "volume": 0])
+            precondition(!reminderPill.highContrast && !reminderDismiss.glass.highContrast)
             precondition(!soundSynth.isPlaying && reminderExpiry.timeIntervalSinceNow <= 4)
             precondition(reminderTitle.frame.height > singleLine && reminderTitle.frame.minY > reminderDetail.frame.maxY)
             precondition(reminderTitle.frame.maxY <= reminderPill.frame.height && reminderTitle.frame.maxX <= reminderPill.frame.width)

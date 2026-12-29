@@ -146,6 +146,7 @@ namespace Interlude
         private Font actionFont;
         private string heading, detail, iconKind = "bell";
         private bool reminder;
+        private bool highContrast;
         private long startedAt, expires;
         private Action pressed;
         public bool IsReminder => reminder && Visible;
@@ -184,20 +185,21 @@ namespace Interlude
             catch { return false; }
         }
 
-        internal void Present(string title, string subtitle, string button, int lifetime, Action click, string icon = null)
+        internal void Present(string title, string subtitle, string button, int lifetime, Action click, string icon = null, bool highContrast = false)
         {
             bool isReminder = lifetime > 0;
             bool refresh = !Visible || reminder != isReminder;
             heading = title;
             detail = subtitle;
             reminder = isReminder;
+            this.highContrast = highContrast;
             iconKind = ResolveKind(icon, title);
             startedAt = Program.Now;
             expires = startedAt + lifetime;
             pressed = click;
             if (isReminder)
             {
-                bool light = LightTheme();
+                bool light = !highContrast && LightTheme();
                 action.Text = "✓";
                 action.ForeColor = light ? Color.FromArgb(20, 22, 26) : Color.FromArgb(250, 249, 246);
                 action.BackColor = light ? Color.FromArgb(245, 246, 249) : Color.FromArgb(30, 32, 38);
@@ -382,9 +384,9 @@ namespace Interlude
             if (reminder)
             {
                 float scale = Height / 62f;
-                bool light = LightTheme();
+                bool light = !highContrast && LightTheme();
                 using (var bg = new LinearGradientBrush(ClientRectangle, light ? Color.FromArgb(254, 255, 255) : Color.FromArgb(28, 30, 36), BackColor, 90f))
-                using (var border = new Pen(light ? Color.FromArgb(30, 18, 20, 24) : Color.FromArgb(72, 255, 255, 255), 1f))
+                using (var border = new Pen(highContrast ? Color.FromArgb(170, 180, 196) : light ? Color.FromArgb(30, 18, 20, 24) : Color.FromArgb(72, 255, 255, 255), 1f))
                 using (var bold = new Font("Microsoft YaHei UI", 14.5f * scale, FontStyle.Bold, GraphicsUnit.Pixel))
                 using (var small = new Font("Microsoft YaHei UI", 11 * scale, GraphicsUnit.Pixel))
                 {
@@ -395,7 +397,7 @@ namespace Interlude
                     DrawGlyph(graphics, 17 * scale, (Height - 28 * scale) / 2, 28 * scale, ForeColor, Program.Now - startedAt, !SystemInformation.IsMenuAnimationEnabled);
                     int textX = (int)(55 * scale), textW = Math.Max(40, action.Left - textX - (int)(10 * scale));
                     TextRenderer.DrawText(graphics, heading, bold, new Rectangle(textX, (int)(10 * scale), textW, (int)(24 * scale)), ForeColor, flags);
-                    TextRenderer.DrawText(graphics, detail, small, new Rectangle(textX, (int)(34 * scale), textW, (int)(18 * scale)), light ? Color.FromArgb(120, 18, 20, 24) : Color.FromArgb(148, 250, 249, 246), flags);
+                    TextRenderer.DrawText(graphics, detail, small, new Rectangle(textX, (int)(34 * scale), textW, (int)(18 * scale)), highContrast ? Color.FromArgb(220, 225, 234) : light ? Color.FromArgb(120, 18, 20, 24) : Color.FromArgb(148, 250, 249, 246), flags);
                 }
                 return;
             }
