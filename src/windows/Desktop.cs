@@ -73,6 +73,7 @@ namespace Interlude
             public Dictionary<string, string> downloads { get; set; }
             public string text { get; set; }
             public string icon { get; set; }
+            public string style { get; set; }
             public string url { get; set; }
             public string[] urls { get; set; }
             public bool openingExternal { get; set; }
@@ -252,7 +253,7 @@ namespace Interlude
                     bool first = plan == null;
                     plan = data;
                     if (!data.detectMeetings) { activity = new Activity(); meeting = ""; }
-                    if (data.reminderAt == 0 && banner.IsReminder) banner.Hide();
+                    if (data.reminderAt == 0 && banner.IsReminder) banner.Dismiss();
                     if (first)
                     {
                         SyncUpdates();
@@ -270,7 +271,7 @@ namespace Interlude
                     compact = data.compact;
                     paused = false;
                     lastPulse = Program.Now;
-                    banner.Hide();
+                    banner.Dismiss();
                     display = Screen.FromPoint(Cursor.Position).DeviceName;
                     counter = "间奏 · 休息中";
                     LayoutScreens();
@@ -322,7 +323,7 @@ namespace Interlude
                 case "quit": Quit(); break;
                 case "reminder":
                     if (locked || reason != "" || mirrored) break;
-                    banner.Present(data.text, (data.preview ? "预览 · " : "") + "每 " + data.minutes + " 分钟", "知道了", data.preview ? 4000 : 12000, null, data.icon);
+                    banner.PresentReminder(data.text, data.minutes, data.icon, data.preview, data.style, web.CoreWebView2.Environment);
                     if (data.volume > 0 && !Program.Verify) Script("playReminderTone(" + Math.Min(data.volume, 100) + ")");
                     break;
                 case "setLoginItem": if (!locked) ToggleStartup(data.enabled); break;
@@ -479,7 +480,7 @@ namespace Interlude
                 if (clone != mirrored)
                 {
                     mirrored = clone;
-                    banner.Hide();
+                    banner.Dismiss();
                     if (clone) Uncover(false);
                     Script("projecting(" + (clone ? "true" : "false") + ")");
                 }
@@ -523,7 +524,7 @@ namespace Interlude
                 bool waking = reason == "sleep" && next == "";
                 reason = next;
                 signalled = meeting;
-                banner.Hide();
+                banner.Dismiss();
                 if (locked && waking)
                 {
                     lastPulse = now;
@@ -544,7 +545,7 @@ namespace Interlude
                 return;
             }
             int seconds = (int)Math.Max(0, Math.Ceiling((plan.deadline - now) / 1000.0));
-            if (!Program.Verify && !Visible && !mirrored && !probing && reason != "meeting" && !banner.Visible &&
+            if (!Program.Verify && !Visible && !mirrored && !probing && reason != "meeting" && !banner.Visible && !banner.IsReminder &&
                 (plan.deadline == 0 || seconds > plan.notice + 15) && updates.InstallIfReady()) { Quit(); return; }
             string status = mirrored ? "投屏中" : reason == "meeting" ? meeting + "会议中" : reason == "idle" ? "离席中" :
                 plan.outside ? "非工作时段" : plan.manualHold ? "已暂停" : string.Format("{0:00}:{1:00}", seconds / 60, seconds % 60);
@@ -557,7 +558,7 @@ namespace Interlude
                     plan.nextFocus > 0 ? "已达目标 · 下一轮 " + plan.nextFocus + " 分钟" : "间奏 · " + plan.lesson,
                     "拒绝 · 推迟 " + plan.snooze + " 分钟", 0, () => Script("declineNotice(" + deadline + ")"));
             }
-            else if (!banner.IsReminder && banner.Visible) banner.Hide();
+            else if (!banner.IsReminder && banner.Visible) banner.Dismiss();
             if (now >= nextWake)
             {
                 nextWake = now + 1000;

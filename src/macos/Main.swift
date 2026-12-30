@@ -16,7 +16,7 @@ final class Curtain: NSWindow {
 
 final class Player: WKWebView {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
-        if window is Curtain { return true }
+        if window is Curtain || window is NSPanel { return true }
         return super.acceptsFirstMouse(for: event)
     }
 
@@ -62,9 +62,10 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     private var manualHold = false
     private var resumeAt: Double = 0
     private var reminderAt: Double = 0
-    private var reminderExpiry = Date.distantPast
-    private var reminderTotalDuration: TimeInterval = 12.0
-    private var reminderHovered = false
+    private var reminderClock = HoverCountdown(12)
+    private var reminderCard: ReminderCard?
+    private var preparingCard = false
+    private var reminderHovered: Bool { reminderClock.paused }
     private var reminderDismissing = false
     private var reminderAnimGen = 0
     private var noticeDismissing = false
@@ -319,7 +320,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
 
     private func installIfReady() {
         guard !relaunching, updates.state.automatic, let work = updates.pending,
-              !main.isVisible, !toast.isVisible, !reminder.isVisible, !locked, !mirroring, !pauseReason.isMediaOrMeeting,
+              !main.isVisible, !toast.isVisible, !reminder.isVisible, !preparingCard, !locked, !mirroring, !pauseReason.isMediaOrMeeting,
               deadline == 0 || deadline > Date().timeIntervalSince1970 * 1000 + Double(noticeSeconds + 15) * 1000 else { return }
         let target = Bundle.main.bundleURL
         guard UpdateInstaller.swap(work, target: target) else { updates.installFailed(); return }
@@ -713,12 +714,11 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         reminderHost.wantsLayer = true
         reminderHost.onHoverChanged = { [weak self] inside in
             guard let self, !self.reminderDismissing else { return }
-            self.reminderHovered = inside
+            guard self.reminder.isVisible, !self.preparingCard else { return }
+            self.reminderClock.hover(inside)
             self.reminderPill.updateAppearanceColors(highlighted: inside)
             self.reminderIconWell.update(highlighted: inside)
-            if !inside && self.reminder.isVisible {
-                self.reminderExpiry = max(self.reminderExpiry, Date().addingTimeInterval(2.0))
-            }
+            self.updateReminderProgress(animated: false)
         }
         reminderHost.onAppearanceChanged = { [weak self] in self?.updateReminderInk() }
         reminder.contentView = reminderHost
@@ -760,10 +760,9 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
 
     @objc private func confirmReminder() {
         guard !reminderDismissing else { return }
-        reminderHovered = false
         reminderPulse.stop()
         soundSynth.stop()
-        if verifying || !reminder.isVisible {
+        if verifying || !reminder.isVisible || reminderCard?.view.isHidden == false {
             dismissReminder()
             return
         }
@@ -776,7 +775,6 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         // Apple Design confirm-commit beat: orb polarity flip + spring pop + concentric ring + pill acknowledge
         reminderDismiss.triggerConfirmFeedback()
         reminderDetail.stringValue = "已收到"
-        reminderPill.setProgress(1.0, animated: !reduced)
         if !reduced {
             GlassMotion.animateTransform(on: reminderPill, scale: 0.985, duration: 0.14, timing: GlassMotion.easeOut)
         }
@@ -790,7 +788,8 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
     }
 
     @objc private func dismissReminder() {
-        reminderHovered = false
+        preparingCard = false
+        reminderCard?.cancel()
         reminderPulse.stop()
         soundSynth.stop()
         guard reminder.isVisible else {
@@ -880,7 +879,6 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
 
     private func renderReminderForCapture(text: String, minutes: Int, kind: ReminderGlyphKind, dark: Bool, confirmed: Bool) -> NSBitmapImageRep? {
         reminderHost.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-        reminderHovered = false
         reminderDismiss.resetState()
         GlassMotion.resetTransform(on: reminderPill)
         GlassMotion.resetTransform(on: reminderHost)
@@ -911,16 +909,62 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         reminderAnimGen &+= 1
         let gen = reminderAnimGen
         reminderDismissing = false
-        reminderHovered = false
         reminder.ignoresMouseEvents = false
         reminderDismiss.resetState()
         GlassMotion.resetTransform(on: reminderPill)
         GlassMotion.resetTransform(on: reminderHost)
-
+        reminderPulse.stop()
+        soundSynth.stop()
+        reminderCard?.cancel()
+        preparingCard = false
+        let style = data["style"] as? String ?? "glass"
+        if style != "glass" {
+            if reminder.isVisible { reminder.orderOut(nil) }
+            let card = reminderCard ?? ReminderCard(resources: entry.deletingLastPathComponent())
+            if reminderCard == nil {
+                reminderCard = card
+                reminderHost.addSubview(card.view)
+                card.onConfirm = { [weak self] in self?.confirmReminder() }
+                card.onFailure = { [weak self] in self?.dismissReminder() }
+            }
+            preparingCard = true
+            card.prepare(token: gen, style: style, text: displayText, minutes: minutes, icon: kind.rawValue, preview: preview) { [weak self] size in
+                guard let self, self.preparingCard, self.reminderAnimGen == gen else { return }
+                self.preparingCard = false
+                guard !self.locked, !self.mirroring, !self.sleeping, !self.toast.isVisible,
+                      preview || (self.pauseReason == .none && !self.outside && self.reminderAt > 0) else {
+                    self.dismissReminder()
+                    return
+                }
+                guard let size, let card = self.reminderCard else {
+                    var fallback = data
+                    fallback["style"] = "glass"
+                    self.showReminder(fallback)
+                    return
+                }
+                self.reminder.setContentSize(size)
+                self.reminderHost.frame = NSRect(origin: .zero, size: size)
+                self.reminderPill.isHidden = true
+                self.reminderDismiss.isHidden = true
+                card.view.frame = self.reminderHost.bounds
+                card.view.isHidden = false
+                self.positionBanner(self.reminder, in: frame)
+                self.reminderClock = HoverCountdown(preview ? 4 : 12)
+                if !self.verifying {
+                    self.reminder.alphaValue = 1
+                    self.reminder.orderFrontRegardless()
+                    self.syncReminderHover()
+                }
+                self.playReminderSound(data)
+            }
+            return
+        }
+        reminderCard?.view.isHidden = true
+        reminderPill.isHidden = false
+        reminderDismiss.isHidden = false
         layoutReminderBanner(text: displayText, detail: "\(preview ? "预览 · " : "")每 \(minutes) 分钟", kind: kind)
         positionBanner(reminder, in: frame)
-        reminderTotalDuration = preview ? 4 : 12
-        reminderExpiry = Date().addingTimeInterval(reminderTotalDuration)
+        reminderClock = HoverCountdown(preview ? 4 : 12)
         reminderPill.setProgress(1.0, animated: false)
         let reduced = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         if !verifying {
@@ -954,10 +998,18 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 }
             }
         }
+        if !verifying { syncReminderHover() }
         reminderPulse.start(kind: kind, reducedMotion: reduced)
+        playReminderSound(data)
+    }
+
+    private func syncReminderHover() {
+        if reminder.frame.contains(NSEvent.mouseLocation) { reminderHost.onHoverChanged?(true) }
+    }
+
+    private func playReminderSound(_ data: [String: Any]) {
         let volume = min(100, max(0, data["volume"] as? Int ?? 0))
         let pack = SoundPack.resolve(data["soundPack"] as? String ?? soundPack.rawValue)
-        soundSynth.stop()
         if volume > 0 {
             soundSynth.play(pack: pack, volume: verifying ? 0.0001 : Float(volume) / 100)
         }
@@ -979,15 +1031,21 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
         }
     }
 
+    private func updateReminderProgress(animated: Bool) {
+        let left = reminderClock.remaining()
+        guard left > 0 else { dismissReminder(); return }
+        let fraction = left / reminderClock.duration
+        if reminderPill.isHidden {
+            reminderCard?.progress(fraction, paused: reminderHovered)
+        } else {
+            reminderPill.setProgress(CGFloat(fraction), animated: animated)
+        }
+    }
+
     @objc private func update() {
         if sleeping { return }
-        if reminder.isVisible && !reminderDismissing && !reminderHovered {
-            let left = reminderExpiry.timeIntervalSinceNow
-            if left <= 0 {
-                dismissReminder()
-            } else {
-                reminderPill.setProgress(CGFloat(left / max(1, reminderTotalDuration)), animated: true)
-            }
+        if reminder.isVisible && !reminderDismissing && !reminderHovered && !preparingCard {
+            updateReminderProgress(animated: true)
         }
         returnToast.tickExpiry()
         if !verifying && started {
@@ -1096,7 +1154,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 flowWaiting: false
             )
             if !wasVisible && !verifying {
-                if reminder.isVisible { dismissReminder() }
+                if reminder.isVisible || preparingCard { dismissReminder() }
                 if returnToast.isVisible { returnToast.dismiss() }
                 noticeCard.resetCommitState()
                 noticeCard.updateColors()
@@ -1445,7 +1503,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             if firstLaunch && !meetingMonitor.supported { player.evaluateJavaScript("meetingAvailable=false") }
             deadline = data["deadline"] as? Double ?? 0
             reminderAt = data["reminderAt"] as? Double ?? 0
-            if reminderAt == 0 && reminder.isVisible { dismissReminder() }
+            if reminderAt == 0 && (reminder.isVisible || preparingCard) { dismissReminder() }
             resumeAt = data["meetingUntil"] as? Double ?? 0
             outside = data["outside"] as? Bool ?? false
             noticeSeconds = data["notice"] as? Int ?? 15
@@ -1682,7 +1740,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                 self?.player.evaluateJavaScript("updateLoginItem('off');byId('loginItem').click()")
             }
         case (10,"reminder"):
-            precondition(!locked && !reminder.isVisible && reminderExpiry > Date())
+            precondition(!locked && !reminder.isVisible && reminderClock.remaining() > 0)
             precondition(reminderTitle.stringValue == "喝口水吧" && reminderDetail.stringValue.contains("40 分钟"))
             precondition(reminderPulse.kind == .water)
             precondition(deadline > Date().timeIntervalSince1970 * 1000 + 1490000)
@@ -1726,7 +1784,7 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             }
             let singleLine = reminderTitle.frame.height
             showReminder(["text": String(repeating: "喝水", count: 12), "minutes": 720, "preview": true, "volume": 0])
-            precondition(!soundSynth.isPlaying && reminderExpiry.timeIntervalSinceNow <= 4)
+            precondition(!soundSynth.isPlaying && reminderClock.remaining() <= 4)
             precondition(reminderTitle.frame.height > singleLine && reminderTitle.frame.minY > reminderDetail.frame.maxY)
             precondition(reminderTitle.frame.maxY <= reminderPill.frame.height && reminderTitle.frame.maxX <= reminderPill.frame.width)
             precondition(reminderPill.frame.maxX < reminderDismiss.frame.minX)
@@ -1734,8 +1792,10 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             dismissReminder()
             print("PASS: reminder chime playback at test volume zero, silent preview and V8 glass glyph layout")
             print("PASS: native timer delivered 40-minute reminder offscreen without resetting focus, 24-character layout")
-            if let dir = ProcessInfo.processInfo.environment["INTERLUDE_VERIFY_DIR"] {
-                Task { @MainActor in
+            Task { @MainActor in
+                let dir = ProcessInfo.processInfo.environment["INTERLUDE_VERIFY_DIR"]
+                await verifyReminderCards(in: dir)
+                if let dir {
                     _ = try? await player.evaluateJavaScript("reminders();document.querySelector('[data-qtext=\"站一下\"]')?.click();document.querySelector('[data-qtext=\"放松眼睛\"]')?.click();document.getAnimations({subtree:true}).forEach(a=>a.finish());true")
                     try? await Task.sleep(nanoseconds: 220_000_000)
                     if let img = try? await player.takeSnapshot(configuration: nil),
@@ -1744,13 +1804,17 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
                        let png = rep.representation(using: .png, properties: [:]) {
                         try? png.write(to: URL(fileURLWithPath: "\(dir)/app-settings-reminders.png"))
                     }
+                    let count = try? await player.evaluateJavaScript("byId('reminderStyle').click();byId('styleGrid').children.length")
+                    precondition(count as? Int == 10)
+                    try? await Task.sleep(nanoseconds: 200_000_000)
+                    if let image = try? await player.takeSnapshot(configuration: nil), let tiff = image.tiffRepresentation,
+                       let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+                        try? png.write(to: URL(fileURLWithPath: "\(dir)/app-settings-styles.png"))
+                    }
                     _ = try? await player.evaluateJavaScript("modal.close();true")
-                    previewStep = 1
-                    _ = try? await player.evaluateJavaScript("prefs.sound=false;deadline=Date.now()-1;notify()")
                 }
-            } else {
                 previewStep = 1
-                player.evaluateJavaScript("prefs.sound=false;deadline=Date.now()-1;notify()")
+                _ = try? await player.evaluateJavaScript("prefs.sound=false;deadline=Date.now()-1;notify()")
             }
         case (1,"lock"):
             precondition(locked && !curtains.isEmpty && curtains.count == NSScreen.screens.count)
@@ -1985,6 +2049,46 @@ final class Interlude: NSObject, NSApplicationDelegate, WKScriptMessageHandler, 
             exit(0)
         default: break
         }
+    }
+
+    private func verifyReminderCards(in dir: String?) async {
+        for duration: Double in [4, 6, 12] {
+            var clock = HoverCountdown(duration, now: 0)
+            clock.hover(true, at: duration - 1)
+            clock.hover(true, at: 50)
+            precondition(clock.remaining(at: 100) == 1)
+            clock.hover(false, at: 100)
+            clock.hover(false, at: 100.25)
+            precondition(clock.remaining(at: 100.25) == 0.75)
+            clock.hover(true, at: 100.25)
+            clock.hover(false, at: 200)
+            precondition(clock.remaining(at: 200) == 0.75 && clock.remaining(at: 200.75) == 0)
+        }
+        print("PASS: 4/6/12-second countdown preserves sub-second remainder on repeated hover")
+        let due = reminderAt, focus = deadline
+        for style in ["spring", "beat", "hills", "paper", "cat", "plain", "orbit", "stamp", "pulse"] {
+            showReminder(["text": "喝口水吧", "minutes": 40, "style": style, "preview": true, "volume": 0])
+            while preparingCard { try? await Task.sleep(nanoseconds: 10_000_000) }
+            guard let card = reminderCard, !card.view.isHidden, reminderPill.isHidden else {
+                print("FAIL: native reminder surface failed to render \(style)")
+                exit(1)
+            }
+            let displayed = try? await card.view.evaluateJavaScript("document.getElementById('card').dataset.style")
+            precondition(displayed as? String == style && reminderClock.duration == 4 && !reminder.isVisible)
+            if let dir {
+                try? await Task.sleep(nanoseconds: 110_000_000)
+                if let image = try? await card.view.takeSnapshot(configuration: nil), let data = image.tiffRepresentation,
+                   let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:]) {
+                    try? png.write(to: URL(fileURLWithPath: "\(dir)/reminder-\(style).png"))
+                }
+            }
+        }
+        showReminder(["text": "上一条", "minutes": 40, "style": "cat", "preview": true])
+        showReminder(["text": "喝口水吧", "minutes": 40, "style": "glass", "preview": true])
+        precondition(!preparingCard && !reminderPill.isHidden && reminderCard?.view.isHidden == true)
+        precondition(due == reminderAt && focus == deadline && !soundSynth.isPlaying)
+        dismissReminder()
+        print("PASS: ten reminder styles, stale render cancellation, preview preserves focus and reminder deadlines")
     }
 
     private func verifyAppleExitTransitions() {

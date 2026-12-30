@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' file:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>间奏 · 提醒</title>
+<link rel="stylesheet" href="card.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#card{width:max-content;padding:12px}
+#card.windows{padding:0}
+#card.windows .rc-tape{top:0;height:12px}
+#card.windows .rc-toast{box-shadow:inset 0 0 0 1px #84879336}
+#card .rc-toast{max-width:none}
+</style>
+</head>
+<body>
+<div id="card" role="status"></div>
+<script src="glyphs.js"></script>
+<script src="card.js"></script>
+<script>
+// A display-only surface. The native window owns the clock, visibility and active generation.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const root=document.getElementById('card')
+let activeToken, current
+function showCard(item) {
+  activeToken=item.token
+  root.classList.toggle('windows',!!item.windows)
+  current=ReminderCards.render(root,item)
+  if (typeof item.dark==='boolean') root.classList.toggle('dark',item.dark)
+  current.querySelector('button').onclick=()=>{
+    if (item.token!==activeToken) return
+    current.classList.add('rc-done')
+    if (item.windows) window.chrome.webview.postMessage(item.token)
+    else window.webkit.messageHandlers.acknowledge.postMessage(item.token)
+  }
+  return {width:root.offsetWidth,height:root.offsetHeight,radius:parseFloat(getComputedStyle(current).borderTopLeftRadius),style:root.dataset.style}
+}
+function cardProgress(token,fraction,paused) {
+  if (activeToken===token) ReminderCards.progress(current,fraction,paused)
+}
+</script>
+</body>
+</html>
