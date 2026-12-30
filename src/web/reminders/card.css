@@ -1,0 +1,173 @@
+/* Shared by the preference thumbnails, the in-page preview and both desktop panels. */
+.reminder-skin{--shade:0 8px 16px -7px #15233e30,0 2px 4px #17284712;user-select:none;-webkit-user-select:none;font: 15px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+.reminder-skin *{box-sizing:border-box}
+.reminder-skin svg{display:block;flex:none;overflow:visible}
+.reminder-skin :where(button){padding:0;margin:0;border:0;background:transparent;color:inherit;font-family:inherit;border-radius:0}
+.reminder-skin button:focus-visible{outline:2px solid #5187ff;outline-offset:2px}
+.rc-toast{position:relative;display:flex;align-items:center;isolation:isolate;text-align:left;gap:12px;flex-shrink:0;--t:#18263c;--m:#516581;--icon:#056ad6;color:var(--t);filter:none;max-width:100%;font-weight:400;letter-spacing:0;line-height:1.2;white-space:normal;cursor:default}
+.rc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.rc-title{font-size:16px;line-height:21px;letter-spacing:.005em;font-weight:635;color:var(--t);overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap;text-wrap:pretty}
+.rc-meta{font-size:12px;line-height:16px;font-weight:440;color:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.rc-symbol,.rc-action{display:flex;align-items:center;justify-content:center;flex:none;position:relative}
+.rc-symbol{color:var(--icon)}
+.rc-symbol>svg{flex:none}
+.rc-action{font-size:13px;line-height:17px;white-space:nowrap;font-weight:580;cursor:pointer;transition:filter .18s,transform .18s;min-width:31px;min-height:31px}
+.rc-action:before{content:'';position:absolute;inset:-6px;min-height:42px;min-width:42px;border-radius:12px}
+.rc-action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.rc-action:active{transform:scale(.95)}
+.rc-track{position:absolute;bottom:3px;height:2px;left:28px;right:28px;border-radius:3px;overflow:hidden;background:#6082af28}
+.rc-track:after{content:'';display:block;width:100%;height:100%;border-radius:inherit;background:currentColor;transform:scaleX(var(--pct));transform-origin:0 50%}
+.rc-decor{position:absolute;z-index:-1;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.rc-decor>svg{width:100%;height:100%;display:block}
+/* A • 清泉 */
+.rc-spring{width:318px;min-height:82px;padding:14px 17px 17px 15px;border-radius:23px;gap:12px;background:linear-gradient(170deg,#fff 8%,#f6fcff 49%,#e2f4ff);box-shadow:var(--shade),inset 0 0 0 1px #fff,inset 0 -1px 5px #94cbfb25;--icon:#1274d5;--m:#486d8a;--t:#103253}
+.rc-spring .rc-title{font-size:17px;letter-spacing:.015em}
+.rc-spring .rc-action{color:white;background:linear-gradient(172deg,#368eff,#1266e3 80%);min-width:67px;border-radius:16px;box-shadow:0 3px 7px #1266e32e,inset 0 1px 1px #ffffff73}
+.rc-spring .rc-symbol{width:46px;height:46px}
+.rc-spring .rc-decor svg{height:26px;position:absolute;bottom:0}
+.rc-spring .rc-liquid{filter:drop-shadow(0 4px 3px #1479b526)}
+.rc-spring .rc-speck{fill:white;opacity:.92}
+.rc-spring .rc-trace{position:absolute;bottom:1px;left:19px;right:19px;height:2px;transform:scaleX(var(--pct));transform-origin:left;background:#509de0a6;border-radius:6px}
+/* B • 律动岛 */
+.rc-beat{width:266px;min-height:52px;padding:10px 10px 10px 19px;gap:14px;--t:#fbfbff;--m:#b3b6c5;background:linear-gradient(120deg,#191a21,#08080c 80%);border-radius:28px;box-shadow:0 7px 13px -4px #16182638,inset 0 0 0 1px #ffffff1a}
+.rc-beat .rc-txt{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
+.rc-beat .rc-title{font-size:15px;font-weight:575}
+.rc-beat .rc-meta{font-size:11.5px}
+.rc-beat .rc-action{background:#f9faff;color:#17171b;border-radius:50%;width:32px;height:32px}
+.rc-bars{height:29px;display:flex;gap:2.5px;align-items:center;flex:none}
+.rc-bars i{display:block;width:3px;background:var(--c);border-radius:5px}
+.rc-beat.rc-long{width:344px;border-radius:24px;padding-block:13px}
+.rc-beat.rc-long .rc-txt{flex-direction:column;gap:4px}
+.rc-beat.rc-long .rc-title{font-size:15px}
+/* C • 山岚 */
+.rc-hills{width:330px;min-height:98px;overflow:hidden;border-radius:18px;padding:16px 15px 24px 21px;--t:#123e3d;--m:#315e59;background:#ebf5e8;box-shadow:var(--shade),inset 0 0 0 1px #ffffff69}
+.rc-hills .rc-title{font-family:'Songti SC','STSong','SimSun',serif;font-weight:700;font-size:21px;letter-spacing:.055em;line-height:26px}
+.rc-hills .rc-meta{font-size:12px;font-weight:530;gap:6px}
+.rc-hills .rc-txt{gap:6px}
+.rc-hills .rc-action{background:rgba(250,255,247,.93);box-shadow:0 2px 4px #122c3d1a;border-radius:50%;width:32px;height:32px;color:#17534a}
+.rc-hills.rc-long{padding:14px 15px 30px 18px}
+.rc-hills.rc-long .rc-txt{border-radius:12px;background:linear-gradient(95deg,#f1f8eae6,#edf7e9dd 85%,#edf7e9b0);padding:6px 9px;max-width:219px}
+.rc-hills.rc-long .rc-title{font-size:16px;line-height:22px;letter-spacing:0}
+.rc-hills .rc-decor{background:linear-gradient(180deg,#b5ddd9,#fbf6d9 57%,#84b6a3)}
+/* D • 手帐纸笺 */
+.rc-paper{width:290px;min-height:94px;gap:11px;padding:18px 19px 14px 16px;border-radius:3px 4px 15px 4px;background-color:#fff6c8;background-image:linear-gradient(#8d6c2d10 1px,transparent 1px),linear-gradient(90deg,#8d6c2d10 1px,transparent 1px),linear-gradient(105deg,#fffadb,#ffefaf);background-size:15px 15px,15px 15px,100% 100%;box-shadow:0 6px 10px -4px #6b450531,0 2px 2px #433c2012;--t:#4e3824;--m:#775a35;--icon:#573719}
+.rc-tape{position:absolute;width:83px;height:21px;top:-8px;left:50%;transform:translateX(-52%) rotate(-3deg);background:repeating-linear-gradient(125deg,#f29c79bc 0 6px,#ffbca3ba 6px 12px);clip-path:polygon(0 0,100% 0,98% 16%,100% 31%,98% 48%,100% 66%,98% 83%,100% 100%,0 100%,2% 83%,0 67%,2% 52%,0 34%,2% 17%)}
+.rc-paper .rc-title{width:max-content;max-width:100%;font:700 20px/25px 'Kaiti SC','STKaiti','KaiTi',serif;letter-spacing:.04em;transform:rotate(-2deg);position:relative}
+.rc-paper .rc-title:after{content:'';position:absolute;bottom:-2px;left:0;right:-4px;border-radius:50%;transform:rotate(-1deg);border-top:3px solid #eb8d54}
+.rc-paper .rc-txt{gap:7px}
+.rc-paper .rc-action{width:34px;height:34px;border:2px solid #745631;transform:rotate(4deg);border-radius:7px 4px 6px 4px;color:#624323;background:#fffbe580}
+.rc-paper .rc-action svg{transform:rotate(-7deg) translate(3px,-2px);width:29px;height:29px;color:#bd4b21}
+.rc-paper.rc-long{width:328px}
+.rc-paper.rc-long .rc-title{font-size:16px;line-height:21px;letter-spacing:0;transform:none}
+.rc-paper.rc-long .rc-title:after{display:none}
+.rc-paper .rc-symbol{width:49px;height:50px}
+/* E • 像素猫 */
+.rc-cat{width:314px;padding:13px 15px 13px 12px;min-height:80px;gap:11px;background:#e7dfFF;--t:#2f2252;--m:#574e80;--icon:#7854c0;border:2px solid var(--t);border-radius:10px;box-shadow:3px 4px 0 #342656,inset 0 0 0 3px #ffffffb0}
+.rc-cat .rc-title{font-size:16px;font-weight:730;letter-spacing:.055em}
+.rc-cat .rc-meta{font-weight:550}
+.rc-cat .rc-action{width:48px;color:#362255;background:#fffdfb;border:2px solid #392953;border-radius:6px;box-shadow:0 3px 0 #392953;gap:4px;font-size:12px;letter-spacing:.03em}
+.rc-cat .rc-action:active{box-shadow:0 0 0 #392953;transform:translateY(3px)}
+.rc-cat .rc-mascot{display:block;width:64px;height:50px;flex:none;image-rendering:pixelated}
+.rc-cat .rc-mascot svg{width:100%;height:100%}
+.rc-cat .rc-caret{display:inline-block;width:6px;height:10px;clip-path:polygon(0 0,33% 0,33% 20%,66% 20%,66% 40%,100% 40%,100% 60%,66% 60%,66% 80%,33% 80%,33% 100%,0 100%);background:#7957d8}
+.rc-cat.rc-long{width:344px}
+.rc-cat.rc-long .rc-title{font-size:15px;letter-spacing:0}
+/* F • 素简 */
+.rc-plain{width:283px;border-radius:14px;min-height:61px;padding:12px 16px 12px 15px;gap:11px;background:#fff;box-shadow:var(--shade);--t:#19232e;--m:#666f7c;--icon:#283949}
+.rc-plain .rc-txt{gap:2px}
+.rc-plain .rc-title{font-size:15px;font-weight:585}
+.rc-plain .rc-meta{font-size:11.5px}
+.rc-plain .rc-ring{height:34px;width:34px}
+.rc-ring>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.rc-sweep{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--pct))*100)}
+.rc-plain .rc-action{color:#335fb9;min-width:48px;font-size:13px;padding-left:14px}
+.rc-plain .rc-action:after{content:'';position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#1724401e}
+.reminder-skin.dark .rc-plain{--t:#f8faff;--m:#c9d2e0;--icon:#f1f5fb;background:#303746;box-shadow:inset 0 0 0 1px #ffffff21,var(--shade)}
+.reminder-skin.dark .rc-plain .rc-action{color:#99c2ff}
+.reminder-skin.dark .rc-plain .rc-action:after{background:#ffffff30}
+.rc-plain.rc-long{width:333px}
+/* G • 星轨 */
+.rc-orbit{width:325px;min-height:88px;gap:14px;padding:14px 18px 14px 16px;border-radius:21px;background:radial-gradient(ellipse 190px 110px at 20% 108%,#5b57a8 0%,#31295f 43%,#191732 83%);box-shadow:var(--shade),inset 0 0 0 1px #bab6fa40;--t:#fff;--m:#d7d6ff;--icon:#fff}
+.rc-orbit .rc-symbol{height:57px;width:57px}
+.rc-planet{filter:drop-shadow(0 0 7px #fbcc9966)}
+.rc-orbit .rc-title{font-size:17px;letter-spacing:.03em;font-weight:590}
+.rc-orbit .rc-txt{gap:5px}
+.rc-orbit .rc-action{padding:5px 13px;color:#fff5da;background:#d8cbf719;border:1px solid #fff9d666;border-radius:13px;font-size:13px}
+.rc-orbit .rc-tStar{transform-origin:center;transform-box:fill-box}
+.rc-orbit.rc-long{width:345px;gap:10px;padding:13px}
+.rc-orbit.rc-long .rc-title{font-size:15px}
+/* H • 风景邮票 */
+.rc-stamp{width:333px;min-height:94px;gap:15px;padding:12px 14px 12px 16px;--t:#33322c;--m:#746a55;background:#fffaf0;border-radius:12px;box-shadow:var(--shade),inset 0 0 0 1px #b995511f}
+.rc-stamp .rc-pic{isolation:isolate;position:relative;width:67px;height:63px;flex:none;transform:rotate(-5deg);filter:drop-shadow(0 1px 1.5px #6e523e55)}
+.rc-perfs{position:absolute;inset:0;background:#fff;mask:radial-gradient(circle at 3px 3px,#000 2.7px,transparent 3px) 0 0/6px 6px,linear-gradient(black,black) 50%/calc(100% - 6px) calc(100% - 6px) no-repeat}
+.rc-stamp .rc-photo{position:absolute;inset:5px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #17253614}
+.rc-stamp .rc-pic svg{position:absolute;right:-10px;bottom:-2px;color:#243437;transform:rotate(-11deg);opacity:.72}
+.rc-stamp .rc-meta{letter-spacing:.03em;font-size:11.5px}
+.rc-stamp .rc-title{font-family:'Songti SC','STSong','SimSun',serif;font-size:18px;font-weight:700;letter-spacing:.055em}
+.rc-stamp .rc-txt{gap:6px}
+.rc-stamp .rc-action{color:#ae4135;border:1.4px solid currentColor;outline:1px solid #ae4135;outline-offset:2px;margin:0 8px 0 14px;width:43px;height:43px;border-radius:50%;font-family:'Songti SC','SimSun',serif;transform:rotate(-10deg);font-size:14px;letter-spacing:.055em}
+.rc-stamp .rc-action:after{content:'';position:absolute;width:19px;border-top:1px solid;top:9px;box-shadow:0 22px 0 currentColor}
+.rc-stamp .rc-perf{align-self:stretch;border-left:1px dashed #b9a88e9e;margin-right:-15px}
+.rc-stamp.rc-long{width:347px;padding-left:13px;gap:12px}
+.rc-stamp.rc-long .rc-title{font:600 15px/21px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;letter-spacing:0}
+/* 经典心电波与玻璃胶囊 */
+.rc-pulse{width:344px;min-height:88px;padding:12px 10px 29px 15px;gap:13px;background:#1d2436;border:1.5px solid #394052;box-shadow:var(--shade);--t:#fff;--m:#d2d5df;--icon:#8bcdfa;border-radius:19px}
+.rc-pulse .rc-symbol{width:36px;height:36px;border-radius:12px;background:#203855}
+.rc-pulse .rc-action{background:#2f3645;color:#edf1fb;min-width:79px;min-height:25px;border-radius:7px}
+.rc-pulse .rc-wave{position:absolute;bottom:2px;left:14px;right:14px}
+.rc-pulse .rc-title{font-size:15px}
+.rc-pulse .rc-meta{font-size:12px}
+.rc-glass{width:280px;gap:8px;--m:#62646a;--t:#13151a;--icon:#16191c}
+.rc-glass .rc-pill,.rc-glass .rc-action{background:linear-gradient(174deg,#fffffff2,#f4f5f6c2);border:1px solid #3039491c;box-shadow:0 5px 12px #0c17211a,inset 0 1px 1px #fff9,inset 0 0 0 .5px #fff5;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.rc-glass .rc-pill{position:relative;min-width:0;display:flex;align-items:center;min-height:62px;flex:1;gap:13px;padding:10px 17px 10px 14px;border-radius:31px}
+.rc-glass .rc-symbol{background:#7771;border:1px solid #7772;border-radius:50%;width:36px;height:36px}
+.rc-glass .rc-action{width:46px;height:46px;border-radius:50%}
+.rc-glass .rc-title{font-size:15px;font-weight:545}
+.rc-glass .rc-meta{font-size:11.5px}
+.rc-glass .rc-txt{gap:2px}
+.rc-glass .rc-track{color:#151b284e;background:#151b2814}
+.reminder-skin.dark .rc-glass{--t:#f7f8fb;--m:#d1d3d8;--icon:#fafafa}
+.reminder-skin.dark .rc-glass .rc-pill,.reminder-skin.dark .rc-glass .rc-action{background:linear-gradient(#46474acc,#26272bcc 60%);box-shadow:0 5px 12px #0003,inset 0 1px 1px #fff4,inset 0 0 0 1px #fff1}
+.reminder-skin.dark .rc-glass .rc-track{color:#ffffff69;background:#fff2}
+.rc-glass.rc-long{width:346px}
+
+.rc-long .rc-title{text-wrap:balance}
+.rc-long.rc-spring{width:342px}
+.rc-long.rc-spring .rc-title{font-size:16px}
+.rc-long.rc-paper .rc-txt,.rc-long.rc-cat .rc-txt,.rc-long.rc-orbit .rc-txt,.rc-long.rc-stamp .rc-txt{gap:4px}
+.rc-long.rc-hills .rc-txt{max-width:224px}
+.rc-long.rc-paper{width:340px}
+.rc-long.rc-cat{gap:8px}
+.rc-long.rc-stamp .rc-pic{width:55px;height:58px}
+.rc-long.rc-orbit .rc-symbol{height:48px;width:48px}
+.rc-long.rc-orbit .rc-symbol svg{max-height:100%;max-width:100%}
+.rc-long.rc-pulse .rc-action{min-width:65px}
+.rc-long .rc-meta{letter-spacing:0}
+.rc-beat .rc-title{min-width:0}
+.rc-beat.rc-long .rc-txt{align-items:flex-start}
+.rc-long.rc-paper .rc-title{width:auto}
+.rc-toast{--pct:1}
+.rc-toast.rc-long .rc-meta{white-space:normal}
+.rc-toast .rc-meta{flex-wrap:wrap}
+.rc-toast .rc-track:after, .rc-toast .rc-trace{transition:transform .22s linear}
+.rc-toast .rc-sweep{transition:stroke-dashoffset .22s linear}
+.rc-toast.rc-frozen .rc-track:after,.rc-toast.rc-frozen .rc-trace,.rc-toast.rc-frozen .rc-sweep{transition:none}
+.rc-toast .rc-title{font-variant-numeric:tabular-nums}
+.rc-toast .rc-action svg{flex-shrink:0}
+.rc-toast .rc-action:not(:hover){transition:none}
+.rc-toast .rc-action:hover{cursor:pointer}
+.rc-toast .rc-txt{pointer-events:none}
+.rc-toast.rc-done .rc-action{background:#147853;color:#fff;outline:none;border-color:transparent;box-shadow:none}
+.rc-toast.rc-done .rc-action:after{display:none}
+
+.reminder-skin.live .rc-bars i{animation:reminderBeat .68s ease-in-out 2 alternate;animation-delay:var(--delay)}
+.reminder-skin.live .rc-heart,.reminder-skin.live .rc-tStar{animation:reminderStar .88s ease-in-out 2 alternate}
+.reminder-skin.live .rc-liquid{animation:reminderDrop 1s ease-out}
+.reminder-skin.live .rc-wave{animation:reminderSweep 1.25s ease-out}
+@keyframes reminderBeat{to{transform:scaleY(.45)}}
+@keyframes reminderStar{50%{opacity:.5;transform:translateY(-1.5px)}}
+@keyframes reminderDrop{0%{transform:translateY(-4px)}
+50%{transform:translateY(2px)}}
+@keyframes reminderSweep{from{clip-path:inset(0 99% 0 0)}
+to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.reminder-skin *, .reminder-skin *:after{animation:none!important;transition:none!important}}

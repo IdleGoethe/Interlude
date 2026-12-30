@@ -845,6 +845,96 @@ scenario('原尺寸面板无裁切，非工作时段隐藏暂停操作',async({p
   await page.keyboard.press('Escape');await inspect(()=>{outside=true;home()})
   assert.equal(await page.locator('[data-act=hold]').isVisible(),false)
 })
+scenario('提醒外观：旧偏好回退，十款静音试用，取消不落盘，保存不重置下一轮',async({page,inspect,click})=>{
+  await inspect(()=>{localStorage.setItem(prefsKey,JSON.stringify({...prefs,reminderStyle:'__proto__'}))})
+  await page.reload()
+  const due=await inspect(()=>[deadline,prefs.reminders[0].due])
+  await click('reminders')
+  assert.equal(await inspect(()=>byId('reminderStyle').value),'glass')
+  await page.locator('#reminderStyle').click()
+  const keys=await inspect(()=>[...byId('styleGrid').children].map(tile=>tile.value))
+  assert.deepEqual(keys,['spring','beat','hills','paper','cat','plain','orbit','stamp','pulse','glass'])
+  assert.equal(await inspect(()=>modal.scrollHeight<=modal.clientHeight && byId('styleGrid').scrollHeight>byId('styleGrid').clientHeight),true)
+  for (const style of keys) {
+    await page.locator(`#styleGrid button[value="${style}"]`).click()
+    assert.deepEqual(await inspect(()=>[byId('reminderBanner').dataset.style,byId('reminderBanner').querySelector('strong').textContent,prefs.reminderStyle]),[style,'喝口水吧','glass'])
+    await page.locator('#reminderBanner button').click()
+    await page.locator('#reminderStyle').click()
+  }
+  await page.locator('#styleGrid [value=cat]').click()
+  await page.locator('#reminderBanner button').click()
+  await click('close');await click('reminders')
+  assert.equal(await inspect(()=>byId('reminderStyle').value),'glass')
+  await page.locator('#reminderStyle').click();await page.locator('#styleGrid [value=stamp]').click()
+  await page.locator('#reminderBanner button').click()
+  await page.getByLabel('提醒内容').fill('   ');await click('saveReminders')
+  assert.equal(await inspect(()=>modal.open && prefs.reminderStyle==='glass'),true)
+  await page.getByLabel('提醒内容').fill('喝水 <b>一杯</b>');await click('saveReminders');await page.reload()
+  assert.deepEqual(await inspect(()=>[prefs.reminderStyle,deadline,prefs.reminders[0].due]),['stamp',...due])
+  await inspect(()=>{prefs.reminders[0].due=1;tick()})
+  assert.deepEqual(await inspect(()=>[byId('reminderBanner').dataset.style,byId('reminderBanner').querySelector('strong').textContent,!!byId('reminderBanner').querySelector('b')]),['stamp','喝水 <b>一杯</b>',false])
+})
+scenario('最后一秒悬停多次，试用与正式提醒都不回填时间',async({page,inspect,click})=>{
+  await page.clock.install()
+  await page.mouse.move(0,380)
+  await click('reminders')
+  await inspect(()=>{byId('reminderSound').checked=false;prefs.reminderSound=false})
+  const fraction=()=>inspect(()=>+byId('reminderBanner').firstElementChild.style.getPropertyValue('--pct'))
+  for (const preview of [true,false]) {
+    await page.evaluate(preview=>showReminder('喝口水吧',40,preview),preview)
+    await page.clock.fastForward(preview?3000:11000)
+    const before=await fraction()
+    assert.ok(before>0 && before<=(preview ? .26 : .09))
+    for (let i=0;i<2;i++) {
+      await page.locator('#reminderBanner').dispatchEvent('pointerenter')
+      const paused=await fraction()
+      await page.clock.fastForward(4000)
+      assert.equal(await fraction(),paused)
+      await page.locator('#reminderBanner').dispatchEvent('pointerleave')
+      await page.clock.fastForward(250)
+      assert.ok(await fraction()<=paused && paused<=before)
+    }
+    await page.clock.fastForward(800)
+    assert.equal(await inspect(()=>byId('reminderBanner').matches(':popover-open')),false)
+  }
+})
+for (const host of ['mac','windows']) scenario(`${host} 提醒桥：选择静音、试一下按音量、正式到点只用已保存样式`,async({page,inspect,click})=>{
+  await page.addInitScript(platform=>{
+    window.sent=[]
+    const channel={postMessage:msg=>{if(msg.command==='reminder') sent.push([msg.style,msg.preview,msg.volume])}}
+    if (platform==='mac') window.webkit={messageHandlers:{interlude:channel}}
+    else {window.chrome??={};window.chrome.webview=channel}
+  },host)
+  await page.reload();await click('reminders')
+  await page.locator('#reminderStyle').click();await page.locator('#styleGrid [value=orbit]').click()
+  await click('previewReminder')
+  await inspect(()=>showReminder('喝口水吧',40))
+  assert.deepEqual(await inspect(()=>sent),[['orbit',true,0],['orbit',true,50],['glass',false,50]])
+  await click('saveReminders');await page.reload()
+  await inspect(()=>{prefs.reminders[0].due=1;tick(true);tick(true)})
+  assert.deepEqual(await inspect(()=>sent),[['orbit',false,50]])
+})
+scenario('独立浮窗：长文案、深浅色、确认和过期进度消息隔离',async({page,inspect})=>{
+  const url=new URL('reminders/card.html',page.url()).href
+  await page.addInitScript(()=>{window.accepted=[];window.chrome??={};window.chrome.webview={postMessage:id=>accepted.push(id)};window.webkit={messageHandlers:{acknowledge:window.chrome.webview}}})
+  await page.goto(url)
+  const issues=await inspect(()=>{
+    const failed=[];const text='请起来舒展一下肩颈看看窗外的远山让眼睛休息一会儿'
+    for (const style of Object.keys(ReminderCards.names)) for (const windows of [true,false]) for (const dark of [true,false]) {
+      const box=showCard({text,minutes:720,style,token:12,preview:true,windows,dark})
+      const title=document.querySelector('strong').getBoundingClientRect(),button=document.querySelector('button').getBoundingClientRect()
+      if (title.right>button.left || button.right>box.width+1 || title.bottom>box.height || box.width>420 || box.height>250 || box.style!==style) failed.push([style,windows,dark,box])
+    }
+    showCard({text:'喝口水吧',minutes:40,style:'plain',token:14,windows:true})
+    cardProgress(14,.1,true);cardProgress(12,.9,false)
+    if (current.style.getPropertyValue('--pct')!=='0.1') failed.push('stale progress')
+    current.querySelector('button').click()
+    showCard({text:'站一下',minutes:45,style:'stamp',token:15,windows:false})
+    current.querySelector('button').click()
+    return failed
+  })
+  assert.deepEqual(issues,[]);assert.deepEqual(await inspect(()=>accepted),[14,15])
+})
 scenario('多条自定义提醒独立保存，取消、预览和禁用不改专注时间',async({page,inspect,click})=>{
   const original=await inspect(()=>[deadline,prefs.reminders[0].due])
   await click('reminders')

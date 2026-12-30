@@ -107,6 +107,11 @@ FunctionEnd
   Delete "$INSTDIR\web\index.html"
   Delete "$INSTDIR\web\app.js"
   Delete "$INSTDIR\web\backdrop.html"
+  Delete "$INSTDIR\web\reminders\card.html"
+  Delete "$INSTDIR\web\reminders\card.css"
+  Delete "$INSTDIR\web\reminders\card.js"
+  Delete "$INSTDIR\web\reminders\glyphs.js"
+  RMDir "$INSTDIR\web\reminders"
   !insertmacro RemoveWallpaperSet webp
   !insertmacro RemoveWallpaperSet avif
   Delete "$INSTDIR\web\scenery\online.js"

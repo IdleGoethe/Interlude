@@ -101,8 +101,15 @@ namespace Interlude
             string check = await core.ExecuteScriptAsync("!!windowsHost && !!byId('loginItem') && document.querySelectorAll('.option').length===5");
             if (check != "true") throw new Exception("Windows bridge");
             await core.ExecuteScriptAsync("prefs.sound=false;showReminder('喝水啦',40);true");
-            await Until(() => banner.IsReminder, "reminder");
-            await core.ExecuteScriptAsync("act('eye');true");
+            await Until(() => banner.IsReminder && banner.Visible, "reminder");
+            foreach (var style in new[] { "spring", "beat", "hills", "paper", "cat", "plain", "orbit", "stamp", "pulse" })
+            {
+                await core.ExecuteScriptAsync("prefs.reminderStyle='" + style + "';showReminder('喝口水吧',40);true");
+                await Until(() => banner.Visible && banner.DisplayedStyle == style, "reminder style: " + style);
+            }
+            await core.ExecuteScriptAsync("prefs.reminderStyle='glass';showReminder('喝口水吧',40);true");
+            await Until(() => banner.IsReminder && banner.Visible && banner.DisplayedStyle == null, "return to native reminder");
+            await core.ExecuteScriptAsync("prefs.reminderStyle='paper';showReminder('放松眼睛',20);act('eye');true");
             await Until(() => locked && counter != "间奏 · 休息中", "curtain");
             if (banner.Visible || curtains.Count != System.Windows.Forms.Screen.AllScreens.Length - 1) throw new Exception("Screen layout");
             await core.ExecuteScriptAsync("act('windowMode');true");

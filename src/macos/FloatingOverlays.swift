@@ -135,8 +135,7 @@ final class ReturnToastController {
     let detailLabel = NSTextField(labelWithString: "视为完成休息，已开启新一轮")
     let undoButton = NoticeGlassPillButton(style: .primary)
     private var hovered = false
-    private var expiry = Date.distantPast
-    private var totalDuration: TimeInterval = 6.0
+    private var countdown = HoverCountdown(6)
     private var animGen = 0
     private var dismissing = false
     private var verifyingMode = false
@@ -156,9 +155,7 @@ final class ReturnToastController {
             guard let self, !self.dismissing else { return }
             self.hovered = inside
             self.glass.updateAppearanceColors(highlighted: inside)
-            if !inside && self.panel.isVisible {
-                self.expiry = max(self.expiry, Date().addingTimeInterval(2.0))
-            }
+            if self.panel.isVisible { self.countdown.hover(inside) }
         }
         host.onAppearanceChanged = { [weak self] in self?.updateColors() }
         panel.contentView = host
@@ -225,8 +222,7 @@ final class ReturnToastController {
         GlassMotion.resetTransform(on: host)
         titleLabel.stringValue = "已离开 \(max(1, awayMinutes)) 分钟"
         detailLabel.stringValue = "视为完成休息，已开启新一轮"
-        totalDuration = 6.0
-        expiry = Date().addingTimeInterval(totalDuration)
+        countdown = HoverCountdown(6)
         glass.setProgress(1.0, animated: false)
         updateColors()
         guard !verifying else { return }
@@ -254,11 +250,11 @@ final class ReturnToastController {
     func tickExpiry() {
         guard panel.isVisible, !dismissing else { return }
         if !hovered {
-            let left = expiry.timeIntervalSinceNow
+            let left = countdown.remaining()
             if left <= 0 {
                 dismiss(animated: true)
             } else {
-                glass.setProgress(CGFloat(left / max(1, totalDuration)), animated: true)
+                glass.setProgress(CGFloat(left / countdown.duration), animated: true)
             }
         }
     }
@@ -276,7 +272,6 @@ final class ReturnToastController {
         glyph.setState(dark: nil, confirmed: true)
         titleLabel.stringValue = "已恢复原专注计时"
         detailLabel.stringValue = "继续从离席前的剩余时间倒数"
-        glass.setProgress(1.0, animated: !reduced)
 
         let holdDelay: TimeInterval = reduced ? 0.14 : 0.20
         DispatchQueue.main.asyncAfter(deadline: .now() + holdDelay) { [weak self] in

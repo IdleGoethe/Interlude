@@ -139,28 +139,28 @@ namespace Interlude
         }
     }
 
-    internal sealed class Banner : Overlay
+    internal sealed partial class Banner : Overlay
     {
         private readonly Button action;
         private readonly Timer animation = new Timer { Interval = 16 };
         private Font actionFont;
         private string heading, detail, iconKind = "bell";
         private bool reminder;
-        private long startedAt, expires;
+        private long startedAt;
         private Action pressed;
-        public bool IsReminder => reminder && Visible;
+        public bool IsReminder => reminder && (Visible || preparingCard);
 
         internal Banner()
         {
             action = new Button { FlatStyle = FlatStyle.Flat, ForeColor = Color.White, BackColor = Color.FromArgb(44, 48, 56), Cursor = Cursors.Hand };
             action.FlatAppearance.BorderSize = 0;
-            action.Click += (sender, args) => { Hide(); pressed?.Invoke(); };
+            action.Click += (sender, args) => { Dismiss(); pressed?.Invoke(); };
             Controls.Add(action);
             animation.Tick += (sender, args) => {
                 Invalidate();
                 if (Program.Now - startedAt >= 2850) animation.Enabled = false;
             };
-            VisibleChanged += (sender, args) => animation.Enabled = Visible && reminder && SystemInformation.IsMenuAnimationEnabled && Program.Now - startedAt < 2850;
+            VisibleChanged += (sender, args) => animation.Enabled = Visible && reminder && DisplayedStyle == null && SystemInformation.IsMenuAnimationEnabled && Program.Now - startedAt < 2850;
             FormClosing += (sender, args) => { if (args.CloseReason == CloseReason.UserClosing) { args.Cancel = true; Hide(); } };
         }
 
@@ -186,6 +186,8 @@ namespace Interlude
 
         internal void Present(string title, string subtitle, string button, int lifetime, Action click, string icon = null)
         {
+            CancelCard();
+            action.Visible = true;
             bool isReminder = lifetime > 0;
             bool refresh = !Visible || reminder != isReminder;
             heading = title;
@@ -193,7 +195,8 @@ namespace Interlude
             reminder = isReminder;
             iconKind = ResolveKind(icon, title);
             startedAt = Program.Now;
-            expires = startedAt + lifetime;
+            lifetimeMs = lifetime;
+            if (isReminder) cardClock.Restart();
             pressed = click;
             if (isReminder)
             {
@@ -258,8 +261,6 @@ namespace Interlude
             }
             Invalidate();
         }
-
-        internal void Expire() { if (IsReminder && Program.Now >= expires) Hide(); }
 
         private static double Clamp01(double v) => v < 0 ? 0 : (v > 1 ? 1 : v);
         private static double Lerp(double a, double b, double t) => a + (b - a) * t;
@@ -377,6 +378,7 @@ namespace Interlude
         protected override void OnPaint(PaintEventArgs args)
         {
             base.OnPaint(args);
+            if (DisplayedStyle != null) return;
             var graphics = args.Graphics;
             var flags = TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine;
             if (reminder)
